@@ -1,6 +1,6 @@
 /* Nocturna PWA — service worker mínimo (shell cache + network-first nav). */
 const CACHE_NAME = "nocturna-shell-v2";
-const SHELL_URLS = ["/", "/manifest.json", "/assets/NOCTURNA%20LOGO%20BLANCO.png"];
+const SHELL_URLS = ["/", "/manifest.json", "/assets/nocturna-logo.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

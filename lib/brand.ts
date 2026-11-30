@@ -1,5 +1,5 @@
 /** Rutas de marca Nocturna (archivos en public/assets/). */
-export const NOCTURNA_LOGO_PATH = "/assets/NOCTURNA LOGO BLANCO.png";
+export const NOCTURNA_LOGO_PATH = "/assets/nocturna-logo.png";
 /** Imagen OG 1200×630 — generar con `node scripts/generate-og-image.mjs`. */
 export const NOCTURNA_OG_IMAGE_PATH = "/assets/og-nocturna.jpg";
 /** Placeholder cuando un evento no tiene imagen propia. */

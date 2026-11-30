@@ -15,7 +15,7 @@ interface NavbarProps {
  * Navbar estilo mockup - Fondo oscuro con blur
  */
 export function NavbarMockup({
-  logoUrl = "/assets/NOCTURNA LOGO BLANCO.png",
+  logoUrl = "/assets/nocturna-logo.png",
   cartItemsCount = 0,
   onCartClick,
 }: NavbarProps) {
@@ -37,8 +37,8 @@ export function NavbarMockup({
             <Image
               src={logoUrl}
               alt="Nocturna"
-              width={100}
-              height={50}
+              width={984}
+              height={177}
               className="h-10 md:h-12 w-auto"
               priority
             />
@@ -156,7 +156,7 @@ interface FooterProps {
 }
 
 export function FooterMockup({
-  logoUrl = "/assets/NOCTURNA LOGO BLANCO.png",
+  logoUrl = "/assets/nocturna-logo.png",
 }: FooterProps) {
   const currentYear = new Date().getFullYear();
 
@@ -191,8 +191,8 @@ export function FooterMockup({
             <Image
               src={logoUrl}
               alt="Nocturna"
-              width={120}
-              height={60}
+              width={984}
+              height={177}
               className="mb-6 opacity-90"
             />
             <p className="brand-text-body text-sm leading-relaxed max-w-md">

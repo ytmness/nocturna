@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const WORDMARK = path.join(ROOT, "public", "assets", "NOCTURNA LOGO BLANCO.png");
+const WORDMARK = path.join(ROOT, "public", "assets", "nocturna-logo.png");
 const OUT = path.join(ROOT, "public", "assets", "og-nocturna.jpg");
 
 const WIDTH = 1200;

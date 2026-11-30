@@ -32,7 +32,7 @@ import { sanitizeRedirectPath } from "@/lib/auth/redirect-path";
 import { CLIENT_TOUR } from "@/components/onboarding/tours";
 import { NOCTURNA_PLACEHOLDER_IMAGE_PATH } from "@/lib/brand";
 
-const HERO_VIDEO = "/assets/Adobe Express 2026-02-17 16.05.01.mp4";
+const HERO_VIDEO = "/assets/nocturna-hero.mp4";
 
 function convertEventToConcert(event: any): Concert {
   const formattedDate = formatEventCalendarDate(event.eventDate);
@@ -384,10 +384,10 @@ export default function HomePage() {
         {/* Contenido Hero - brand primero + un CTA */}
         <div className="relative z-20 w-full max-w-4xl mx-auto px-4 text-center pb-28 sm:pb-32">
           <Image
-            src="/assets/NOCTURNA LOGO BLANCO.png"
+            src="/assets/nocturna-logo.png"
             alt="NOCTURNA"
-            width={400}
-            height={120}
+            width={984}
+            height={177}
             className="mx-auto w-64 sm:w-80 md:w-96 h-auto object-contain mb-5"
             priority
           />

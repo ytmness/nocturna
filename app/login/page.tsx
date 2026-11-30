@@ -190,10 +190,10 @@ function LoginContent() {
                 </h1>
                 <div className="mb-6">
                   <Image
-                    src="/assets/NOCTURNA LOGO BLANCO.png"
+                    src="/assets/nocturna-logo.png"
                     alt="NOCTURNA"
-                    width={280}
-                    height={84}
+                    width={984}
+                    height={177}
                     className="w-48 md:w-56 h-auto object-contain"
                     priority
                   />

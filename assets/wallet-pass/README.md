@@ -13,7 +13,7 @@ campos, el código QR y los identificadores se inyectan en tiempo de ejecución.
 | `icon.png` / `icon@2x.png` / `icon@3x.png` | Monograma Nocturna, 29 / 58 / 87 px. Obligatorio para Apple. |
 | `logo.png` / `logo@2x.png` / `logo@3x.png` | Wordmark en la cabecera del pase, 160 / 320 / 480 px de ancho. |
 
-Todos los PNG se generan desde `public/assets/NOCTURNA LOGO BLANCO.png` con:
+Todos los PNG se generan desde `public/assets/nocturna-logo.png` con:
 
 ```bash
 npm run assets:ios
