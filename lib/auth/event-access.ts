@@ -1,6 +1,11 @@
 import { prisma } from "@/lib/db/prisma";
 import { syncOrganizerStripeStatus } from "@/lib/payments/connect";
 import type { SessionUser } from "@/lib/auth/session";
+import { getPaymentsProvider } from "@/lib/payments/codi-config";
+import {
+  assertOrganizerCodiReady,
+  assertOrganizerHasNoUnpaidCommission,
+} from "@/lib/payments/publish-gate";
 
 export async function getOrganizerForUser(userId: string) {
   return prisma.organizer.findUnique({
@@ -31,7 +36,7 @@ export async function ensureOrganizerProfile(user: SessionUser) {
 
 export async function assertOrganizerCanCreateEvents(userId: string): Promise<
   | { ok: true; organizer: NonNullable<Awaited<ReturnType<typeof getOrganizerForUser>>> }
-  | { ok: false; code: "ORG_REQUIRED" | "STRIPE_REQUIRED"; message: string }
+  | { ok: false; code: "ORG_REQUIRED" | "STRIPE_REQUIRED" | "CODI_REQUIRED" | "COMMISSION_UNPAID"; message: string }
 > {
   const organizer = await getOrganizerForUser(userId);
 
@@ -51,24 +56,44 @@ export async function assertOrganizerCanCreateEvents(userId: string): Promise<
     };
   }
 
-  if (!organizer.stripeAccountId) {
-    return {
-      ok: false,
-      code: "STRIPE_REQUIRED",
-      message: "Conecta tu cuenta de Stripe antes de crear eventos.",
-    };
-  }
+  if (getPaymentsProvider() === "codi") {
+    const codi = await assertOrganizerCodiReady(organizer.id);
+    if (!codi.ok) {
+      return codi;
+    }
+  } else {
+    if (!organizer.stripeAccountId) {
+      return {
+        ok: false,
+        code: "STRIPE_REQUIRED",
+        message: "Conecta tu cuenta de Stripe antes de crear eventos.",
+      };
+    }
 
-  const status = await syncOrganizerStripeStatus(organizer.id);
-  if (!status.isReady) {
-    return {
-      ok: false,
-      code: "STRIPE_REQUIRED",
-      message: "Completa la configuración de Stripe antes de crear eventos.",
-    };
+    const status = await syncOrganizerStripeStatus(organizer.id);
+    if (!status.isReady) {
+      return {
+        ok: false,
+        code: "STRIPE_REQUIRED",
+        message: "Completa la configuración de Stripe antes de crear eventos.",
+      };
+    }
   }
 
   return { ok: true, organizer };
+}
+
+export async function assertOrganizerCanPublishEvents(userId: string): Promise<
+  | { ok: true; organizer: NonNullable<Awaited<ReturnType<typeof getOrganizerForUser>>> }
+  | { ok: false; code: "ORG_REQUIRED" | "STRIPE_REQUIRED" | "CODI_REQUIRED" | "COMMISSION_UNPAID"; message: string }
+> {
+  const created = await assertOrganizerCanCreateEvents(userId);
+  if (!created.ok) return created;
+  const unpaid = await assertOrganizerHasNoUnpaidCommission(created.organizer.id);
+  if (!unpaid.ok) {
+    return unpaid;
+  }
+  return created;
 }
 
 export async function userOwnsEvent(
@@ -98,3 +123,5 @@ export async function userOwnsOrganization(
 
   return org?.organizer?.userId === user.id;
 }
+
+export { assertOrganizerHasNoUnpaidCommission } from "@/lib/payments/publish-gate";

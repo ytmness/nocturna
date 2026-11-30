@@ -30,3 +30,11 @@ export function getAppUrl(): string {
 export function getStripePlatformCountry(): string {
   return (process.env.STRIPE_PLATFORM_COUNTRY || "MX").toUpperCase();
 }
+
+export {
+  getPaymentsProvider,
+  isCodiPaymentsEnabled,
+  isOnlinePaymentsEnabled,
+  isStripePaymentsActive,
+  providerLabel,
+} from "@/lib/payments/codi-config";

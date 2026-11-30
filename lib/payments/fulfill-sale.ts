@@ -4,6 +4,7 @@ import { generateQRHash } from "@/lib/services/qr-generator";
 import { sendTicketsReceiptEmail } from "@/lib/services/tickets-email";
 import { notifyUserFollowers } from "@/lib/services/notifications";
 import { getAppUrl } from "@/lib/payments/config";
+import { accrueCommissionForSale } from "@/lib/payments/commission-ledger";
 import { generateTicketPDF } from "@/lib/services/ticket-generator";
 import { saveUploadBuffer } from "@/lib/storage/local";
 import { formatEventCalendarDate } from "@/lib/utils";
@@ -12,7 +13,7 @@ import type { TicketCategory } from "@/types";
 
 export interface FulfillSaleParams {
   saleId: string;
-  provider: "stripe";
+  provider: "stripe" | "pey" | "codi";
   providerPaymentId: string;
   providerStatus?: string;
   webhookEventId?: string;
@@ -59,7 +60,13 @@ export async function fulfillSale(
   }
 
   if (sale.status === "COMPLETED") {
-    await attemptSendReceiptEmail(saleId, sale);
+    if (provider === "pey" || provider === "codi") {
+    await accrueCommissionForSale(saleId).catch((err) => {
+      console.error("[fulfill-sale] commission ledger error:", err);
+    });
+  }
+
+  await attemptSendReceiptEmail(saleId, sale);
     await persistTicketPdfs(saleId).catch((err) => {
       console.error("[fulfill-sale] PDF backfill error:", err);
     });

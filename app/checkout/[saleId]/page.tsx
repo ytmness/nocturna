@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter, useParams } from "next/navigation";
 import Link from "next/link";
 import { StripeCheckoutForm } from "@/components/payments/StripeCheckoutForm";
+import { CodiCheckout } from "@/components/payments/CodiCheckout";
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -12,7 +13,18 @@ export default function CheckoutPage() {
   const [sale, setSale] = useState<any>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [provider, setProvider] = useState<"codi" | "stripe">("codi");
   const pollTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    fetch("/api/payments/public-config", { cache: "no-store" })
+      .then((res) => res.json())
+      .then((cfg) => {
+        if (cfg?.provider === "stripe") setProvider("stripe");
+        else setProvider("codi");
+      })
+      .catch(() => setProvider("codi"));
+  }, []);
 
   useEffect(() => {
     const loadSale = async () => {
@@ -147,7 +159,7 @@ export default function CheckoutPage() {
           >
             ← NOCTURNA
           </Link>
-          <span className="text-white/60 text-sm">Pago seguro con Stripe</span>
+          <span className="text-white/60 text-sm">{provider === "codi" ? "Pago con CoDi" : "Pago seguro con Stripe"}</span>
         </div>
       </header>
 
@@ -156,22 +168,36 @@ export default function CheckoutPage() {
           Completar pago
         </h1>
         <p className="text-white/60 mb-8">
-          Usa Apple Pay o ingresa los datos de tu tarjeta para finalizar la compra
+          {provider === "codi"
+            ? "Paga con CoDi desde la app de tu banco. El dinero llega directo al organizador."
+            : "Usa Apple Pay o ingresa los datos de tu tarjeta para finalizar la compra"}
         </p>
 
         <div className="nocturna-card p-6 sm:p-8">
-          <StripeCheckoutForm
-            saleId={saleId}
-            amountInPesos={totalPesos}
-            buyerEmail={sale.buyerEmail}
-            buyerName={sale.buyerName}
-            buyerPhone={sale.buyerPhone || undefined}
-            eventName={eventName}
-          />
+          {provider === "codi" ? (
+            <CodiCheckout
+              saleId={saleId}
+              amountInPesos={totalPesos}
+              eventName={eventName}
+              subtotalPesos={Number(sale.subtotal)}
+              serviceFeePesos={Number(sale.tax)}
+            />
+          ) : (
+            <StripeCheckoutForm
+              saleId={saleId}
+              amountInPesos={totalPesos}
+              buyerEmail={sale.buyerEmail}
+              buyerName={sale.buyerName}
+              buyerPhone={sale.buyerPhone || undefined}
+              eventName={eventName}
+            />
+          )}
         </div>
 
         <p className="text-white/50 text-xs text-center mt-6">
-          Tu información está protegida. Nocturna utiliza Stripe para procesar pagos de forma segura.
+          {provider === "codi"
+            ? "Pagas con CoDi a la cuenta del organizador. Nocturna no retiene tu dinero. El cargo por servicio se liquida después, entre el organizador y Nocturna."
+            : "Tu información está protegida. Nocturna utiliza Stripe para procesar pagos de forma segura."}
         </p>
       </main>
     </div>

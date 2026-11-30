@@ -4,6 +4,7 @@ import { getSession, hasRole } from "@/lib/auth/session";
 import { createEventSchema } from "@/lib/validations/schemas";
 import {
   assertOrganizerCanCreateEvents,
+  assertOrganizerCanPublishEvents,
   userOwnsOrganization,
 } from "@/lib/auth/event-access";
 import { notifyOrganizationFollowers } from "@/lib/services/notifications";
@@ -149,7 +150,10 @@ export async function POST(request: NextRequest) {
     let finalOrganizationId: string | null = null;
 
     if (user!.role === "ORGANIZER") {
-      const gate = await assertOrganizerCanCreateEvents(user!.id);
+      const gate =
+        status === "PUBLISHED"
+          ? await assertOrganizerCanPublishEvents(user!.id)
+          : await assertOrganizerCanCreateEvents(user!.id);
       if (!gate.ok) {
         return NextResponse.json(
           { error: gate.message, code: gate.code },

@@ -3,7 +3,7 @@ import { randomUUID } from "crypto";
 import { prisma } from "@/lib/db/prisma";
 import { getSession, hasRole } from "@/lib/auth/session";
 import { updateEventSchema } from "@/lib/validations/schemas";
-import { userOwnsEvent } from "@/lib/auth/event-access";
+import { userOwnsEvent, assertOrganizerHasNoUnpaidCommission } from "@/lib/auth/event-access";
 import { hashTicketPassword, optionalDate } from "@/lib/ticket-access";
 import {
   mapTicketTypeCreateData,
@@ -240,6 +240,24 @@ export async function PATCH(
       currentStatus: existingMeta?.status,
     });
     if (statusActive) {
+      if (
+        statusActive.status === "PUBLISHED" &&
+        existingMeta?.status !== "PUBLISHED"
+      ) {
+        const ev = await prisma.event.findUnique({
+          where: { id: params.id },
+          select: { organizerId: true },
+        });
+        if (ev?.organizerId) {
+          const unpaid = await assertOrganizerHasNoUnpaidCommission(ev.organizerId);
+          if (!unpaid.ok) {
+            return NextResponse.json(
+              { error: unpaid.message, code: unpaid.code },
+              { status: 403 }
+            );
+          }
+        }
+      }
       if (eventData.status !== undefined) updateData.status = statusActive.status;
       if (statusActive.status === "DRAFT") {
         updateData.isActive = false;

@@ -1,6 +1,11 @@
 import { prisma } from "@/lib/db/prisma";
 import type { CommissionRule, CommissionType } from "@prisma/client";
 import { calculateServiceFee } from "@/lib/utils";
+import {
+  getDefaultPlatformFeePct,
+  getPaymentsProvider,
+  type PaymentsProvider,
+} from "@/lib/payments/codi-config";
 
 export interface CommissionSplit {
   subtotalCents: number;
@@ -111,15 +116,24 @@ export function calculateServiceFeeCents(subtotalCents: number): number {
 export function calculateSplit(
   subtotalPesos: number,
   rule: CommissionRule | null,
-  options?: { includeServiceFee?: boolean }
+  options?: { includeServiceFee?: boolean; provider?: PaymentsProvider }
 ): CommissionSplit {
   const includeServiceFee = options?.includeServiceFee ?? true;
+  const provider = options?.provider ?? getPaymentsProvider();
   const subtotalCents = Math.round(subtotalPesos * 100);
-  const platformFeeCents = calculatePlatformFeeCents(subtotalCents, rule);
+  let platformFeeCents = calculatePlatformFeeCents(subtotalCents, rule);
+  if (provider === "codi" && !rule) {
+    platformFeeCents = Math.round(subtotalCents * getDefaultPlatformFeePct());
+  }
+  // En CoDi no hay comisión de tarjeta: el cliente solo paga la comisión de plataforma.
+  // El organizador recibe el total en su CLABE y después le paga esa comisión a Nocturna.
   const serviceFeeCents = includeServiceFee
-    ? calculateServiceFeeCents(subtotalCents)
+    ? provider === "codi"
+      ? platformFeeCents
+      : calculateServiceFeeCents(subtotalCents)
     : 0;
-  const organizerNetCents = subtotalCents - platformFeeCents;
+  const organizerNetCents =
+    provider === "codi" ? subtotalCents : subtotalCents - platformFeeCents;
   const totalCents = subtotalCents + serviceFeeCents;
 
   return {
@@ -150,7 +164,10 @@ export async function calculateSaleAmounts(
   });
 
   const includeServiceFee = true;
-  const split = calculateSplit(subtotalPesos, rule, { includeServiceFee });
+  const split = calculateSplit(subtotalPesos, rule, {
+    includeServiceFee,
+    provider: getPaymentsProvider(),
+  });
 
   return {
     ...split,

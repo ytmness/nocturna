@@ -12,6 +12,7 @@ import { PendingApprovalsManager } from "@/components/admin/PendingApprovalsMana
 import { StaffManager } from "@/components/admin/StaffManager";
 import { VenuesManager } from "@/components/admin/VenuesManager";
 import { formatStripeRequirements } from "@/lib/payments/stripe-requirements";
+import { CodiCommissionPanel } from "@/components/organizador/CodiCommissionPanel";
 import { ProductTour } from "@/components/onboarding/ProductTour";
 import { useProductTour } from "@/components/onboarding/useProductTour";
 import { ORGANIZER_TOUR } from "@/components/onboarding/tours";
@@ -347,6 +348,8 @@ export default function OrganizadorPageContent() {
             ) : (
               <PendingApprovalsManager />
             )}
+
+            <CodiCommissionPanel />
 
             <section className="nocturna-card overflow-hidden" data-tour="org-stripe">
               <button

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db/prisma";
 import { getSession } from "@/lib/auth/session";
 import { calculateSaleAmounts } from "@/lib/payments/commissions";
-import { isStripeEnabled } from "@/lib/payments/config";
+import { isStripePaymentsActive } from "@/lib/payments/config";
 import {
   effectiveTicketPriceAt,
 } from "@/lib/ticket-pricing";
@@ -16,7 +16,7 @@ export const dynamic = "force-dynamic";
  */
 export async function POST(request: NextRequest) {
   try {
-    if (!isStripeEnabled()) {
+    if (!isStripePaymentsActive()) {
       return NextResponse.json(
         {
           error:
