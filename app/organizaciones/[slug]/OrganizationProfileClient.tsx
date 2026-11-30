@@ -66,7 +66,7 @@ export default function OrganizationProfileClient({ slug }: OrganizationProfileC
 
   if (loading) {
     return (
-      <div className="min-h-screen somnus-bg-main flex items-center justify-center">
+      <div className="min-h-screen nocturna-bg-main flex items-center justify-center">
         <div className="w-12 h-12 border-2 border-white/30 border-t-white rounded-full animate-spin" />
       </div>
     );
@@ -74,7 +74,7 @@ export default function OrganizationProfileClient({ slug }: OrganizationProfileC
 
   if (!profile) {
     return (
-      <div className="min-h-screen somnus-bg-main text-white flex flex-col items-center justify-center gap-4">
+      <div className="min-h-screen nocturna-bg-main text-white flex flex-col items-center justify-center gap-4">
         <p>Organización no encontrada</p>
         <Link href="/organizaciones" className="text-white/60 hover:text-white underline">
           Ver organizaciones
@@ -84,12 +84,12 @@ export default function OrganizationProfileClient({ slug }: OrganizationProfileC
   }
 
   return (
-    <div className="min-h-screen somnus-bg-main text-white">
+    <div className="min-h-screen nocturna-bg-main text-white">
       <div className="relative">
         <SiteHeader eventsHref="/" onUserChange={(u) => setUser(u)} />
       </div>
 
-      <main className="somnus-page-under-header max-w-3xl mx-auto px-4 pb-16 space-y-6">
+      <main className="nocturna-page-under-header max-w-3xl mx-auto px-4 pb-16 space-y-6">
         <OrganizationProfileHeader
           profile={profile}
           isLoggedIn={!!user}

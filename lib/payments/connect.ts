@@ -106,13 +106,13 @@ export async function createConnectedAccount(
       business_type: "individual",
       business_profile: {
         mcc: "7922",
-        url: "https://somnus.live",
-        product_description: "Venta de boletos para eventos en vivo (Somnus)",
+        url: "https://nocturna.live",
+        product_description: "Venta de boletos para eventos en vivo (Nocturna)",
       },
       metadata: {
         organizerId: organizer.id,
         userId: organizer.userId,
-        source: "somnus.live",
+        source: "nocturna.live",
       },
     });
 
@@ -129,7 +129,7 @@ export async function createConnectedAccount(
     const msg = err instanceof Error ? err.message : String(err);
     if (msg.includes("signed up for Connect")) {
       const e = new Error(
-        "Stripe Connect no está activado en la cuenta de Somnus. El administrador debe activarlo en dashboard.stripe.com/connect"
+        "Stripe Connect no está activado en la cuenta de Nocturna. El administrador debe activarlo en dashboard.stripe.com/connect"
       );
       (e as Error & { code: string }).code = "STRIPE_CONNECT_NOT_ENABLED";
       throw e;
@@ -154,8 +154,8 @@ export async function prefillConnectedAccount(organizerId: string): Promise<void
     await stripe.accounts.update(organizer.stripeAccountId, {
       business_profile: {
         mcc: "7922",
-        url: "https://somnus.live",
-        product_description: "Venta de boletos para eventos en vivo (Somnus)",
+        url: "https://nocturna.live",
+        product_description: "Venta de boletos para eventos en vivo (Nocturna)",
       },
     });
   } catch {

@@ -49,7 +49,7 @@ Si prefieres usar Prisma directamente desde el servidor:
 ssh root@144.202.72.150
 
 # 2. Ir al directorio
-cd /var/www/somnus
+cd /var/www/nocturna
 
 # 3. Verificar que .env está configurado correctamente
 cat .env | grep DATABASE_URL
@@ -147,7 +147,7 @@ ORDER BY tablename, indexname;
 3. **Build y deploy**:
    ```bash
    npm run build
-   pm2 restart somnus
+   pm2 restart nocturna
    ```
 
 ---
@@ -171,5 +171,5 @@ ORDER BY tablename, indexname;
 
 - `scripts/create-database-schema.sql` - Script SQL completo
 - `ENV_SERVIDOR_POOLER.md` - Configuración de conexión
-- `COMANDOS_SERVIDOR_SOMNUS.md` - Comandos del servidor
+- `COMANDOS_SERVIDOR_NOCTURNA.md` - Comandos del servidor
 - `prisma/schema.prisma` - Schema de Prisma (referencia)

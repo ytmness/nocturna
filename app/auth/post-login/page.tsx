@@ -20,7 +20,7 @@ function PostLoginContent() {
       let requestedRedirect = queryRedirect;
       if (!requestedRedirect) {
         try {
-          requestedRedirect = sessionStorage.getItem("somnus-post-login-redirect");
+          requestedRedirect = sessionStorage.getItem("nocturna-post-login-redirect");
         } catch {
           // ignore
         }
@@ -50,7 +50,7 @@ function PostLoginContent() {
 
         if (!cancelled) {
           try {
-            sessionStorage.removeItem("somnus-post-login-redirect");
+            sessionStorage.removeItem("nocturna-post-login-redirect");
           } catch {
             // ignore
           }
@@ -71,10 +71,10 @@ function PostLoginContent() {
   }, [queryRedirect, fromApp, router]);
 
   return (
-    <div className="min-h-screen somnus-bg-main flex items-center justify-center p-4">
+    <div className="min-h-screen nocturna-bg-main flex items-center justify-center p-4">
       <div className="text-center space-y-4">
         <div className="w-12 h-12 border-2 border-white/30 border-t-white rounded-full animate-spin mx-auto" />
-        <p className="somnus-text-body text-sm">{message}</p>
+        <p className="nocturna-text-body text-sm">{message}</p>
       </div>
     </div>
   );
@@ -84,7 +84,7 @@ export default function PostLoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen somnus-bg-main flex items-center justify-center">
+        <div className="min-h-screen nocturna-bg-main flex items-center justify-center">
           <div className="w-12 h-12 border-2 border-white/30 border-t-white rounded-full animate-spin" />
         </div>
       }

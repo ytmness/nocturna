@@ -127,7 +127,7 @@ export async function POST(request: NextRequest) {
         serviceFeeAmount: String(amounts.serviceFeeCents),
         connectedAccountId: connectedAccountId || "",
         chargeType: connectedAccountId ? "destination" : "platform",
-        source: "somnus.live",
+        source: "nocturna.live",
         requiresApproval: String(sale.approvalStatus === "PENDING"),
         depositOnly: String(sale.depositOnly),
       },

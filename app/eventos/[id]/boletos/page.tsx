@@ -611,16 +611,16 @@ export default function EventBoletosPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen somnus-events-bg overflow-x-hidden">
+      <div className="min-h-screen nocturna-events-bg overflow-x-hidden">
         <header className="absolute top-0 left-0 right-0 z-30 px-4 sm:px-6 lg:px-12 py-4 sm:py-5">
           <span
             className="text-white/90 text-xs sm:text-sm font-medium uppercase tracking-wider"
             translate="no"
           >
-            SOMNUS
+            NOCTURNA
           </span>
         </header>
-        <main className="somnus-page-under-header pb-16 px-4 sm:px-6 lg:px-8">
+        <main className="nocturna-page-under-header pb-16 px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
             <div className="lg:col-span-5">
               <div className="aspect-[3/4] rounded-2xl bg-white/5 animate-pulse" />
@@ -640,20 +640,20 @@ export default function EventBoletosPage() {
 
   if (loadError || !event) {
     return (
-      <div className="min-h-screen somnus-bg-main flex items-center justify-center px-4">
+      <div className="min-h-screen nocturna-bg-main flex items-center justify-center px-4">
         <div className="text-center max-w-md">
-          <h1 className="somnus-display text-3xl mb-4">Event unavailable</h1>
-          <p className="somnus-lede mx-auto mb-8 text-center">
+          <h1 className="nocturna-display text-3xl mb-4">Event unavailable</h1>
+          <p className="nocturna-lede mx-auto mb-8 text-center">
             We could not load this event. Check your connection and try again.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <button type="button" onClick={() => void loadEvent()} className="somnus-btn">
+            <button type="button" onClick={() => void loadEvent()} className="nocturna-btn">
               Try again
             </button>
             <button
               type="button"
               onClick={() => router.push("/")}
-              className="somnus-nav-link px-8 py-3.5 border border-white/30 text-white/90 uppercase tracking-wider text-sm"
+              className="nocturna-nav-link px-8 py-3.5 border border-white/30 text-white/90 uppercase tracking-wider text-sm"
             >
               Back to home
             </button>
@@ -664,15 +664,15 @@ export default function EventBoletosPage() {
   }
 
   return (
-    <div className="min-h-screen somnus-events-bg overflow-x-hidden">
+    <div className="min-h-screen nocturna-events-bg overflow-x-hidden">
       <SiteHeader eventsHref="/" />
 
-      <main className="somnus-page-under-header pb-28 lg:pb-16 px-4 sm:px-6 lg:px-8">
+      <main className="nocturna-page-under-header pb-28 lg:pb-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto">
           <button
             type="button"
             onClick={() => router.push(`/eventos/${eventId}`)}
-            className="somnus-nav-link relative z-0 inline-flex items-center gap-2 text-white/70 hover:text-white text-sm mb-6"
+            className="nocturna-nav-link relative z-0 inline-flex items-center gap-2 text-white/70 hover:text-white text-sm mb-6"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden />
             Back to event
@@ -682,7 +682,7 @@ export default function EventBoletosPage() {
             <span className="inline-block text-xs uppercase tracking-widest text-white/70 mb-1">
               {event.venue}
             </span>
-            <h1 className="somnus-title-secondary text-2xl md:text-3xl uppercase tracking-wider font-bold">
+            <h1 className="nocturna-title-secondary text-2xl md:text-3xl uppercase tracking-wider font-bold">
               {event.artist}
             </h1>
             {!sessionUser && (
@@ -691,7 +691,7 @@ export default function EventBoletosPage() {
                 <button
                   type="button"
                   onClick={() => requireAccount()}
-                  className="somnus-nav-link text-white underline underline-offset-2"
+                  className="nocturna-nav-link text-white underline underline-offset-2"
                 >
                   Continuar
                 </button>
@@ -700,7 +700,7 @@ export default function EventBoletosPage() {
           </div>
 
           <div className="mb-8">
-            <h2 className="somnus-title-secondary text-xl mb-6">
+            <h2 className="nocturna-title-secondary text-xl mb-6">
               Select tickets
             </h2>
 
@@ -808,7 +808,7 @@ export default function EventBoletosPage() {
                                   onClick={() => handleQuantityChange(tt, -1)}
                                   disabled={qty === 0}
                                   aria-label={`Decrease ${tt.name} quantity`}
-                                  className="somnus-nav-link p-2 text-white/80 hover:text-white hover:bg-white/10 disabled:opacity-40 disabled:cursor-not-allowed rounded-l-lg"
+                                  className="nocturna-nav-link p-2 text-white/80 hover:text-white hover:bg-white/10 disabled:opacity-40 disabled:cursor-not-allowed rounded-l-lg"
                                 >
                                   <Minus className="w-4 h-4" aria-hidden />
                                 </button>
@@ -820,7 +820,7 @@ export default function EventBoletosPage() {
                                   onClick={() => handleQuantityChange(tt, 1)}
                                   disabled={qty >= maxQ || qty >= available}
                                   aria-label={`Increase ${tt.name} quantity`}
-                                  className="somnus-nav-link p-2 text-white/80 hover:text-white hover:bg-white/10 disabled:opacity-40 disabled:cursor-not-allowed rounded-r-lg"
+                                  className="nocturna-nav-link p-2 text-white/80 hover:text-white hover:bg-white/10 disabled:opacity-40 disabled:cursor-not-allowed rounded-r-lg"
                                 >
                                   <Plus className="w-4 h-4" aria-hidden />
                                 </button>
@@ -844,7 +844,7 @@ export default function EventBoletosPage() {
                                   const n = Number(e.target.value);
                                   setGuestCounts((g) => ({ ...g, [tt.id]: n }));
                                 }}
-                                className="somnus-input max-w-[8rem]"
+                                className="nocturna-input max-w-[8rem]"
                               >
                                 {tt.groupPriceRows.map((row) => (
                                   <option
@@ -879,7 +879,7 @@ export default function EventBoletosPage() {
                                   }))
                                 }
                                 placeholder="Access password"
-                                className="somnus-input pl-10"
+                                className="nocturna-input pl-10"
                                 disabled={Boolean(passwordTokens[tt.id])}
                               />
                             </div>
@@ -913,7 +913,7 @@ export default function EventBoletosPage() {
 
                 {addOns.length > 0 && (
                   <div className="mb-8 mt-10">
-                    <h2 className="somnus-title-secondary text-xl mb-4">
+                    <h2 className="nocturna-title-secondary text-xl mb-4">
                       Add-ons
                     </h2>
                     <div className="space-y-3">
@@ -988,7 +988,7 @@ export default function EventBoletosPage() {
                     type="button"
                     onClick={handleAddToCart}
                     disabled={selectionCount === 0}
-                    className="somnus-btn flex-1 py-4 text-base"
+                    className="nocturna-btn flex-1 py-4 text-base"
                   >
                     Buy Tickets
                   </Button>
@@ -1024,7 +1024,7 @@ export default function EventBoletosPage() {
               type="button"
               onClick={handleAddToCart}
               disabled={selectionCount === 0}
-              className="somnus-btn shrink-0 px-5 py-3 text-sm"
+              className="nocturna-btn shrink-0 px-5 py-3 text-sm"
             >
               Buy tickets
             </button>
@@ -1053,7 +1053,7 @@ export default function EventBoletosPage() {
               <button
                 type="button"
                 onClick={() => setShowCart(false)}
-                className="somnus-nav-link text-white/70 hover:text-white p-2"
+                className="nocturna-nav-link text-white/70 hover:text-white p-2"
                 aria-label="Close cart"
               >
                 <X className="w-5 h-5" aria-hidden />
@@ -1082,7 +1082,7 @@ export default function EventBoletosPage() {
                         <button
                           type="button"
                           onClick={() => handleRemoveFromCart(i)}
-                          className="somnus-nav-link text-white/50 hover:text-red-400 p-1"
+                          className="nocturna-nav-link text-white/50 hover:text-red-400 p-1"
                           aria-label={`Remove ${item.name}`}
                         >
                           <X className="w-4 h-4" aria-hidden />
@@ -1119,7 +1119,7 @@ export default function EventBoletosPage() {
                         setDiscountCodeInput(e.target.value);
                         setAppliedDiscount(null);
                       }}
-                      className="somnus-input flex-1 text-sm"
+                      className="nocturna-input flex-1 text-sm"
                     />
                     <Button
                       type="button"
@@ -1176,7 +1176,7 @@ export default function EventBoletosPage() {
                       setShowCart(false);
                       setShowCheckoutModal(true);
                     }}
-                    className="somnus-btn w-full mt-4"
+                    className="nocturna-btn w-full mt-4"
                   >
                     Proceed to payment
                   </Button>
@@ -1202,7 +1202,7 @@ export default function EventBoletosPage() {
               <button
                 type="button"
                 onClick={() => setShowCheckoutModal(false)}
-                className="somnus-nav-link text-white/70 hover:text-white p-1"
+                className="nocturna-nav-link text-white/70 hover:text-white p-1"
                 aria-label="Close checkout"
               >
                 <X className="w-6 h-6" aria-hidden />
@@ -1221,7 +1221,7 @@ export default function EventBoletosPage() {
                   onChange={(e) =>
                     setCheckoutData({ ...checkoutData, buyerName: e.target.value })
                   }
-                  className="somnus-input"
+                  className="nocturna-input"
                 />
               </div>
               <div>
@@ -1236,7 +1236,7 @@ export default function EventBoletosPage() {
                   onChange={(e) =>
                     setCheckoutData({ ...checkoutData, buyerEmail: e.target.value })
                   }
-                  className="somnus-input"
+                  className="nocturna-input"
                 />
               </div>
               <div>
@@ -1251,7 +1251,7 @@ export default function EventBoletosPage() {
                   onChange={(e) =>
                     setCheckoutData({ ...checkoutData, buyerPhone: e.target.value })
                   }
-                  className="somnus-input"
+                  className="nocturna-input"
                 />
               </div>
               <div className="liquid-glass p-4 rounded-xl mt-4 space-y-2">
@@ -1305,7 +1305,7 @@ export default function EventBoletosPage() {
               <Button
                 type="button"
                 onClick={handleCheckout}
-                className="flex-1 somnus-btn"
+                className="flex-1 nocturna-btn"
                 disabled={isProcessingCheckout}
               >
                 {isProcessingCheckout ? "Processing…" : "Confirm purchase"}

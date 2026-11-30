@@ -1,9 +1,9 @@
-# 🚀 Guía de Despliegue - Servidor Somnus
+# 🚀 Guía de Despliegue - Servidor Nocturna
 
 ## 📋 Información del Servidor
 - **IP Address**: 144.202.72.150
 - **Usuario**: root
-- **Dominio**: somnus.live
+- **Dominio**: nocturna.live
 - **Sistema**: Ubuntu (asumido)
 
 ---
@@ -67,17 +67,17 @@ pm2 -v
 
 ---
 
-## 📂 PASO 5: Clonar el Repositorio de Somnus
+## 📂 PASO 5: Clonar el Repositorio de Nocturna
 
 ```bash
 # Ir al directorio de aplicaciones
 cd /var/www
 
-# Clonar el repositorio de Somnus
-git clone https://github.com/ytmness/somnus.git
+# Clonar el repositorio de Nocturna
+git clone https://github.com/ytmness/nocturna.git
 
 # Entrar al directorio
-cd somnus
+cd nocturna
 ```
 
 ---
@@ -104,11 +104,11 @@ SUPABASE_SERVICE_ROLE_KEY="tu-service-role-key-aqui"
 JWT_SECRET="tu-jwt-secret-super-seguro-aqui"
 
 # Next.js - IMPORTANTE: Usar el dominio
-NEXT_PUBLIC_APP_URL="https://somnus.live"
-NEXT_PUBLIC_APP_NAME="Somnus - Boletera"
+NEXT_PUBLIC_APP_URL="https://nocturna.live"
+NEXT_PUBLIC_APP_NAME="Nocturna - Boletera"
 
 # QR Secret
-QR_SECRET_KEY="somnus-qr-secret-2025-cambiar-en-produccion"
+QR_SECRET_KEY="nocturna-qr-secret-2025-cambiar-en-produccion"
 
 # Node Environment
 NODE_ENV="production"
@@ -146,7 +146,7 @@ npm run build
 
 ```bash
 # Iniciar aplicación con PM2
-pm2 start npm --name "somnus" -- start
+pm2 start npm --name "nocturna" -- start
 
 # Configurar PM2 para iniciar al arrancar el servidor
 pm2 startup
@@ -156,7 +156,7 @@ pm2 save
 pm2 status
 
 # Ver logs en tiempo real
-pm2 logs somnus
+pm2 logs nocturna
 ```
 
 ---
@@ -173,7 +173,7 @@ apt install -y nginx
 
 ```bash
 # Crear configuración del sitio
-nano /etc/nginx/sites-available/somnus
+nano /etc/nginx/sites-available/nocturna
 ```
 
 Pega esta configuración:
@@ -181,7 +181,7 @@ Pega esta configuración:
 ```nginx
 server {
     listen 80;
-    server_name somnus.live www.somnus.live;
+    server_name nocturna.live www.nocturna.live;
 
     location / {
         proxy_pass http://localhost:3000;
@@ -203,7 +203,7 @@ server {
 
 ```bash
 # Crear enlace simbólico
-ln -s /etc/nginx/sites-available/somnus /etc/nginx/sites-enabled/
+ln -s /etc/nginx/sites-available/nocturna /etc/nginx/sites-enabled/
 
 # Eliminar sitio por defecto
 rm -f /etc/nginx/sites-enabled/default
@@ -243,7 +243,7 @@ ufw status
    - Nombre: `@`
    - Valor: `144.202.72.150`
    - TTL: `600 segundos`
-3. Verifica que el CNAME de `www` apunte a `somnus.live.`
+3. Verifica que el CNAME de `www` apunte a `nocturna.live.`
 4. Espera 5-30 minutos para propagación DNS
 
 ---
@@ -256,7 +256,7 @@ apt update
 apt install -y certbot python3-certbot-nginx
 
 # Obtener certificado SSL
-certbot --nginx -d somnus.live -d www.somnus.live
+certbot --nginx -d nocturna.live -d www.nocturna.live
 
 # Seguir las instrucciones:
 # - Ingresa tu email
@@ -271,7 +271,7 @@ certbot --nginx -d somnus.live -d www.somnus.live
 
 Abre tu navegador y ve a:
 
-**https://somnus.live**
+**https://nocturna.live**
 
 ¡Deberías ver tu aplicación funcionando con HTTPS! 🎉
 
@@ -284,19 +284,19 @@ Abre tu navegador y ve a:
 pm2 status
 
 # Ver logs en tiempo real
-pm2 logs somnus
+pm2 logs nocturna
 
 # Ver logs de errores
-pm2 logs somnus --err
+pm2 logs nocturna --err
 
 # Reiniciar aplicación
-pm2 restart somnus
+pm2 restart nocturna
 
 # Detener aplicación
-pm2 stop somnus
+pm2 stop nocturna
 
 # Eliminar aplicación de PM2
-pm2 delete somnus
+pm2 delete nocturna
 
 # Ver uso de recursos
 pm2 monit
@@ -311,7 +311,7 @@ pm2 monit
 ssh root@144.202.72.150
 
 # Ir al directorio
-cd /var/www/somnus
+cd /var/www/nocturna
 
 # Obtener cambios
 git pull origin main
@@ -327,7 +327,7 @@ npm run db:push
 npm run build
 
 # Reiniciar
-pm2 restart somnus
+pm2 restart nocturna
 ```
 
 ---
@@ -349,7 +349,7 @@ Sigue las instrucciones para establecer una nueva contraseña segura.
 
 ```bash
 # Ver logs
-pm2 logs somnus
+pm2 logs nocturna
 
 # Verificar que Next.js está corriendo
 netstat -tlnp | grep 3000
@@ -362,20 +362,20 @@ nginx -t
 ### Error de base de datos
 
 ```bash
-cd /var/www/somnus
+cd /var/www/nocturna
 npm run db:push
-pm2 restart somnus
+pm2 restart nocturna
 ```
 
 ### Cambios no se reflejan
 
 ```bash
-cd /var/www/somnus
+cd /var/www/nocturna
 git pull
 npm install
 npm run build
-pm2 restart somnus
-pm2 logs somnus
+pm2 restart nocturna
+pm2 logs nocturna
 ```
 
 ### SSL no funciona
@@ -407,11 +407,11 @@ ssh root@144.202.72.150
 2. ✅ Actualizar sistema: `apt update && apt upgrade -y`
 3. ✅ Instalar Node.js 20
 4. ✅ Instalar PM2: `npm install -g pm2`
-5. ✅ Clonar repo en `/var/www/somnus`
-6. ✅ Configurar `.env` con `NEXT_PUBLIC_APP_URL="https://somnus.live"`
+5. ✅ Clonar repo en `/var/www/nocturna`
+6. ✅ Configurar `.env` con `NEXT_PUBLIC_APP_URL="https://nocturna.live"`
 7. ✅ Instalar dependencias: `npm install`
 8. ✅ Build: `npm run build`
-9. ✅ Iniciar: `pm2 start npm --name "somnus" -- start`
+9. ✅ Iniciar: `pm2 start npm --name "nocturna" -- start`
 10. ✅ Instalar Nginx y configurar
 11. ✅ Configurar DNS en GoDaddy (A record → 144.202.72.150)
 12. ✅ Instalar SSL con Certbot
@@ -422,14 +422,14 @@ ssh root@144.202.72.150
 
 ## 🎉 ¡Listo!
 
-Tu aplicación Somnus estará disponible en: **https://somnus.live**
+Tu aplicación Nocturna estará disponible en: **https://nocturna.live**
 
 ---
 
 ## 📝 Notas Importantes
 
-- **Repositorio**: Usa `https://github.com/ytmness/somnus.git` (NO boletera)
-- **Nombre PM2**: `somnus` (no boletera)
-- **Directorio**: `/var/www/somnus` (no boletera)
-- **Dominio**: `somnus.live`
+- **Repositorio**: Usa `https://github.com/ytmness/nocturna.git` (NO boletera)
+- **Nombre PM2**: `nocturna` (no boletera)
+- **Directorio**: `/var/www/nocturna` (no boletera)
+- **Dominio**: `nocturna.live`
 - **IP**: `144.202.72.150`

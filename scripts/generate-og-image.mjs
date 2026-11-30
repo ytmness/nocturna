@@ -1,5 +1,5 @@
 /**
- * Genera la imagen Open Graph de Somnus (1200×630) para previews al compartir links.
+ * Genera la imagen Open Graph de Nocturna (1200×630) para previews al compartir links.
  *
  *   node scripts/generate-og-image.mjs
  */
@@ -8,8 +8,8 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const WORDMARK = path.join(ROOT, "public", "assets", "SOMNUS LOGO BLANCO.png");
-const OUT = path.join(ROOT, "public", "assets", "og-somnus.jpg");
+const WORDMARK = path.join(ROOT, "public", "assets", "NOCTURNA LOGO BLANCO.png");
+const OUT = path.join(ROOT, "public", "assets", "og-nocturna.jpg");
 
 const WIDTH = 1200;
 const HEIGHT = 630;

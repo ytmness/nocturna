@@ -18,14 +18,14 @@ ls -la /etc/apache2/sites-available/
 ls -la /etc/apache2/sites-enabled/
 ```
 
-### Ver configuración de somnus
+### Ver configuración de nocturna
 
 ```bash
-# Ver configuración de Nginx para somnus
-cat /etc/nginx/sites-available/somnus
+# Ver configuración de Nginx para nocturna
+cat /etc/nginx/sites-available/nocturna
 
 # Ver si el enlace simbólico existe
-ls -la /etc/nginx/sites-enabled/somnus
+ls -la /etc/nginx/sites-enabled/nocturna
 ```
 
 ---
@@ -37,41 +37,41 @@ ls -la /etc/nginx/sites-enabled/somnus
 Si quieres usar solo Nginx para todos los sitios:
 
 ```bash
-# 1. Verificar configuración de somnus
-cat /etc/nginx/sites-available/somnus
+# 1. Verificar configuración de nocturna
+cat /etc/nginx/sites-available/nocturna
 
 # 2. Verificar que el enlace existe (ya existe según el error)
-ls -la /etc/nginx/sites-enabled/somnus
+ls -la /etc/nginx/sites-enabled/nocturna
 
 # 3. Verificar sintaxis de Nginx
 nginx -t
 
-# 4. Si Apache está corriendo y quieres detenerlo solo para somnus,
+# 4. Si Apache está corriendo y quieres detenerlo solo para nocturna,
 #    puedes configurar Apache para que no use el puerto 80
 #    O simplemente dejar ambos corriendo y usar diferentes puertos
 ```
 
-### Opción 2: Usar Apache para Otros Sitios, Nginx para Somnus
+### Opción 2: Usar Apache para Otros Sitios, Nginx para Nocturna
 
 Si otros sitios necesitan Apache:
 
 ```bash
 # Configurar Apache para usar puerto 8080 u otro
-# Y dejar Nginx en puerto 80 para somnus
+# Y dejar Nginx en puerto 80 para nocturna
 
 # O usar diferentes dominios/subdominios
 ```
 
-### Opción 3: Verificar que la Configuración de Somnus es Correcta
+### Opción 3: Verificar que la Configuración de Nocturna es Correcta
 
 ```bash
 # Ver contenido del archivo de configuración
-cat /etc/nginx/sites-available/somnus
+cat /etc/nginx/sites-available/nocturna
 
 # Debería tener algo como:
 # server {
 #     listen 80;
-#     server_name somnus.live www.somnus.live;
+#     server_name nocturna.live www.nocturna.live;
 #     ...
 # }
 ```
@@ -84,24 +84,24 @@ cat /etc/nginx/sites-available/somnus
 
 ```bash
 # El enlace ya existe, verificar que apunta correctamente
-ls -la /etc/nginx/sites-enabled/somnus
+ls -la /etc/nginx/sites-enabled/nocturna
 
 # Debería mostrar algo como:
-# somnus -> /etc/nginx/sites-available/somnus
+# nocturna -> /etc/nginx/sites-available/nocturna
 ```
 
 ### Paso 2: Verificar Contenido del Archivo
 
 ```bash
 # Ver configuración completa
-cat /etc/nginx/sites-available/somnus
+cat /etc/nginx/sites-available/nocturna
 ```
 
 ### Paso 3: Si el Archivo Está Vacío o Incorrecto
 
 ```bash
 # Editar configuración
-nano /etc/nginx/sites-available/somnus
+nano /etc/nginx/sites-available/nocturna
 ```
 
 **Pega esta configuración:**
@@ -109,7 +109,7 @@ nano /etc/nginx/sites-available/somnus
 ```nginx
 server {
     listen 80;
-    server_name somnus.live www.somnus.live;
+    server_name nocturna.live www.nocturna.live;
 
     location / {
         proxy_pass http://localhost:3000;
@@ -172,11 +172,11 @@ sudo ss -tlnp | grep :3000
 ## 🚀 Comandos Rápidos para Verificar
 
 ```bash
-# 1. Ver configuración de somnus
-cat /etc/nginx/sites-available/somnus
+# 1. Ver configuración de nocturna
+cat /etc/nginx/sites-available/nocturna
 
 # 2. Verificar enlace
-ls -la /etc/nginx/sites-enabled/somnus
+ls -la /etc/nginx/sites-enabled/nocturna
 
 # 3. Verificar sintaxis
 nginx -t
@@ -198,16 +198,16 @@ sudo ss -tlnp | grep :80
 Si tienes múltiples sitios:
 
 1. **Deja Apache corriendo** si otros sitios lo necesitan
-2. **Configura Nginx** para que maneje solo `somnus.live`
-3. **Asegúrate** de que la configuración de Nginx tiene `server_name somnus.live www.somnus.live`
+2. **Configura Nginx** para que maneje solo `nocturna.live`
+3. **Asegúrate** de que la configuración de Nginx tiene `server_name nocturna.live www.nocturna.live`
 4. **Nginx y Apache pueden coexistir** si usan diferentes puertos o diferentes dominios
 
 ---
 
 ## ✅ Checklist
 
-- [ ] Configuración de somnus existe en `/etc/nginx/sites-available/somnus`
-- [ ] Enlace simbólico existe en `/etc/nginx/sites-enabled/somnus`
+- [ ] Configuración de nocturna existe en `/etc/nginx/sites-available/nocturna`
+- [ ] Enlace simbólico existe en `/etc/nginx/sites-enabled/nocturna`
 - [ ] `nginx -t` pasa sin errores
 - [ ] Nginx está corriendo (`systemctl status nginx`)
 - [ ] Puerto 80 está siendo usado por Nginx o Apache (según tu configuración)

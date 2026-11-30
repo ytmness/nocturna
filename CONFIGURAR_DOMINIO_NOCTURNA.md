@@ -1,4 +1,4 @@
-# 🌐 Configurar Dominio Somnus.live
+# 🌐 Configurar Dominio Nocturna.live
 
 ## 📋 Configuración DNS en GoDaddy
 
@@ -21,7 +21,7 @@ Tu CNAME ya está configurado correctamente:
 ```
 Tipo: CNAME
 Nombre/Host: www
-Valor/Datos: somnus.live.
+Valor/Datos: nocturna.live.
 TTL: 1 Hora
 ```
 
@@ -31,7 +31,7 @@ Este está bien, no lo cambies.
 
 Después de hacer los cambios:
 - Espera **5-30 minutos** para que se propague el DNS
-- Puedes verificar con: `nslookup somnus.live` o `ping somnus.live`
+- Puedes verificar con: `nslookup nocturna.live` o `ping nocturna.live`
 - Debe resolver a: `144.202.72.150`
 
 ---
@@ -48,7 +48,7 @@ ssh root@144.202.72.150
 
 ```bash
 # Editar configuración de Nginx
-nano /etc/nginx/sites-available/somnus
+nano /etc/nginx/sites-available/nocturna
 ```
 
 Reemplaza el contenido con esto:
@@ -56,7 +56,7 @@ Reemplaza el contenido con esto:
 ```nginx
 server {
     listen 80;
-    server_name somnus.live www.somnus.live;
+    server_name nocturna.live www.nocturna.live;
 
     location / {
         proxy_pass http://localhost:3000;
@@ -97,8 +97,8 @@ apt install -y certbot python3-certbot-nginx
 ### Paso 5: Obtener Certificado SSL
 
 ```bash
-# Obtener certificado SSL para somnus.live y www.somnus.live
-certbot --nginx -d somnus.live -d www.somnus.live
+# Obtener certificado SSL para nocturna.live y www.nocturna.live
+certbot --nginx -d nocturna.live -d www.nocturna.live
 ```
 
 **Durante la instalación te preguntará:**
@@ -129,7 +129,7 @@ nano .env
 
 Cambia esta línea:
 ```env
-NEXT_PUBLIC_APP_URL="https://somnus.live"
+NEXT_PUBLIC_APP_URL="https://nocturna.live"
 ```
 
 **Guardar**: `CTRL + O`, `ENTER`, `CTRL + X`
@@ -141,10 +141,10 @@ NEXT_PUBLIC_APP_URL="https://somnus.live"
 npm run build
 
 # Reiniciar PM2
-pm2 restart somnus
+pm2 restart nocturna
 
 # Ver logs para verificar que todo está bien
-pm2 logs somnus
+pm2 logs nocturna
 ```
 
 ---
@@ -155,10 +155,10 @@ pm2 logs somnus
 
 ```bash
 # Desde tu computadora local
-nslookup somnus.live
+nslookup nocturna.live
 # Debe mostrar: 144.202.72.150
 
-ping somnus.live
+ping nocturna.live
 # Debe responder desde 144.202.72.150
 ```
 
@@ -166,7 +166,7 @@ ping somnus.live
 
 Abre en tu navegador:
 ```
-http://somnus.live
+http://nocturna.live
 ```
 
 Deberías ver tu aplicación (sin SSL todavía).
@@ -175,7 +175,7 @@ Deberías ver tu aplicación (sin SSL todavía).
 
 Abre en tu navegador:
 ```
-https://somnus.live
+https://nocturna.live
 ```
 
 Deberías ver tu aplicación con el candado verde 🔒
@@ -184,10 +184,10 @@ Deberías ver tu aplicación con el candado verde 🔒
 
 Abre:
 ```
-http://somnus.live
+http://nocturna.live
 ```
 
-Debería redirigir automáticamente a `https://somnus.live`
+Debería redirigir automáticamente a `https://nocturna.live`
 
 ---
 
@@ -197,8 +197,8 @@ Debería redirigir automáticamente a `https://somnus.live`
 
 ```bash
 # Verificar DNS desde el servidor
-dig somnus.live
-nslookup somnus.live
+dig nocturna.live
+nslookup nocturna.live
 
 # Si no resuelve, espera más tiempo (hasta 24 horas en casos extremos)
 ```
@@ -207,7 +207,7 @@ nslookup somnus.live
 
 - Verifica que el registro A esté apuntando correctamente a `144.202.72.150`
 - Espera más tiempo para propagación DNS
-- Verifica con: `nslookup somnus.live` desde tu computadora
+- Verifica con: `nslookup nocturna.live` desde tu computadora
 
 ### Nginx no inicia
 
@@ -237,7 +237,7 @@ systemctl restart nginx
 pm2 status
 
 # Ver logs
-pm2 logs somnus
+pm2 logs nocturna
 
 # Verificar que Next.js está escuchando en puerto 3000
 netstat -tlnp | grep 3000
@@ -252,7 +252,7 @@ En GoDaddy debes tener:
 | Tipo | Nombre | Valor | TTL |
 |------|--------|-------|-----|
 | A | @ | 144.202.72.150 | 600 seg |
-| CNAME | www | somnus.live. | 1 Hora |
+| CNAME | www | nocturna.live. | 1 Hora |
 | NS | @ | ns47.domaincontrol.com. | 1 Hora |
 | NS | @ | ns48.domaincontrol.com. | 1 Hora |
 | TXT | _dmarc | (mantener como está) | 1 Hora |
@@ -270,10 +270,10 @@ En GoDaddy debes tener:
 - [ ] Registro A configurado apuntando a `144.202.72.150`
 - [ ] CNAME www configurado correctamente
 - [ ] DNS propagado (verificado con nslookup)
-- [ ] Nginx configurado con `server_name somnus.live www.somnus.live`
+- [ ] Nginx configurado con `server_name nocturna.live www.nocturna.live`
 - [ ] Certbot instalado
 - [ ] Certificado SSL obtenido
-- [ ] `.env` actualizado con `https://somnus.live`
+- [ ] `.env` actualizado con `https://nocturna.live`
 - [ ] Aplicación rebuild y reiniciada
 - [ ] HTTPS funcionando correctamente
 - [ ] Redirección HTTP → HTTPS funcionando
@@ -296,11 +296,11 @@ tail -f /var/log/nginx/error.log
 pm2 status
 
 # Ver logs de la aplicación
-pm2 logs somnus
+pm2 logs nocturna
 
 # Reiniciar todo
 systemctl restart nginx
-pm2 restart somnus
+pm2 restart nocturna
 ```
 
 ---
@@ -320,9 +320,9 @@ pm2 restart somnus
 
 4. **Backup**: Antes de hacer cambios importantes, haz backup:
    ```bash
-   cp /etc/nginx/sites-available/somnus /etc/nginx/sites-available/somnus.backup
+   cp /etc/nginx/sites-available/nocturna /etc/nginx/sites-available/nocturna.backup
    ```
 
 ---
 
-¡Listo! Tu dominio `somnus.live` debería estar funcionando con HTTPS. 🎉
+¡Listo! Tu dominio `nocturna.live` debería estar funcionando con HTTPS. 🎉

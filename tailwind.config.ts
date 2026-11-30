@@ -10,7 +10,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Paleta accent Somnus (Tailwind: text-brand-cream, border-brand-gold, etc.)
+        // Paleta accent Nocturna (Tailwind: text-brand-cream, border-brand-gold, etc.)
         brand: {
           // Colores principales - Azul media noche
           black: "#0A0A0A",           // Negro Profundo - Fondo principal

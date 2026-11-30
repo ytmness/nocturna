@@ -60,7 +60,7 @@ Después de eliminar el registro "Parked":
    - O prueba en modo incógnito
 3. **Verifica desde el servidor**:
    ```bash
-   nslookup somnus.live
+   nslookup nocturna.live
    # Debería mostrar solo: 144.202.72.150
    ```
 
@@ -70,7 +70,7 @@ Después de eliminar el registro "Parked":
 
 Después de eliminar "Parked" y esperar la propagación:
 
-1. **Abre en navegador**: `http://somnus.live`
+1. **Abre en navegador**: `http://nocturna.live`
 2. **Debería cargar** tu aplicación Next.js directamente
 3. **NO debería redirigir** a `/lander` ni a ninguna página de parking
 
@@ -84,21 +84,21 @@ Si después de eliminar "Parked" aún redirige:
 
 ```bash
 # Ver configuración de Nginx
-cat /etc/nginx/sites-available/somnus
+cat /etc/nginx/sites-available/nocturna
 
 # Verificar que no hay redirecciones
-grep -i "redirect\|rewrite" /etc/nginx/sites-available/somnus
+grep -i "redirect\|rewrite" /etc/nginx/sites-available/nocturna
 
 # Ver logs de Nginx
-tail -20 /var/log/nginx/somnus-access.log
-tail -20 /var/log/nginx/somnus-error.log
+tail -20 /var/log/nginx/nocturna-access.log
+tail -20 /var/log/nginx/nocturna-error.log
 ```
 
 ### Verificar en Next.js
 
 ```bash
 # Ver si hay middleware o redirecciones en el código
-cd /var/www/somnus
+cd /var/www/nocturna
 grep -r "lander" app/
 grep -r "redirect" app/
 ```
@@ -112,7 +112,7 @@ grep -r "redirect" app/
 - [ ] Registro A `www` → `144.202.72.150` existe
 - [ ] Esperado 5-10 minutos para propagación DNS
 - [ ] Caché del navegador limpiada
-- [ ] Sitio accesible en `http://somnus.live`
+- [ ] Sitio accesible en `http://nocturna.live`
 - [ ] NO redirige a `/lander`
 
 ---

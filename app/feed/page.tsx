@@ -50,12 +50,12 @@ export default function FeedPage() {
   }, [router]);
 
   return (
-    <div className="min-h-screen somnus-bg-main text-white">
+    <div className="min-h-screen nocturna-bg-main text-white">
       <div className="relative">
         <SiteHeader eventsHref="/" />
       </div>
 
-      <main className="somnus-page-under-header max-w-2xl mx-auto px-4 pb-16">
+      <main className="nocturna-page-under-header max-w-2xl mx-auto px-4 pb-16">
         <h1 className="text-2xl font-bold mb-2">Tu feed</h1>
         <p className="text-white/60 text-sm mb-8">
           Publicaciones y eventos de organizaciones que sigues
@@ -86,7 +86,7 @@ export default function FeedPage() {
                 <Link
                   key={item.id}
                   href={`/eventos/${item.event.id}`}
-                  className="somnus-card overflow-hidden block hover:border-white/30 transition-colors"
+                  className="nocturna-card overflow-hidden block hover:border-white/30 transition-colors"
                 >
                   <div className="flex gap-4 p-4">
                     {item.event.imageUrl && (

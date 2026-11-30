@@ -94,7 +94,7 @@ export function SocialLoginButtons({
       const safeRedirect = sanitizeRedirectPath(redirectTo ?? null);
       if (safeRedirect) {
         try {
-          sessionStorage.setItem("somnus-post-login-redirect", safeRedirect);
+          sessionStorage.setItem("nocturna-post-login-redirect", safeRedirect);
         } catch {
           // ignore
         }

@@ -18,8 +18,8 @@ ssh root@144.202.72.150
 
 2. IR AL DIRECTORIO Y DETENER PM2
 ───────────────────────────────────────────────────────────────
-cd /var/www/somnus
-pm2 stop somnus
+cd /var/www/nocturna
+pm2 stop nocturna
 
 ───────────────────────────────────────────────────────────────
 
@@ -43,7 +43,7 @@ git pull origin main
 5. VERIFICAR QUE LOS ARCHIVOS ESTÁN ACTUALIZADOS
 ───────────────────────────────────────────────────────────────
 # Verificar que tiene los cambios
-grep -n "somnus-title" app/page.tsx | head -2
+grep -n "nocturna-title" app/page.tsx | head -2
 grep -n "BRAND IDENTITY" app/page.tsx | head -2
 
 ───────────────────────────────────────────────────────────────
@@ -67,16 +67,16 @@ ls -la .next/static/chunks/ | head -5
 
 8. REINICIAR PM2
 ───────────────────────────────────────────────────────────────
-pm2 restart somnus
+pm2 restart nocturna
 
 # O si no existe:
-pm2 start npm --name "somnus" -- start
+pm2 start npm --name "nocturna" -- start
 
 ───────────────────────────────────────────────────────────────
 
 9. VERIFICAR LOGS
 ───────────────────────────────────────────────────────────────
-pm2 logs somnus --lines 30
+pm2 logs nocturna --lines 30
 
 # Buscar errores o advertencias
 
@@ -94,7 +94,7 @@ curl http://localhost:3000 | head -50
   COMANDOS EN UNA SOLA LÍNEA (copiar y pegar)
 ═══════════════════════════════════════════════════════════════
 
-cd /var/www/somnus && pm2 stop somnus && rm -rf .next node_modules/.cache && git fetch origin && git reset --hard origin/main && git pull origin main && npm run build && pm2 restart somnus && pm2 logs somnus --lines 20
+cd /var/www/nocturna && pm2 stop nocturna && rm -rf .next node_modules/.cache && git fetch origin && git reset --hard origin/main && git pull origin main && npm run build && pm2 restart nocturna && pm2 logs nocturna --lines 20
 
 ───────────────────────────────────────────────────────────────
 
@@ -103,7 +103,7 @@ cd /var/www/somnus && pm2 stop somnus && rm -rf .next node_modules/.cache && git
 ═══════════════════════════════════════════════════════════════
 
 # Verificar configuración de Nginx
-sudo nano /etc/nginx/sites-available/somnus
+sudo nano /etc/nginx/sites-available/nocturna
 
 # Asegurarse de que tiene:
 # proxy_pass http://localhost:3000;

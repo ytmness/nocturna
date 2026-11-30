@@ -75,7 +75,7 @@ export function OrganizationsManager({
   };
 
   return (
-    <section className="somnus-card p-6 space-y-4">
+    <section className="nocturna-card p-6 space-y-4">
       <h2 className="text-xl font-semibold">Mis organizaciones</h2>
       <p className="text-white/60 text-sm">
         Crea marcas con perfil público, publicaciones y mensajes con tus seguidores.

@@ -101,28 +101,28 @@ function VerificarEmailContent() {
   };
 
   return (
-    <div className="min-h-screen somnus-bg-main overflow-x-hidden">
+    <div className="min-h-screen nocturna-bg-main overflow-x-hidden">
       <SiteHeader eventsHref="/" />
 
-      <div className="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 somnus-page-under-header">
+      <div className="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 nocturna-page-under-header">
         <div className="w-full max-w-5xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
             <div className="hidden lg:flex flex-col justify-center space-y-8">
               <div>
-                <p className="somnus-eyebrow mb-3">Verification</p>
-                <h1 className="somnus-display text-4xl md:text-5xl mb-4">
+                <p className="nocturna-eyebrow mb-3">Verification</p>
+                <h1 className="nocturna-display text-4xl md:text-5xl mb-4">
                   Verify your
                 </h1>
                 <div className="mb-6">
                   <Image
-                    src="/assets/SOMNUS LOGO BLANCO.png"
-                    alt="Somnus"
+                    src="/assets/NOCTURNA LOGO BLANCO.png"
+                    alt="Nocturna"
                     width={280}
                     height={84}
                     className="w-48 md:w-56 h-auto object-contain"
                   />
                 </div>
-                <p className="somnus-lede mb-8">
+                <p className="nocturna-lede mb-8">
                   Enter the 8-digit code we sent to your email to finish signing
                   in.
                 </p>
@@ -134,10 +134,10 @@ function VerificarEmailContent() {
                     <Mail className="w-6 h-6 text-[#7BA3E8]" />
                   </div>
                   <div>
-                    <h3 className="somnus-title-secondary text-lg mb-2 uppercase">
+                    <h3 className="nocturna-title-secondary text-lg mb-2 uppercase">
                       8-digit code
                     </h3>
-                    <p className="somnus-text-body text-sm">
+                    <p className="nocturna-text-body text-sm">
                       Check your inbox and spam folder
                     </p>
                   </div>
@@ -148,10 +148,10 @@ function VerificarEmailContent() {
                     <Lock className="w-6 h-6 text-[#7BA3E8]" />
                   </div>
                   <div>
-                    <h3 className="somnus-title-secondary text-lg mb-2 uppercase">
+                    <h3 className="nocturna-title-secondary text-lg mb-2 uppercase">
                       Security
                     </h3>
-                    <p className="somnus-text-body text-sm">
+                    <p className="nocturna-text-body text-sm">
                       The code expires in 10 minutes for your security
                     </p>
                   </div>
@@ -162,10 +162,10 @@ function VerificarEmailContent() {
                     <CheckCircle className="w-6 h-6 text-[#7BA3E8]" />
                   </div>
                   <div>
-                    <h3 className="somnus-title-secondary text-lg mb-2 uppercase">
+                    <h3 className="nocturna-title-secondary text-lg mb-2 uppercase">
                       Quick verification
                     </h3>
-                    <p className="somnus-text-body text-sm">
+                    <p className="nocturna-text-body text-sm">
                       Once verified, you can buy tickets and use your account
                     </p>
                   </div>
@@ -175,12 +175,12 @@ function VerificarEmailContent() {
 
             <div className="flex items-center justify-center">
               <div className="w-full max-w-md">
-                <div className="somnus-card p-6 sm:p-8 lg:p-10">
+                <div className="nocturna-card p-6 sm:p-8 lg:p-10">
                   <div className="lg:hidden text-center mb-8">
-                    <h1 className="somnus-title-secondary text-3xl mb-2 uppercase">
+                    <h1 className="nocturna-title-secondary text-3xl mb-2 uppercase">
                       Verify your email
                     </h1>
-                    <p className="somnus-text-body text-sm">
+                    <p className="nocturna-text-body text-sm">
                       Enter the 8-digit code we sent to your email
                     </p>
                   </div>
@@ -189,10 +189,10 @@ function VerificarEmailContent() {
                     <div className="w-16 h-16 border border-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
                       <Lock className="w-8 h-8 text-[#7BA3E8]" />
                     </div>
-                    <h1 className="somnus-title-secondary text-3xl mb-2 uppercase">
+                    <h1 className="nocturna-title-secondary text-3xl mb-2 uppercase">
                       Verify your email
                     </h1>
-                    <p className="somnus-text-body">
+                    <p className="nocturna-text-body">
                       Enter the 8-digit code we sent to your email
                     </p>
                   </div>
@@ -201,7 +201,7 @@ function VerificarEmailContent() {
                     <div>
                       <label
                         htmlFor="verify-email"
-                        className="block somnus-title-secondary text-sm mb-2 uppercase"
+                        className="block nocturna-title-secondary text-sm mb-2 uppercase"
                       >
                         Email
                       </label>
@@ -215,7 +215,7 @@ function VerificarEmailContent() {
                             setFormData({ ...formData, email: e.target.value });
                             if (emailError) setEmailError(null);
                           }}
-                          className="somnus-input pl-10 disabled:opacity-50"
+                          className="nocturna-input pl-10 disabled:opacity-50"
                           placeholder="you@email.com"
                           required
                           disabled={!!email}
@@ -239,7 +239,7 @@ function VerificarEmailContent() {
                     <div>
                       <label
                         htmlFor="verify-code"
-                        className="block somnus-title-secondary text-sm mb-2 uppercase"
+                        className="block nocturna-title-secondary text-sm mb-2 uppercase"
                       >
                         Verification code
                       </label>
@@ -253,7 +253,7 @@ function VerificarEmailContent() {
                             code: e.target.value.replace(/\D/g, "").slice(0, 8),
                           })
                         }
-                        className="somnus-input text-center text-2xl tracking-widest font-mono"
+                        className="nocturna-input text-center text-2xl tracking-widest font-mono"
                         placeholder="00000000"
                         required
                         maxLength={8}
@@ -261,7 +261,7 @@ function VerificarEmailContent() {
                         inputMode="numeric"
                         autoComplete="one-time-code"
                       />
-                      <p className="somnus-text-body text-sm mt-2 text-center">
+                      <p className="nocturna-text-body text-sm mt-2 text-center">
                         Enter the 8-digit code
                       </p>
                     </div>
@@ -269,7 +269,7 @@ function VerificarEmailContent() {
                     <button
                       type="submit"
                       disabled={isLoading || formData.code.length !== 8}
-                      className="w-full somnus-btn text-base py-6 disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="w-full nocturna-btn text-base py-6 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {isLoading ? (
                         <span className="flex items-center gap-2 justify-center">
@@ -287,7 +287,7 @@ function VerificarEmailContent() {
                       type="button"
                       onClick={handleResendCode}
                       disabled={isResending || !formData.email}
-                      className="somnus-nav-link text-white hover:text-white/80 font-medium inline-flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="nocturna-nav-link text-white hover:text-white/80 font-medium inline-flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       <RefreshCw
                         className={`w-4 h-4 ${isResending ? "animate-spin" : ""}`}
@@ -297,11 +297,11 @@ function VerificarEmailContent() {
                   </div>
 
                   <div className="mt-6 pt-6 border-t border-white/10">
-                    <p className="somnus-text-body text-center text-sm">
+                    <p className="nocturna-text-body text-center text-sm">
                       Back to login?{" "}
                       <Link
                         href="/login"
-                        className="somnus-nav-link text-white hover:underline transition-colors font-medium"
+                        className="nocturna-nav-link text-white hover:underline transition-colors font-medium"
                       >
                         Sign in
                       </Link>
@@ -321,10 +321,10 @@ export default function VerificarEmailPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen somnus-bg-main flex items-center justify-center p-4">
+        <div className="min-h-screen nocturna-bg-main flex items-center justify-center p-4">
           <div className="text-center">
             <div className="w-16 h-16 border-4 border-white/50 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-            <p className="somnus-text-body text-xl">Loading…</p>
+            <p className="nocturna-text-body text-xl">Loading…</p>
           </div>
         </div>
       }

@@ -14,7 +14,7 @@ function PagoExitosoContent() {
 
 export default function PagoExitosoPage() {
   return (
-    <div className="min-h-[100dvh] somnus-bg-main text-white">
+    <div className="min-h-[100dvh] nocturna-bg-main text-white">
       <main className="relative z-10 mx-auto flex w-full max-w-lg flex-col items-center px-4 pb-10 pt-[max(1.5rem,env(safe-area-inset-top))] sm:px-6 sm:pt-10">
         <Suspense
           fallback={

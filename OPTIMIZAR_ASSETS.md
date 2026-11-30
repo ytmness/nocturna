@@ -1,4 +1,4 @@
-# Optimizar assets (videos e imágenes) para Somnus
+# Optimizar assets (videos e imágenes) para Nocturna
 
 Para reducir tiempos de carga, comprime videos e imágenes con estas herramientas.
 
@@ -32,10 +32,10 @@ ffmpeg -i "public/assets/NOMBRE_VIDEO.mp4" \
 - `-an` → sin audio (si no lo necesitas)
 - `faststart` → metadatos al inicio para reproducción temprana
 
-### 3. Optimizar todos los videos SOMNUS
+### 3. Optimizar todos los videos NOCTURNA
 
 ```bash
-cd somnus-main
+cd nocturna-main
 
 # Crear backups y versiones optimizadas
 for f in "SOMNUS VIVA BRUNCH 2.0.mp4" "SOMNUS 30-08-25 AFTERMOVIE 2.0.mp4" "SOMNYS BLACKOUTorBLACKOUT.mp4" "PANORAMA SOMNUSNIGHTS AFTERMOVIE 4.0.mp4"; do

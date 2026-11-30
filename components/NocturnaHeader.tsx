@@ -3,16 +3,16 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
-interface SomnusHeaderProps {
+interface NocturnaHeaderProps {
   user?: any;
   userRole?: string | null;
   showNav?: boolean;
 }
 
 const navLinkClass =
-  "somnus-nav-link text-white/80 text-xs sm:text-sm font-medium uppercase tracking-wider hover:text-white";
+  "nocturna-nav-link text-white/80 text-xs sm:text-sm font-medium uppercase tracking-wider hover:text-white";
 
-export function SomnusHeader({ user: userProp, userRole: userRoleProp, showNav = false }: SomnusHeaderProps) {
+export function NocturnaHeader({ user: userProp, userRole: userRoleProp, showNav = false }: NocturnaHeaderProps) {
   const router = useRouter();
   const [user, setUser] = useState<any>(userProp ?? null);
   const [userRole, setUserRole] = useState<string | null>(userRoleProp ?? null);
@@ -43,15 +43,15 @@ export function SomnusHeader({ user: userProp, userRole: userRoleProp, showNav =
   }, [userProp, userRoleProp]);
 
   return (
-    <header className="somnus-safe-header fixed top-0 left-0 right-0 z-30 px-4 sm:px-6 lg:px-12 flex items-center justify-between gap-3 bg-gradient-to-b from-[#0A0A0A]/95 via-[#0A0A0A]/70 to-transparent">
+    <header className="nocturna-safe-header fixed top-0 left-0 right-0 z-30 px-4 sm:px-6 lg:px-12 flex items-center justify-between gap-3 bg-gradient-to-b from-[#0A0A0A]/95 via-[#0A0A0A]/70 to-transparent">
       <button
         type="button"
         onClick={() => router.push("/")}
-        className="somnus-nav-link relative z-10 text-white/90 text-xs sm:text-sm font-medium uppercase tracking-wider hover:text-white shrink-0 leading-none py-2"
-        aria-label="SOMNUS home"
+        className="nocturna-nav-link relative z-10 text-white/90 text-xs sm:text-sm font-medium uppercase tracking-wider hover:text-white shrink-0 leading-none py-2"
+        aria-label="NOCTURNA home"
         translate="no"
       >
-        SOMNUS
+        NOCTURNA
       </button>
 
       {showNav && (
@@ -118,7 +118,7 @@ export function SomnusHeader({ user: userProp, userRole: userRoleProp, showNav =
           <button
             type="button"
             onClick={() => router.push("/login")}
-            className="somnus-nav-link text-white/90 text-xs sm:text-sm font-medium px-2 py-1 uppercase tracking-wider hover:text-white"
+            className="nocturna-nav-link text-white/90 text-xs sm:text-sm font-medium px-2 py-1 uppercase tracking-wider hover:text-white"
           >
             {user?.name || user?.email || "Sign in"}
           </button>

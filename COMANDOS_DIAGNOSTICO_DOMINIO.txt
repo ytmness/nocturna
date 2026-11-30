@@ -5,15 +5,15 @@
 # ============================================
 
 # Verificar DNS
-nslookup somnus.live
-nslookup www.somnus.live
+nslookup nocturna.live
+nslookup www.nocturna.live
 
 # Probar conexión HTTP
-curl http://somnus.live
-curl http://www.somnus.live
+curl http://nocturna.live
+curl http://www.nocturna.live
 
 # Probar conexión HTTPS
-curl https://somnus.live
+curl https://nocturna.live
 
 # ============================================
 # DESDE EL SERVIDOR (SSH)
@@ -30,7 +30,7 @@ sudo ss -tlnp | grep :80
 sudo ss -tlnp | grep :3000
 
 # 3. Ver configuración de Nginx
-cat /etc/nginx/sites-available/somnus
+cat /etc/nginx/sites-available/nocturna
 grep -r "server_name" /etc/nginx/sites-enabled/
 
 # 4. Ver logs de error
@@ -42,31 +42,31 @@ ufw status
 
 # 6. Probar conexión local
 curl http://localhost
-curl -H "Host: somnus.live" http://localhost
-curl -H "Host: www.somnus.live" http://localhost
+curl -H "Host: nocturna.live" http://localhost
+curl -H "Host: www.nocturna.live" http://localhost
 
 # 7. Verificar PM2 (app Next.js)
 pm2 status
-pm2 logs somnus --lines 20
+pm2 logs nocturna --lines 20
 
 # 8. Verificar DNS desde el servidor
-nslookup somnus.live
-dig somnus.live
+nslookup nocturna.live
+dig nocturna.live
 
 # ============================================
 # CORREGIR CONFIGURACIÓN NGINX
 # ============================================
 
 # Si la configuración está mal, recrearla:
-nano /etc/nginx/sites-available/somnus
+nano /etc/nginx/sites-available/nocturna
 
 # Pegar esta configuración:
 server {
     listen 80;
-    server_name somnus.live www.somnus.live;
+    server_name nocturna.live www.nocturna.live;
 
-    access_log /var/log/nginx/somnus-access.log;
-    error_log /var/log/nginx/somnus-error.log;
+    access_log /var/log/nginx/nocturna-access.log;
+    error_log /var/log/nginx/nocturna-error.log;
 
     location / {
         proxy_pass http://localhost:3000;
@@ -102,4 +102,4 @@ ufw status
 
 apt update
 apt install -y certbot python3-certbot-nginx
-certbot --nginx -d somnus.live -d www.somnus.live
+certbot --nginx -d nocturna.live -d www.nocturna.live

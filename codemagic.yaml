@@ -7,12 +7,12 @@ definitions:
       # Grupo de variables en Codemagic > Teams > Environment variables.
       # Debe contener APP_STORE_APPLE_ID (el "Apple ID" numerico de la app en
       # App Store Connect). No lleva secretos: la firma va por integracion.
-      - somnus_ios
+      - nocturna_ios
     ios_signing:
       distribution_type: app_store
-      bundle_identifier: live.somnus.app
+      bundle_identifier: live.nocturna.app
     vars:
-      BUNDLE_ID: "live.somnus.app"
+      BUNDLE_ID: "live.nocturna.app"
       # Capacitor 8 (SPM) genera App.xcodeproj, no App.xcworkspace.
       XCODE_PROJECT: "ios/App/App.xcodeproj"
       XCODE_SCHEME: "App"
@@ -20,14 +20,14 @@ definitions:
 
 workflows:
   ios-release:
-    name: Somnus iOS · TestFlight
+    name: Nocturna iOS · TestFlight
     instance_type: mac_mini_m2
     max_build_duration: 60
     environment:
       <<: *ios_env
     integrations:
       # Nombre de la App Store Connect API key subida en Codemagic.
-      app_store_connect: somnus_asc_key
+      app_store_connect: nocturna_asc_key
     cache:
       cache_paths:
         - $HOME/.npm

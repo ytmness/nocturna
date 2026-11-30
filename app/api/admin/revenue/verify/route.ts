@@ -50,7 +50,7 @@ export async function GET(request: NextRequest) {
       stripe: stripeFees,
       difference,
       note:
-        "platformTotal en BD = comisión Somnus + cargo de servicio por venta COMPLETED. Stripe application fees pueden diferir si hay reembolsos o ventas fuera del filtro de evento/organizador.",
+        "platformTotal en BD = comisión Nocturna + cargo de servicio por venta COMPLETED. Stripe application fees pueden diferir si hay reembolsos o ventas fuera del filtro de evento/organizador.",
     });
   } catch (error) {
     console.error("[admin/revenue/verify] Error:", error);

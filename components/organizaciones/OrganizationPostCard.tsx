@@ -36,7 +36,7 @@ function formatDate(dateStr: string) {
 
 export function OrganizationPostCard({ post, showOrgLink = false }: OrganizationPostCardProps) {
   return (
-    <article className="somnus-card p-5 space-y-3">
+    <article className="nocturna-card p-5 space-y-3">
       <div className="flex items-start gap-3">
         <div className="w-10 h-10 rounded-full bg-white/10 overflow-hidden flex-shrink-0 flex items-center justify-center">
           {post.organization.logoUrl ? (

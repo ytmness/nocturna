@@ -3,7 +3,7 @@
  * Las cuentas Express bajo la plataforma US (Archstack) no son reutilizables.
  *
  * Uso en VPS:
- *   cd /var/www/somnus && npx tsx scripts/reset-organizers-stripe-migration.ts
+ *   cd /var/www/nocturna && npx tsx scripts/reset-organizers-stripe-migration.ts
  */
 import { PrismaClient } from "@prisma/client";
 import { resetAllOrganizersStripe } from "../lib/admin/reset-organizer-stripe";

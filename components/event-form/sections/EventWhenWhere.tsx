@@ -74,7 +74,7 @@ export function EventWhenWhere({ data, onChange }: EventWhenWhereProps) {
                 type="date"
                 value={data.eventDate}
                 onChange={(e) => onChange({ eventDate: e.target.value })}
-                className="somnus-input !py-2.5 text-sm"
+                className="nocturna-input !py-2.5 text-sm"
               />
             </div>
             <div>
@@ -89,7 +89,7 @@ export function EventWhenWhere({ data, onChange }: EventWhenWhereProps) {
                 type="time"
                 value={data.eventTime}
                 onChange={(e) => onChange({ eventTime: e.target.value })}
-                className="somnus-input !py-2.5 text-sm"
+                className="nocturna-input !py-2.5 text-sm"
               />
             </div>
           </div>
@@ -106,7 +106,7 @@ export function EventWhenWhere({ data, onChange }: EventWhenWhereProps) {
                 type="date"
                 value={data.endDate}
                 onChange={(e) => onChange({ endDate: e.target.value })}
-                className="somnus-input !py-2.5 text-sm"
+                className="nocturna-input !py-2.5 text-sm"
               />
             </div>
             <div>
@@ -121,7 +121,7 @@ export function EventWhenWhere({ data, onChange }: EventWhenWhereProps) {
                 type="time"
                 value={data.endTime}
                 onChange={(e) => onChange({ endTime: e.target.value })}
-                className="somnus-input !py-2.5 text-sm"
+                className="nocturna-input !py-2.5 text-sm"
               />
             </div>
           </div>
@@ -136,7 +136,7 @@ export function EventWhenWhere({ data, onChange }: EventWhenWhereProps) {
               id="event-timezone"
               value={data.timezone}
               onChange={(e) => onChange({ timezone: e.target.value })}
-              className="somnus-input !py-2.5 text-sm"
+              className="nocturna-input !py-2.5 text-sm"
             >
               {EVENT_FORM_TIMEZONES.map((tz) => (
                 <option key={tz} value={tz}>
@@ -176,7 +176,7 @@ export function EventWhenWhere({ data, onChange }: EventWhenWhereProps) {
               type="text"
               value={data.venue}
               onChange={(e) => onChange({ venue: e.target.value })}
-              className="somnus-input !py-2.5 text-sm"
+              className="nocturna-input !py-2.5 text-sm"
               placeholder="Nombre del venue"
             />
           </div>
@@ -192,7 +192,7 @@ export function EventWhenWhere({ data, onChange }: EventWhenWhereProps) {
               type="text"
               value={data.city}
               onChange={(e) => onChange({ city: e.target.value })}
-              className="somnus-input !py-2.5 text-sm"
+              className="nocturna-input !py-2.5 text-sm"
               placeholder="Monterrey"
             />
           </div>
@@ -208,7 +208,7 @@ export function EventWhenWhere({ data, onChange }: EventWhenWhereProps) {
               type="text"
               value={data.address}
               onChange={(e) => onChange({ address: e.target.value })}
-              className="somnus-input !py-2.5 text-sm"
+              className="nocturna-input !py-2.5 text-sm"
               placeholder="Calle, colonia"
             />
           </div>
@@ -255,7 +255,7 @@ export function EventWhenWhere({ data, onChange }: EventWhenWhereProps) {
                 type="datetime-local"
                 value={data.salesStartDate}
                 onChange={(e) => onChange({ salesStartDate: e.target.value })}
-                className="somnus-input !py-2.5 text-sm"
+                className="nocturna-input !py-2.5 text-sm"
               />
             </div>
             <div>
@@ -270,7 +270,7 @@ export function EventWhenWhere({ data, onChange }: EventWhenWhereProps) {
                 type="datetime-local"
                 value={data.salesEndDate}
                 onChange={(e) => onChange({ salesEndDate: e.target.value })}
-                className="somnus-input !py-2.5 text-sm"
+                className="nocturna-input !py-2.5 text-sm"
               />
             </div>
           </div>
@@ -292,7 +292,7 @@ export function EventWhenWhere({ data, onChange }: EventWhenWhereProps) {
             onChange={(e) =>
               onChange({ currency: e.target.value as EventFormCurrency })
             }
-            className="somnus-input !py-2.5 text-sm"
+            className="nocturna-input !py-2.5 text-sm"
             style={{ colorScheme: "dark" }}
           >
             {EVENT_FORM_CURRENCIES.map((c) => (
@@ -318,7 +318,7 @@ export function EventWhenWhere({ data, onChange }: EventWhenWhereProps) {
             type="text"
             value={data.tour}
             onChange={(e) => onChange({ tour: e.target.value })}
-            className="somnus-input !py-2.5 text-sm"
+            className="nocturna-input !py-2.5 text-sm"
             placeholder="Nombre del tour"
             autoComplete="off"
           />

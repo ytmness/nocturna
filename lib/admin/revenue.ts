@@ -156,7 +156,7 @@ export async function getRevenueReport(filters: RevenueFilters) {
     const existing = organizerAgg.get(key) ?? {
       organizerId: key,
       businessName:
-        key === "__platform__" ? "Somnus (sin organizador)" : row.organizerName,
+        key === "__platform__" ? "Nocturna (sin organizador)" : row.organizerName,
       salesCount: 0,
       platformCommission: 0,
       organizerNet: 0,

@@ -5,7 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 
 /**
  * Flujo viejo estilo plano/filas (invitar asiento por asiento).
- * En Somnus las mesas se crean solo como links desde Admin.
+ * En Nocturna las mesas se crean solo como links desde Admin.
  */
 export default function EventMesaInvitarRedirectPage() {
   const router = useRouter();

@@ -1,6 +1,6 @@
 # Migración fuera de Supabase
 
-Somnus ya no depende de Supabase. Stack actual:
+Nocturna ya no depende de Supabase. Stack actual:
 
 | Antes | Ahora |
 |-------|--------|
@@ -21,7 +21,7 @@ Somnus ya no depende de Supabase. Stack actual:
      - `https://tu-dominio/api/authjs/callback/apple`
 4. **Uploads:** `sudo bash scripts/setup-local-uploads.sh`
 5. **Migrar imágenes:** `npx tsx scripts/migrate-storage-to-local.ts`
-6. `npm run build && pm2 restart somnus`
+6. `npm run build && pm2 restart nocturna`
 
 ## Auth
 

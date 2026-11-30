@@ -53,7 +53,7 @@ export async function POST(_request: NextRequest) {
       return NextResponse.json(
         {
           error:
-            "Stripe Connect aún no está activado en Somnus. Contacta al administrador para activarlo en el Dashboard de Stripe.",
+            "Stripe Connect aún no está activado en Nocturna. Contacta al administrador para activarlo en el Dashboard de Stripe.",
           code: "STRIPE_CONNECT_NOT_ENABLED",
         },
         { status: 503 }

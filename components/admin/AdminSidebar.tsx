@@ -170,7 +170,7 @@ export const ADMIN_SECTION_META: Record<
   ingresos: {
     title: "Revenue",
     description:
-      "Somnus earnings from configured commission and service fees, by event and organizer.",
+      "Nocturna earnings from configured commission and service fees, by event and organizer.",
   },
   comisiones: {
     title: "Commissions",
@@ -303,7 +303,7 @@ export function AdminSidebar({
               <button
                 type="button"
                 onClick={onMobileClose}
-                className="somnus-nav-link p-2 text-white/70 hover:text-white"
+                className="nocturna-nav-link p-2 text-white/70 hover:text-white"
                 aria-label="Close menu"
               >
                 <X className="w-5 h-5" aria-hidden />

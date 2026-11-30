@@ -176,29 +176,29 @@ function LoginContent() {
   };
 
   return (
-    <div className="min-h-screen somnus-bg-main overflow-x-hidden">
+    <div className="min-h-screen nocturna-bg-main overflow-x-hidden">
       <SiteHeader eventsHref="/" />
 
-      <div className="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 somnus-page-under-header">
+      <div className="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 nocturna-page-under-header">
         <div className="w-full max-w-5xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
             <div className="hidden lg:flex flex-col justify-center space-y-8">
               <div>
-                <p className="somnus-eyebrow mb-3">Account</p>
-                <h1 className="somnus-display text-4xl md:text-5xl mb-4">
+                <p className="nocturna-eyebrow mb-3">Account</p>
+                <h1 className="nocturna-display text-4xl md:text-5xl mb-4">
                   Welcome to
                 </h1>
                 <div className="mb-6">
                   <Image
-                    src="/assets/SOMNUS LOGO BLANCO.png"
-                    alt="SOMNUS"
+                    src="/assets/NOCTURNA LOGO BLANCO.png"
+                    alt="NOCTURNA"
                     width={280}
                     height={84}
                     className="w-48 md:w-56 h-auto object-contain"
                     priority
                   />
                 </div>
-                <p className="somnus-lede mb-8">
+                <p className="nocturna-lede mb-8">
                   Sign in to manage your tickets, browse upcoming events, and
                   unlock exclusive experiences.
                 </p>
@@ -210,10 +210,10 @@ function LoginContent() {
                     <Ticket className="w-6 h-6 text-[#7BA3E8]" />
                   </div>
                   <div>
-                    <h3 className="somnus-title-secondary text-lg mb-2 uppercase">
+                    <h3 className="nocturna-title-secondary text-lg mb-2 uppercase">
                       Your tickets
                     </h3>
-                    <p className="somnus-text-body text-sm">
+                    <p className="nocturna-text-body text-sm">
                       Access every ticket you bought and download them anytime
                     </p>
                   </div>
@@ -224,10 +224,10 @@ function LoginContent() {
                     <Calendar className="w-6 h-6 text-[#7BA3E8]" />
                   </div>
                   <div>
-                    <h3 className="somnus-title-secondary text-lg mb-2 uppercase">
+                    <h3 className="nocturna-title-secondary text-lg mb-2 uppercase">
                       Exclusive events
                     </h3>
-                    <p className="somnus-text-body text-sm">
+                    <p className="nocturna-text-body text-sm">
                       Discover and book tickets for the best live experiences
                     </p>
                   </div>
@@ -238,10 +238,10 @@ function LoginContent() {
                     <Shield className="w-6 h-6 text-[#7BA3E8]" />
                   </div>
                   <div>
-                    <h3 className="somnus-title-secondary text-lg mb-2 uppercase">
+                    <h3 className="nocturna-title-secondary text-lg mb-2 uppercase">
                       Built-in security
                     </h3>
-                    <p className="somnus-text-body text-sm">
+                    <p className="nocturna-text-body text-sm">
                       Your data is protected with high security standards
                     </p>
                   </div>
@@ -251,12 +251,12 @@ function LoginContent() {
 
             <div className="flex items-center justify-center">
               <div className="w-full max-w-md">
-                <div className="somnus-card p-6 sm:p-8 lg:p-10">
+                <div className="nocturna-card p-6 sm:p-8 lg:p-10">
                   <div className="lg:hidden text-center mb-8">
-                    <h1 className="somnus-title-secondary text-3xl mb-2 uppercase">
+                    <h1 className="nocturna-title-secondary text-3xl mb-2 uppercase">
                       Sign in
                     </h1>
-                    <p className="somnus-text-body text-sm">
+                    <p className="nocturna-text-body text-sm">
                       Choose how you want to access your account
                     </p>
                   </div>
@@ -265,10 +265,10 @@ function LoginContent() {
                     <div className="w-16 h-16 border border-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
                       <Lock className="w-8 h-8 text-[#7BA3E8]" />
                     </div>
-                    <h1 className="somnus-title-secondary text-3xl mb-2 uppercase">
+                    <h1 className="nocturna-title-secondary text-3xl mb-2 uppercase">
                       Sign in
                     </h1>
-                    <p className="somnus-text-body">
+                    <p className="nocturna-text-body">
                       Choose how you want to access your account
                     </p>
                   </div>
@@ -289,7 +289,7 @@ function LoginContent() {
                       <div className="w-full border-t border-white/10" />
                     </div>
                     <div className="relative flex justify-center text-sm">
-                      <span className="px-3 somnus-text-body bg-transparent text-white/60">
+                      <span className="px-3 nocturna-text-body bg-transparent text-white/60">
                         or continue with email
                       </span>
                     </div>
@@ -299,7 +299,7 @@ function LoginContent() {
                     <div>
                       <label
                         htmlFor="email"
-                        className="block somnus-title-secondary text-sm mb-2 uppercase"
+                        className="block nocturna-title-secondary text-sm mb-2 uppercase"
                       >
                         Email
                       </label>
@@ -318,7 +318,7 @@ function LoginContent() {
                           spellCheck={false}
                           aria-invalid={emailError ? true : undefined}
                           aria-describedby={emailError ? "email-error" : undefined}
-                          className="somnus-input pl-10"
+                          className="nocturna-input pl-10"
                           placeholder="you@email.com"
                         />
                       </div>
@@ -337,7 +337,7 @@ function LoginContent() {
                       <div className="flex items-center justify-between mb-2">
                         <label
                           htmlFor="password"
-                          className="block somnus-title-secondary text-sm uppercase"
+                          className="block nocturna-title-secondary text-sm uppercase"
                         >
                           Password
                         </label>
@@ -345,7 +345,7 @@ function LoginContent() {
                           type="button"
                           onClick={handleForgotPassword}
                           disabled={isResetting}
-                          className="somnus-nav-link text-xs text-white/60 hover:text-white disabled:opacity-50"
+                          className="nocturna-nav-link text-xs text-white/60 hover:text-white disabled:opacity-50"
                         >
                           {isResetting ? "Sending…" : "Forgot password?"}
                         </button>
@@ -360,13 +360,13 @@ function LoginContent() {
                           required
                           minLength={8}
                           autoComplete="current-password"
-                          className="somnus-input pl-10 pr-12"
+                          className="nocturna-input pl-10 pr-12"
                           placeholder="At least 8 characters"
                         />
                         <button
                           type="button"
                           onClick={() => setShowPassword(!showPassword)}
-                          className="somnus-nav-link absolute right-3 top-1/2 -translate-y-1/2 text-white/60 hover:text-white"
+                          className="nocturna-nav-link absolute right-3 top-1/2 -translate-y-1/2 text-white/60 hover:text-white"
                           aria-label={showPassword ? "Hide password" : "Show password"}
                         >
                           {showPassword ? (
@@ -381,7 +381,7 @@ function LoginContent() {
                     <button
                       type="submit"
                       disabled={isLoading}
-                      className="w-full somnus-btn text-base py-6 disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="w-full nocturna-btn text-base py-6 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {isLoading ? (
                         <span className="flex items-center gap-2 justify-center">
@@ -395,8 +395,8 @@ function LoginContent() {
                   </form>
 
                   <div className="mt-6 pt-6 border-t border-white/10">
-                    <p className="somnus-text-body text-center text-sm">
-                      New to Somnus?{" "}
+                    <p className="nocturna-text-body text-center text-sm">
+                      New to Nocturna?{" "}
                       <Link
                         href={`/register${
                           redirectParam
@@ -407,7 +407,7 @@ function LoginContent() {
                               ? "?app=1"
                               : ""
                         }`}
-                        className="somnus-nav-link text-white hover:underline transition-colors font-medium"
+                        className="nocturna-nav-link text-white hover:underline transition-colors font-medium"
                       >
                         Create a free account
                       </Link>
@@ -427,7 +427,7 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen somnus-bg-main flex items-center justify-center">
+        <div className="min-h-screen nocturna-bg-main flex items-center justify-center">
           <div className="w-8 h-8 border-2 border-white/30 border-t-white rounded-full animate-spin" />
         </div>
       }

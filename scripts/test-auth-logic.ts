@@ -25,7 +25,7 @@ function assert(condition: boolean, label: string) {
 
 console.log("\n=== registerSchema ===");
 const validRegister = registerSchema.safeParse({
-  email: "test@somnus.live",
+  email: "test@nocturna.live",
   name: "Sergio Test",
   phone: "8112345678",
   password: "password123",
@@ -34,7 +34,7 @@ const validRegister = registerSchema.safeParse({
 assert(validRegister.success, "registro válido con teléfono");
 
 const invalidPhone = registerSchema.safeParse({
-  email: "test@somnus.live",
+  email: "test@nocturna.live",
   name: "Sergio",
   phone: "123",
   password: "password123",
@@ -43,7 +43,7 @@ const invalidPhone = registerSchema.safeParse({
 assert(!invalidPhone.success, "rechaza teléfono corto");
 
 const noPhone = registerSchema.safeParse({
-  email: "test@somnus.live",
+  email: "test@nocturna.live",
   name: "Sergio",
   password: "password123",
   confirmPassword: "password123",
@@ -51,7 +51,7 @@ const noPhone = registerSchema.safeParse({
 assert(noPhone.success, "teléfono opcional");
 
 const mismatchPassword = registerSchema.safeParse({
-  email: "test@somnus.live",
+  email: "test@nocturna.live",
   name: "Sergio",
   password: "password123",
   confirmPassword: "different",

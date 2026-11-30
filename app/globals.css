@@ -79,13 +79,13 @@ body::-webkit-scrollbar {
       var(--safe-top) + var(--header-pad-y) + var(--header-row) + var(--header-pad-y)
     );
 
-    /* === PALETA SOMNUS - Blanco y Negro === */
-    --somnus-black: #0A0A0A;
-    --somnus-charcoal: #141414;
-    --somnus-gray: #1A1A1A;
-    --somnus-white: #FFFFFF;
-    --somnus-offwhite: #F5F5F5;
-    --somnus-cream: #E5E5E5;
+    /* === PALETA NOCTURNA - Blanco y Negro === */
+    --nocturna-black: #0A0A0A;
+    --nocturna-charcoal: #141414;
+    --nocturna-gray: #1A1A1A;
+    --nocturna-white: #FFFFFF;
+    --nocturna-offwhite: #F5F5F5;
+    --nocturna-cream: #E5E5E5;
     
     /* Paleta accent (legacy regia → brand) */
     --brand-black: #0A0A0A;
@@ -170,7 +170,7 @@ body::-webkit-scrollbar {
   }
 }
 
-/* === COMPONENTES PERSONALIZADOS SOMNUS === */
+/* === COMPONENTES PERSONALIZADOS NOCTURNA === */
 
 @layer components {
   /* ===== FONDOS ===== */
@@ -184,7 +184,7 @@ body::-webkit-scrollbar {
     background-attachment: fixed;
   }
   
-  .somnus-bg-main {
+  .nocturna-bg-main {
     position: relative;
     background: 
       radial-gradient(ellipse at top center, rgba(255, 255, 255, 0.03) 0%, transparent 50%),
@@ -193,7 +193,7 @@ body::-webkit-scrollbar {
     background-attachment: fixed;
   }
   
-  .somnus-bg-main::before {
+  .nocturna-bg-main::before {
     content: '';
     position: absolute;
     inset: 0;
@@ -214,7 +214,7 @@ body::-webkit-scrollbar {
   }
 
   /* Sección eventos - fondo oscuro texturizado para contraste (estilo Zamna/Bresh) */
-  .somnus-events-bg {
+  .nocturna-events-bg {
     position: relative;
     background: 
       radial-gradient(ellipse at 50% 0%, rgba(20, 20, 30, 0.9) 0%, transparent 60%),
@@ -224,7 +224,7 @@ body::-webkit-scrollbar {
     background-attachment: local;
   }
 
-  .somnus-events-bg::before {
+  .nocturna-events-bg::before {
     content: '';
     position: absolute;
     inset: 0;
@@ -238,7 +238,7 @@ body::-webkit-scrollbar {
   }
 
   /* Upcoming events: flyer de fondo (public/assets/fondoupcomingevents.jpg) */
-  .somnus-events-bg--flyer {
+  .nocturna-events-bg--flyer {
     background-color: #06040c;
     background-image:
       linear-gradient(
@@ -256,7 +256,7 @@ body::-webkit-scrollbar {
     background-attachment: scroll;
   }
 
-  .somnus-events-bg--flyer::before {
+  .nocturna-events-bg--flyer::before {
     opacity: 0.22;
   }
   
@@ -269,60 +269,60 @@ body::-webkit-scrollbar {
   }
   
   /* ===== FOCUS RING (visible keyboard focus) ===== */
-  .somnus-focus {
+  .nocturna-focus {
     @apply outline-none;
   }
-  .somnus-focus:focus-visible {
+  .nocturna-focus:focus-visible {
     outline: 2px solid rgba(123, 163, 232, 0.9);
     outline-offset: 3px;
   }
 
-  /* ===== BOTONES SOMNUS ===== */
-  .somnus-btn {
+  /* ===== BOTONES NOCTURNA ===== */
+  .nocturna-btn {
     @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-white text-black font-medium text-sm;
     transition: background-color 200ms ease-out, opacity 200ms ease-out;
   }
   
-  .somnus-btn:hover:not(:disabled) {
+  .nocturna-btn:hover:not(:disabled) {
     @apply bg-white/90;
   }
 
-  .somnus-btn:focus-visible {
+  .nocturna-btn:focus-visible {
     outline: 2px solid rgba(255, 255, 255, 0.45);
     outline-offset: 3px;
   }
 
-  .somnus-btn:active:not(:disabled) {
+  .nocturna-btn:active:not(:disabled) {
     @apply bg-white/85;
   }
 
-  .somnus-btn:disabled {
+  .nocturna-btn:disabled {
     opacity: 0.5;
     cursor: not-allowed;
     transform: none;
   }
 
-  /* ===== INPUTS SOMNUS ===== */
-  .somnus-input {
+  /* ===== INPUTS NOCTURNA ===== */
+  .nocturna-input {
     @apply w-full rounded-lg bg-black/30 border border-white/20 text-white placeholder-white/50;
     @apply px-4 py-3 outline-none transition-colors duration-200;
   }
-  .somnus-input:focus-visible {
+  .nocturna-input:focus-visible {
     border-color: rgba(255, 255, 255, 0.5);
     box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
   }
-  .somnus-input[aria-invalid="true"] {
+  .nocturna-input[aria-invalid="true"] {
     border-color: rgba(248, 113, 113, 0.7);
   }
 
   /* Native date/time picker icon is dark by default and disappears on our
      dark inputs — invert it to white so it actually contrasts. */
-  .somnus-input::-webkit-calendar-picker-indicator {
+  .nocturna-input::-webkit-calendar-picker-indicator {
     filter: invert(1);
     opacity: 0.6;
     cursor: pointer;
   }
-  .somnus-input::-webkit-calendar-picker-indicator:hover {
+  .nocturna-input::-webkit-calendar-picker-indicator:hover {
     opacity: 1;
   }
   
@@ -388,13 +388,13 @@ body::-webkit-scrollbar {
     border-color: rgba(255, 255, 255, 0.15);
   }
 
-  /* ===== TARJETAS SOMNUS (sin recuadros, solo texto) ===== */
-  .somnus-card {
+  /* ===== TARJETAS NOCTURNA (sin recuadros, solo texto) ===== */
+  .nocturna-card {
     @apply bg-transparent border-none p-6;
     @apply transition-all duration-300 ease-in-out;
   }
   
-  .somnus-card:hover {
+  .nocturna-card:hover {
     @apply -translate-y-1;
   }
   
@@ -435,8 +435,8 @@ body::-webkit-scrollbar {
     text-shadow: 0 0 40px rgba(91, 141, 239, 0.5);
   }
   
-  /* Título SOMNUS con efecto stencil y animación - Azul media noche */
-  .somnus-title {
+  /* Título NOCTURNA con efecto stencil y animación - Azul media noche */
+  .nocturna-title {
     @apply font-black uppercase leading-none;
     color: #7BA3E8;
     font-family: var(--font-anton, var(--font-display), 'Arial Black', sans-serif);
@@ -448,12 +448,12 @@ body::-webkit-scrollbar {
       0 0 10px rgba(91, 141, 239, 0.5),
       0 0 20px rgba(123, 163, 232, 0.3);
     display: inline-block;
-    animation: somnus-glow 3s ease-in-out infinite;
+    animation: nocturna-glow 3s ease-in-out infinite;
   }
   
   /* En pantallas grandes, más glow */
   @media (min-width: 768px) {
-    .somnus-title {
+    .nocturna-title {
       text-shadow: 
         0 0 20px rgba(91, 141, 239, 0.8),
         0 0 40px rgba(123, 163, 232, 0.6),
@@ -462,7 +462,7 @@ body::-webkit-scrollbar {
     }
   }
   
-  @keyframes somnus-glow {
+  @keyframes nocturna-glow {
     0%, 100% {
       text-shadow: 
         0 0 10px rgba(91, 141, 239, 0.5),
@@ -477,7 +477,7 @@ body::-webkit-scrollbar {
   
   /* En pantallas grandes, animación más intensa */
   @media (min-width: 768px) {
-    @keyframes somnus-glow {
+    @keyframes nocturna-glow {
       0%, 100% {
         text-shadow: 
           0 0 20px rgba(91, 141, 239, 0.8),
@@ -495,17 +495,17 @@ body::-webkit-scrollbar {
     }
   }
   
-  .somnus-title span {
+  .nocturna-title span {
     display: inline-block;
     animation: letter-float 2s ease-in-out infinite;
   }
   
-  .somnus-title span:nth-child(1) { animation-delay: 0s; }
-  .somnus-title span:nth-child(2) { animation-delay: 0.1s; }
-  .somnus-title span:nth-child(3) { animation-delay: 0.2s; }
-  .somnus-title span:nth-child(4) { animation-delay: 0.3s; }
-  .somnus-title span:nth-child(5) { animation-delay: 0.4s; }
-  .somnus-title span:nth-child(6) { animation-delay: 0.5s; }
+  .nocturna-title span:nth-child(1) { animation-delay: 0s; }
+  .nocturna-title span:nth-child(2) { animation-delay: 0.1s; }
+  .nocturna-title span:nth-child(3) { animation-delay: 0.2s; }
+  .nocturna-title span:nth-child(4) { animation-delay: 0.3s; }
+  .nocturna-title span:nth-child(5) { animation-delay: 0.4s; }
+  .nocturna-title span:nth-child(6) { animation-delay: 0.5s; }
   
   @keyframes letter-float {
     0%, 100% { transform: translateY(0px); }
@@ -513,25 +513,25 @@ body::-webkit-scrollbar {
   }
   
   /* Sin efecto stencil - letras normales */
-  .somnus-title .stencil-o-alt {
+  .nocturna-title .stencil-o-alt {
     position: relative;
     display: inline-block;
   }
   
-  .somnus-title .stencil-u-alt {
+  .nocturna-title .stencil-u-alt {
     position: relative;
     display: inline-block;
   }
   
   /* Alternativa usando text-stroke para efecto más sutil */
-  .somnus-title-stencil {
+  .nocturna-title-stencil {
     -webkit-text-stroke: 2px #FFFFFF;
     -webkit-text-fill-color: transparent;
     text-shadow: none;
   }
   
   /* Subtítulo AWAKE IN A DREAM con letter-spacing muy amplio y animación */
-  .somnus-subtitle {
+  .nocturna-subtitle {
     @apply uppercase text-white;
     font-family: var(--font-archivo, var(--font-sans), sans-serif);
     font-size: clamp(0.75rem, 2vw, 1.25rem);
@@ -548,7 +548,7 @@ body::-webkit-scrollbar {
   }
   
   /* Header con tres elementos */
-  .somnus-header {
+  .nocturna-header {
     @apply w-full flex items-center justify-between px-6 md:px-12 py-4 md:py-6;
     position: absolute;
     top: 0;
@@ -557,7 +557,7 @@ body::-webkit-scrollbar {
     z-index: 30;
   }
   
-  .somnus-header-item {
+  .nocturna-header-item {
     @apply text-white uppercase;
     font-family: var(--font-archivo, var(--font-sans), sans-serif);
     font-size: clamp(0.65rem, 1.2vw, 0.9rem);
@@ -565,8 +565,8 @@ body::-webkit-scrollbar {
     font-weight: 500;
   }
   
-  /* Logo SOMNUS animado */
-  .somnus-logo {
+  /* Logo NOCTURNA animado */
+  .nocturna-logo {
     @apply font-black uppercase text-white;
     font-family: var(--font-anton, var(--font-display), 'Arial Black', sans-serif);
     font-size: clamp(1.5rem, 4vw, 3rem);
@@ -575,35 +575,35 @@ body::-webkit-scrollbar {
       0 0 20px rgba(255, 255, 255, 0.5),
       0 0 40px rgba(91, 141, 239, 0.4),
       0 0 60px rgba(123, 163, 232, 0.3);
-    animation: somnus-logo-float 3s ease-in-out infinite, somnus-glow 3s ease-in-out infinite;
+    animation: nocturna-logo-float 3s ease-in-out infinite, nocturna-glow 3s ease-in-out infinite;
     cursor: pointer;
     display: inline-block;
   }
   
-  .somnus-logo span {
+  .nocturna-logo span {
     display: inline-block;
     animation: letter-float 2s ease-in-out infinite;
   }
   
-  .somnus-logo span:nth-child(1) { animation-delay: 0s; }
-  .somnus-logo span:nth-child(2) { animation-delay: 0.1s; }
-  .somnus-logo span:nth-child(3) { animation-delay: 0.2s; }
-  .somnus-logo span:nth-child(4) { animation-delay: 0.3s; }
-  .somnus-logo span:nth-child(5) { animation-delay: 0.4s; }
-  .somnus-logo span:nth-child(6) { animation-delay: 0.5s; }
+  .nocturna-logo span:nth-child(1) { animation-delay: 0s; }
+  .nocturna-logo span:nth-child(2) { animation-delay: 0.1s; }
+  .nocturna-logo span:nth-child(3) { animation-delay: 0.2s; }
+  .nocturna-logo span:nth-child(4) { animation-delay: 0.3s; }
+  .nocturna-logo span:nth-child(5) { animation-delay: 0.4s; }
+  .nocturna-logo span:nth-child(6) { animation-delay: 0.5s; }
   
-  @keyframes somnus-logo-float {
+  @keyframes nocturna-logo-float {
     0%, 100% { transform: translateY(0px); }
     50% { transform: translateY(-3px); }
   }
   
-  .somnus-title-secondary {
+  .nocturna-title-secondary {
     @apply font-semibold text-white;
     font-family: var(--font-archivo, var(--font-sans), sans-serif);
     text-wrap: balance;
   }
   
-  .somnus-text-body {
+  .nocturna-text-body {
     @apply text-white/80;
     font-family: var(--font-archivo, var(--font-sans), sans-serif);
     line-height: 1.6;
@@ -612,7 +612,7 @@ body::-webkit-scrollbar {
   }
 
   /* ===== TYPE SCALE UTILITIES ===== */
-  .somnus-eyebrow {
+  .nocturna-eyebrow {
     @apply uppercase text-white/70;
     font-family: var(--font-archivo, var(--font-sans), sans-serif);
     font-size: clamp(0.7rem, 1.2vw, 0.85rem);
@@ -620,7 +620,7 @@ body::-webkit-scrollbar {
     font-weight: 500;
   }
 
-  .somnus-display {
+  .nocturna-display {
     @apply font-bold uppercase tracking-wider text-white;
     font-family: var(--font-archivo, var(--font-sans), sans-serif);
     font-size: clamp(2rem, 5vw, 3.75rem);
@@ -628,7 +628,7 @@ body::-webkit-scrollbar {
     text-wrap: balance;
   }
 
-  .somnus-lede {
+  .nocturna-lede {
     @apply text-white/70;
     font-family: var(--font-archivo, var(--font-sans), sans-serif);
     font-size: clamp(1rem, 1.5vw, 1.125rem);
@@ -638,10 +638,10 @@ body::-webkit-scrollbar {
   }
 
   /* Nav link focus helper */
-  .somnus-nav-link {
+  .nocturna-nav-link {
     @apply outline-none transition-colors duration-200;
   }
-  .somnus-nav-link:focus-visible {
+  .nocturna-nav-link:focus-visible {
     outline: 2px solid rgba(123, 163, 232, 0.9);
     outline-offset: 4px;
   }
@@ -753,15 +753,15 @@ body::-webkit-scrollbar {
     color: #E0E0E0;
   }
   
-  /* Hero section específico para SOMNUS */
-  .somnus-hero {
+  /* Hero section específico para NOCTURNA */
+  .nocturna-hero {
     @apply relative min-h-screen flex flex-col items-center justify-center overflow-hidden;
     background: #0A0A0A;
     position: relative;
   }
   
   
-  .somnus-hero-content {
+  .nocturna-hero-content {
     @apply relative z-[2] text-center px-8;
     display: flex;
     flex-direction: column;
@@ -772,17 +772,17 @@ body::-webkit-scrollbar {
 
 /* ===== HEADER / SAFE AREA (web + app Capacitor) =====
    viewport-fit=cover hace que --safe-top sea > 0 bajo notch.
-   El header es fixed; las páginas usan .somnus-page-under-header
-   para no solapar "SOMNUS" con "Back to Events" / contenido. */
+   El header es fixed; las páginas usan .nocturna-page-under-header
+   para no solapar "NOCTURNA" con "Back to Events" / contenido. */
 
-.somnus-safe-header {
+.nocturna-safe-header {
   padding-top: calc(var(--header-pad-y) + var(--safe-top));
   padding-bottom: var(--header-pad-y);
   min-height: var(--header-total);
   box-sizing: border-box;
 }
 
-.somnus-page-under-header {
+.nocturna-page-under-header {
   padding-top: calc(var(--header-total) + 0.75rem);
 }
 
@@ -791,18 +791,18 @@ body::-webkit-scrollbar {
     --header-pad-y: 1.25rem;
   }
 
-  .somnus-page-under-header {
+  .nocturna-page-under-header {
     padding-top: calc(var(--header-total) + 1.25rem);
   }
 }
 
 @media (min-width: 1024px) {
-  .somnus-page-under-header {
+  .nocturna-page-under-header {
     padding-top: calc(var(--header-total) + 1.75rem);
   }
 }
 
-.somnus-mobile-nav-sheet {
+.nocturna-mobile-nav-sheet {
   top: calc(var(--header-total) + 0.5rem) !important;
   max-height: min(78vh, calc(100dvh - var(--header-total) - 1.25rem)) !important;
 }
@@ -817,7 +817,7 @@ html[data-native] {
   overscroll-behavior-y: none;
 }
 
-html[data-native] .somnus-safe-bottom {
+html[data-native] .nocturna-safe-bottom {
   padding-bottom: calc(0.75rem + var(--safe-bottom));
 }
 
@@ -1025,21 +1025,21 @@ video.hero-video-no-controls::-ms-media-controls {
 }
 
 /* ===== ESCÁNER QR (accesos) ===== */
-.somnus-qr-reader video {
+.nocturna-qr-reader video {
   border-radius: 0 !important;
   object-fit: cover !important;
 }
 
-.somnus-qr-reader #qr-reader__dashboard_section_csr span,
-.somnus-qr-reader #qr-reader__dashboard_section_swaplink {
+.nocturna-qr-reader #qr-reader__dashboard_section_csr span,
+.nocturna-qr-reader #qr-reader__dashboard_section_swaplink {
   color: rgba(255, 255, 255, 0.55) !important;
 }
 
-.somnus-qr-reader #qr-reader__scan_region {
+.nocturna-qr-reader #qr-reader__scan_region {
   border-color: rgba(123, 163, 232, 0.55) !important;
 }
 
-.somnus-qr-reader img[alt="Info icon"] {
+.nocturna-qr-reader img[alt="Info icon"] {
   opacity: 0.4;
 }
 
@@ -1178,7 +1178,7 @@ video.video-cupido-mobile {
   animation: receipt-icon-in 160ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.somnus-vaiven {
+.nocturna-vaiven {
   display: block;
   overflow: visible;
 }
@@ -1195,17 +1195,17 @@ video.video-cupido-mobile {
     transition: none !important;
   }
 
-  .somnus-title,
-  .somnus-logo {
+  .nocturna-title,
+  .nocturna-logo {
     animation: none !important;
   }
 
-  .somnus-title span,
-  .somnus-logo span {
+  .nocturna-title span,
+  .nocturna-logo span {
     animation: none !important;
   }
 
-  .somnus-subtitle {
+  .nocturna-subtitle {
     animation: none !important;
     opacity: 1 !important;
   }
@@ -1217,8 +1217,8 @@ video.video-cupido-mobile {
     animation: none !important;
   }
 
-  .somnus-btn:hover:not(:disabled),
-  .somnus-card:hover,
+  .nocturna-btn:hover:not(:disabled),
+  .nocturna-card:hover,
   .brand-ticket-card:hover {
     transform: none !important;
   }
@@ -1241,8 +1241,8 @@ video.video-cupido-mobile {
     animation: none !important;
   }
 
-  .somnus-vaiven--idle,
-  .somnus-vaiven__eyes {
+  .nocturna-vaiven--idle,
+  .nocturna-vaiven__eyes {
     animation: none !important;
   }
 }

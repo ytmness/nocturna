@@ -120,7 +120,7 @@ function RegisterContent() {
         return;
       }
 
-      toast.success("Account created! Welcome to Somnus");
+      toast.success("Account created! Welcome to Nocturna");
       const redirectPath = resolveAuthRedirectPath(
         data.user?.role || "CLIENTE",
         redirectParam,
@@ -136,29 +136,29 @@ function RegisterContent() {
   };
 
   return (
-    <div className="min-h-screen somnus-bg-main overflow-x-hidden">
+    <div className="min-h-screen nocturna-bg-main overflow-x-hidden">
       <SiteHeader eventsHref="/" />
 
-      <div className="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 somnus-page-under-header pb-12">
+      <div className="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 nocturna-page-under-header pb-12">
         <div className="w-full max-w-5xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
             <div className="hidden lg:flex flex-col justify-center space-y-8">
               <div>
-                <p className="somnus-eyebrow mb-3">Join</p>
-                <h1 className="somnus-display text-4xl md:text-5xl mb-4">
+                <p className="nocturna-eyebrow mb-3">Join</p>
+                <h1 className="nocturna-display text-4xl md:text-5xl mb-4">
                   Join
                 </h1>
                 <div className="mb-6">
                   <Image
-                    src="/assets/SOMNUS LOGO BLANCO.png"
-                    alt="SOMNUS"
+                    src="/assets/NOCTURNA LOGO BLANCO.png"
+                    alt="NOCTURNA"
                     width={280}
                     height={84}
                     className="w-48 md:w-56 h-auto object-contain"
                     priority
                   />
                 </div>
-                <p className="somnus-lede mb-8">
+                <p className="nocturna-lede mb-8">
                   Create your account to buy tickets, save your entries, and
                   never miss the best live events.
                 </p>
@@ -170,10 +170,10 @@ function RegisterContent() {
                     <CheckCircle className="w-6 h-6 text-[#7BA3E8]" />
                   </div>
                   <div>
-                    <h3 className="somnus-title-secondary text-lg mb-2 uppercase">
+                    <h3 className="nocturna-title-secondary text-lg mb-2 uppercase">
                       Fast signup
                     </h3>
-                    <p className="somnus-text-body text-sm">
+                    <p className="nocturna-text-body text-sm">
                       With Google, Apple, or email and password
                     </p>
                   </div>
@@ -183,10 +183,10 @@ function RegisterContent() {
                     <Ticket className="w-6 h-6 text-[#7BA3E8]" />
                   </div>
                   <div>
-                    <h3 className="somnus-title-secondary text-lg mb-2 uppercase">
+                    <h3 className="nocturna-title-secondary text-lg mb-2 uppercase">
                       Your tickets
                     </h3>
-                    <p className="somnus-text-body text-sm">
+                    <p className="nocturna-text-body text-sm">
                       Open My Tickets with the same email you used at checkout
                     </p>
                   </div>
@@ -196,10 +196,10 @@ function RegisterContent() {
                     <Shield className="w-6 h-6 text-[#7BA3E8]" />
                   </div>
                   <div>
-                    <h3 className="somnus-title-secondary text-lg mb-2 uppercase">
+                    <h3 className="nocturna-title-secondary text-lg mb-2 uppercase">
                       Secure account
                     </h3>
-                    <p className="somnus-text-body text-sm">
+                    <p className="nocturna-text-body text-sm">
                       Your data protected with high security standards
                     </p>
                   </div>
@@ -209,15 +209,15 @@ function RegisterContent() {
 
             <div className="flex items-center justify-center">
               <div className="w-full max-w-md">
-                <div className="somnus-card p-6 sm:p-8 lg:p-10">
+                <div className="nocturna-card p-6 sm:p-8 lg:p-10">
                   <div className="text-center mb-8">
                     <div className="w-16 h-16 border border-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
                       <User className="w-8 h-8 text-[#7BA3E8]" />
                     </div>
-                    <h1 className="somnus-title-secondary text-3xl mb-2 uppercase">
+                    <h1 className="nocturna-title-secondary text-3xl mb-2 uppercase">
                       Create account
                     </h1>
-                    <p className="somnus-text-body text-sm">
+                    <p className="nocturna-text-body text-sm">
                       Fill in your details to start buying tickets
                     </p>
                   </div>
@@ -232,7 +232,7 @@ function RegisterContent() {
                       <div className="w-full border-t border-white/10" />
                     </div>
                     <div className="relative flex justify-center text-sm">
-                      <span className="px-3 somnus-text-body bg-transparent text-white/60">
+                      <span className="px-3 nocturna-text-body bg-transparent text-white/60">
                         or sign up with email
                       </span>
                     </div>
@@ -242,7 +242,7 @@ function RegisterContent() {
                     <div>
                       <label
                         htmlFor="register-name"
-                        className="block somnus-title-secondary text-sm mb-2 uppercase"
+                        className="block nocturna-title-secondary text-sm mb-2 uppercase"
                       >
                         Full name
                       </label>
@@ -255,7 +255,7 @@ function RegisterContent() {
                           onChange={(e) =>
                             setFormData({ ...formData, name: e.target.value })
                           }
-                          className="somnus-input pl-10"
+                          className="nocturna-input pl-10"
                           placeholder="Your name"
                           required
                           minLength={2}
@@ -267,7 +267,7 @@ function RegisterContent() {
                     <div>
                       <label
                         htmlFor="register-email"
-                        className="block somnus-title-secondary text-sm mb-2 uppercase"
+                        className="block nocturna-title-secondary text-sm mb-2 uppercase"
                       >
                         Email
                       </label>
@@ -280,7 +280,7 @@ function RegisterContent() {
                           onChange={(e) =>
                             setFormData({ ...formData, email: e.target.value })
                           }
-                          className="somnus-input pl-10"
+                          className="nocturna-input pl-10"
                           placeholder="you@email.com"
                           required
                           autoComplete="email"
@@ -292,7 +292,7 @@ function RegisterContent() {
                     <div>
                       <label
                         htmlFor="register-phone"
-                        className="block somnus-title-secondary text-sm mb-2 uppercase"
+                        className="block nocturna-title-secondary text-sm mb-2 uppercase"
                       >
                         Phone{" "}
                         <span className="text-white/40 normal-case">(optional)</span>
@@ -306,7 +306,7 @@ function RegisterContent() {
                           onChange={(e) =>
                             setFormData({ ...formData, phone: e.target.value })
                           }
-                          className="somnus-input pl-10"
+                          className="nocturna-input pl-10"
                           placeholder="+1 555 123 4567"
                           autoComplete="tel"
                         />
@@ -316,7 +316,7 @@ function RegisterContent() {
                     <div>
                       <label
                         htmlFor="register-password"
-                        className="block somnus-title-secondary text-sm mb-2 uppercase"
+                        className="block nocturna-title-secondary text-sm mb-2 uppercase"
                       >
                         Password
                       </label>
@@ -330,7 +330,7 @@ function RegisterContent() {
                             setFormData({ ...formData, password: e.target.value });
                             if (confirmError) setConfirmError(null);
                           }}
-                          className="somnus-input pl-10 pr-12"
+                          className="nocturna-input pl-10 pr-12"
                           placeholder="At least 8 characters"
                           required
                           minLength={8}
@@ -339,7 +339,7 @@ function RegisterContent() {
                         <button
                           type="button"
                           onClick={() => setShowPassword(!showPassword)}
-                          className="somnus-nav-link absolute right-3 top-1/2 -translate-y-1/2 text-white/60 hover:text-white"
+                          className="nocturna-nav-link absolute right-3 top-1/2 -translate-y-1/2 text-white/60 hover:text-white"
                           aria-label={showPassword ? "Hide password" : "Show password"}
                         >
                           {showPassword ? (
@@ -354,7 +354,7 @@ function RegisterContent() {
                     <div>
                       <label
                         htmlFor="register-confirm-password"
-                        className="block somnus-title-secondary text-sm mb-2 uppercase"
+                        className="block nocturna-title-secondary text-sm mb-2 uppercase"
                       >
                         Confirm password
                       </label>
@@ -371,7 +371,7 @@ function RegisterContent() {
                             });
                             if (confirmError) setConfirmError(null);
                           }}
-                          className="somnus-input pl-10"
+                          className="nocturna-input pl-10"
                           placeholder="Repeat your password"
                           required
                           minLength={8}
@@ -396,7 +396,7 @@ function RegisterContent() {
                     <button
                       type="submit"
                       disabled={isLoading}
-                      className="w-full somnus-btn text-base py-6 disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="w-full nocturna-btn text-base py-6 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {isLoading ? (
                         <span className="flex items-center gap-2 justify-center">
@@ -410,7 +410,7 @@ function RegisterContent() {
                   </form>
 
                   <div className="mt-6 pt-6 border-t border-white/10 space-y-3">
-                    <p className="somnus-text-body text-center text-sm">
+                    <p className="nocturna-text-body text-center text-sm">
                       Already have an account?{" "}
                       <Link
                         href={`/login${
@@ -422,7 +422,7 @@ function RegisterContent() {
                               ? "?app=1"
                               : ""
                         }`}
-                        className="somnus-nav-link text-white hover:underline font-medium"
+                        className="nocturna-nav-link text-white hover:underline font-medium"
                       >
                         Sign in
                       </Link>
@@ -442,7 +442,7 @@ export default function RegisterPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen somnus-bg-main flex items-center justify-center">
+        <div className="min-h-screen nocturna-bg-main flex items-center justify-center">
           <div className="w-12 h-12 border-2 border-white/30 border-t-white rounded-full animate-spin" />
         </div>
       }

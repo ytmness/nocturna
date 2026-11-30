@@ -7,8 +7,8 @@ import bcrypt from "bcryptjs";
 import { prisma } from "../lib/db/prisma";
 
 async function main() {
-  const email = (process.env.ADMIN_EMAIL || "admin@somnus.com").toLowerCase();
-  const name = process.env.ADMIN_NAME || "Administrador Somnus";
+  const email = (process.env.ADMIN_EMAIL || "admin@nocturna.com").toLowerCase();
+  const name = process.env.ADMIN_NAME || "Administrador Nocturna";
   const password = process.env.ADMIN_PASSWORD || "ChangeMe123!";
 
   console.log("Creando/actualizando usuario ADMIN...\n");

@@ -166,7 +166,7 @@ export default function OrganizadorPageContent() {
 
   if (loading) {
     return (
-      <div className="min-h-screen somnus-bg-main flex items-center justify-center">
+      <div className="min-h-screen nocturna-bg-main flex items-center justify-center">
         <div className="w-12 h-12 border-2 border-white/30 border-t-white rounded-full animate-spin" />
       </div>
     );
@@ -177,14 +177,14 @@ export default function OrganizadorPageContent() {
   const isReady = status?.isReady;
 
   return (
-    <div className="min-h-screen somnus-bg-main text-white">
+    <div className="min-h-screen nocturna-bg-main text-white">
       <header className="border-b border-white/10 py-6 px-4">
         <div className="max-w-4xl mx-auto flex justify-between items-center">
           <Link
             href="/"
             className="text-white/80 hover:text-white text-sm uppercase tracking-wider"
           >
-            ← SOMNUS
+            ← NOCTURNA
           </Link>
           <div className="flex items-center gap-4">
             <Link
@@ -214,13 +214,13 @@ export default function OrganizadorPageContent() {
 
       <main className="max-w-4xl mx-auto px-4 py-10 space-y-8">
         {!hasOrganizer ? (
-          <section className="somnus-card p-8 sm:p-12 text-center space-y-6">
+          <section className="nocturna-card p-8 sm:p-12 text-center space-y-6">
             <div className="w-16 h-16 border-2 border-white/30 rounded-full flex items-center justify-center mx-auto">
               <Sparkles className="w-8 h-8 text-white/80" />
             </div>
             <div>
               <h1 className="text-3xl font-bold uppercase tracking-wider mb-3">
-                Publica tus eventos en Somnus
+                Publica tus eventos en Nocturna
               </h1>
               <p className="text-white/60 max-w-lg mx-auto">
                 Crea tu marca, publica eventos y cobra boletos en línea. Solo configura
@@ -241,7 +241,7 @@ export default function OrganizadorPageContent() {
               type="button"
               onClick={handleStartPublishing}
               disabled={starting}
-              className="somnus-btn px-10 py-4 disabled:opacity-50"
+              className="nocturna-btn px-10 py-4 disabled:opacity-50"
             >
               {starting ? "Activando..." : "Comenzar a publicar"}
             </button>
@@ -263,7 +263,7 @@ export default function OrganizadorPageContent() {
                   <button
                     type="button"
                     onClick={tour.start}
-                    className="somnus-nav-link p-1.5 text-white/50 hover:text-white"
+                    className="nocturna-nav-link p-1.5 text-white/50 hover:text-white"
                     aria-label="Replay tutorial"
                     title="Replay tutorial"
                   >
@@ -283,11 +283,11 @@ export default function OrganizadorPageContent() {
               />
             </div>
 
-            <section className="somnus-card p-6" data-tour="org-venues">
+            <section className="nocturna-card p-6" data-tour="org-venues">
               <VenuesManager />
             </section>
 
-            <section className="somnus-card p-6" data-tour="org-team">
+            <section className="nocturna-card p-6" data-tour="org-team">
               <h2 className="text-xl font-semibold mb-4">Team</h2>
               <StaffManager mode="organizer" />
             </section>
@@ -348,7 +348,7 @@ export default function OrganizadorPageContent() {
               <PendingApprovalsManager />
             )}
 
-            <section className="somnus-card overflow-hidden" data-tour="org-stripe">
+            <section className="nocturna-card overflow-hidden" data-tour="org-stripe">
               <button
                 type="button"
                 onClick={() => setShowPayments((v) => !v)}
@@ -390,7 +390,7 @@ export default function OrganizadorPageContent() {
                           </p>
                           <p className="text-amber-100/80 mb-2">
                             Stripe te pedirá estos datos en su formulario seguro
-                            (incluye banco, identificación y dirección). Somnus no
+                            (incluye banco, identificación y dirección). Nocturna no
                             guarda esa información.
                           </p>
                           <ul className="list-disc list-inside space-y-1">
@@ -430,7 +430,7 @@ export default function OrganizadorPageContent() {
             </section>
 
             {data?.recentSales && data.recentSales.length > 0 && (
-              <section className="somnus-card p-6">
+              <section className="nocturna-card p-6">
                 <h2 className="text-xl font-semibold mb-4">Ventas recientes</h2>
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">

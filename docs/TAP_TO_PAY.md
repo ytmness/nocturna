@@ -1,7 +1,7 @@
 # Stripe Terminal — Tap to Pay (iOS)
 
 Tap to Pay on iPhone permite cobrar con NFC sin hardware externo, usando el
-iPhone del vendedor como lector. Somnus aún no lo integra; este doc resume
+iPhone del vendedor como lector. Nocturna aún no lo integra; este doc resume
 requisitos para cuando se active desde `/vendedor`.
 
 ## Requisitos Stripe
@@ -15,10 +15,10 @@ requisitos para cuando se active desde `/vendedor`.
 
 - iPhone XS o posterior, iOS 16.4+ (verificar docs actuales de Stripe).
 - App firmada con el entitlement de Tap to Pay / NFC reader (vía Apple Developer).
-- Bundle ID alineado con `live.somnus.app` (ver `docs/IOS_APP_SETUP.md`).
+- Bundle ID alineado con `live.nocturna.app` (ver `docs/IOS_APP_SETUP.md`).
 - Dispositivo físico; no hay Tap to Pay en simulador.
 
-## Código stub en Somnus
+## Código stub en Nocturna
 
 - `lib/payments/tap-to-pay.ts` — `isTapToPayAvailable()` siempre `false`;
   `startTapToPayCollect()` lanza “not implemented”.

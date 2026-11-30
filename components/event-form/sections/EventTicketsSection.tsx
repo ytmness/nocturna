@@ -123,7 +123,7 @@ export function EventTicketsSection({
           <button
             type="button"
             onClick={() => addTicket()}
-            className="somnus-nav-link inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#7BA3E8] hover:text-white shrink-0"
+            className="nocturna-nav-link inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#7BA3E8] hover:text-white shrink-0"
           >
             <Plus className="w-4 h-4" aria-hidden />
             Nueva entrada
@@ -173,7 +173,7 @@ export function EventTicketsSection({
                     type="text"
                     value={tt.name}
                     onChange={(e) => updateTicket(index, { name: e.target.value })}
-                    className="somnus-input !py-2 text-sm"
+                    className="nocturna-input !py-2 text-sm"
                     placeholder={isTable ? "Mesa VIP" : "General"}
                   />
                 </div>
@@ -189,7 +189,7 @@ export function EventTicketsSection({
                     onChange={(e) =>
                       updateTicket(index, { price: parseFloat(e.target.value) || 0 })
                     }
-                    className="somnus-input !py-2 text-sm"
+                    className="nocturna-input !py-2 text-sm"
                     placeholder={isTable ? "1000" : "850"}
                   />
                 </div>
@@ -207,7 +207,7 @@ export function EventTicketsSection({
                           tableCapacity: parseInt(e.target.value, 10) || 1,
                         })
                       }
-                      className="somnus-input !py-2 text-sm"
+                      className="nocturna-input !py-2 text-sm"
                       placeholder="4"
                     />
                   </div>
@@ -225,7 +225,7 @@ export function EventTicketsSection({
                           maxQuantity: parseInt(e.target.value, 10) || 0,
                         })
                       }
-                      className="somnus-input !py-2 text-sm"
+                      className="nocturna-input !py-2 text-sm"
                       placeholder="200"
                     />
                   </div>
@@ -234,7 +234,7 @@ export function EventTicketsSection({
                   <button
                     type="button"
                     onClick={() => removeTicket(index)}
-                    className="somnus-nav-link inline-flex items-center gap-1.5 px-2 py-2 text-white/45 hover:text-red-400 justify-self-end"
+                    className="nocturna-nav-link inline-flex items-center gap-1.5 px-2 py-2 text-white/45 hover:text-red-400 justify-self-end"
                     aria-label={`Eliminar ${tt.name || "entrada"}`}
                   >
                     <Trash2 className="w-4 h-4 shrink-0" aria-hidden />
@@ -374,7 +374,7 @@ export function EventTicketsSection({
                       onChange={(e) =>
                         updateTicket(index, { description: e.target.value })
                       }
-                      className="somnus-input !py-2 text-sm"
+                      className="nocturna-input !py-2 text-sm"
                       placeholder={
                         isTable
                           ? "Includes bottle service…"
@@ -398,7 +398,7 @@ export function EventTicketsSection({
                               maxQuantity: parseInt(e.target.value, 10) || 0,
                             })
                           }
-                          className="somnus-input !py-2 text-sm"
+                          className="nocturna-input !py-2 text-sm"
                           placeholder="10"
                         />
                         <p className="text-[10px] text-white/40 mt-1 leading-snug">
@@ -458,7 +458,7 @@ export function EventTicketsSection({
                                   parseInt(e.target.value, 10) || null,
                               })
                             }
-                            className="somnus-input !py-2 text-sm"
+                            className="nocturna-input !py-2 text-sm"
                           />
                         </div>
                       )}
@@ -496,7 +496,7 @@ export function EventTicketsSection({
                             salesStartDate: e.target.value,
                           })
                         }
-                        className="somnus-input !py-2 text-sm"
+                        className="nocturna-input !py-2 text-sm"
                       />
                     </div>
                     <div>
@@ -509,7 +509,7 @@ export function EventTicketsSection({
                         onChange={(e) =>
                           updateTicket(index, { salesEndDate: e.target.value })
                         }
-                        className="somnus-input !py-2 text-sm"
+                        className="nocturna-input !py-2 text-sm"
                       />
                     </div>
                     <div>
@@ -522,7 +522,7 @@ export function EventTicketsSection({
                         onChange={(e) =>
                           updateTicket(index, { validUntil: e.target.value })
                         }
-                        className="somnus-input !py-2 text-sm"
+                        className="nocturna-input !py-2 text-sm"
                       />
                     </div>
                   </div>
@@ -542,7 +542,7 @@ export function EventTicketsSection({
                             minPurchaseQty: parseInt(e.target.value, 10) || 1,
                           })
                         }
-                        className="somnus-input !py-2 text-sm"
+                        className="nocturna-input !py-2 text-sm"
                       />
                     </div>
                     <div>
@@ -560,7 +560,7 @@ export function EventTicketsSection({
                               : null,
                           })
                         }
-                        className="somnus-input !py-2 text-sm"
+                        className="nocturna-input !py-2 text-sm"
                         placeholder="—"
                       />
                     </div>
@@ -609,7 +609,7 @@ export function EventTicketsSection({
                             clearPassword: false,
                           })
                         }
-                        className="somnus-input !py-2 text-sm max-w-xs"
+                        className="nocturna-input !py-2 text-sm max-w-xs"
                         placeholder="••••••"
                         autoComplete="off"
                       />
@@ -628,7 +628,7 @@ export function EventTicketsSection({
                             linkedTicketTypeId: e.target.value || null,
                           })
                         }
-                        className="somnus-input !py-2 text-sm max-w-sm"
+                        className="nocturna-input !py-2 text-sm max-w-sm"
                       >
                         <option value="" className="bg-[#0A0A0A]">
                           None

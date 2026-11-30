@@ -1,4 +1,4 @@
-# SOMNUS — Sistema de Diseño y Guía Visual
+# NOCTURNA — Sistema de Diseño y Guía Visual
 
 ## 1. Objetivo del Sitio
 
@@ -73,7 +73,7 @@ Estética **nocturna premium**, con atmósfera inmersiva tipo club/experiencia e
 ### 1. Hero inmersivo (full-width)
 - **Video** o imagen de fondo de un evento real.
 - Overlay oscuro (60–80% opacidad) para legibilidad.
-- **Contenido:** Nombre SOMNUS + tagline (“AWAKE IN A DREAM”).
+- **Contenido:** Nombre NOCTURNA + tagline (“AWAKE IN A DREAM”).
 - **CTA principal:** “Ver próximos eventos” o “Comprar boletos”.
 - Altura: ~100vh en desktop, ~90vh en móvil.
 

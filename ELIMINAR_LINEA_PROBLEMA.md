@@ -14,10 +14,10 @@ Esto causa el error: `unknown directive "`nginx"`
 
 ```bash
 # Eliminar archivo
-rm /etc/nginx/sites-available/somnus
+rm /etc/nginx/sites-available/nocturna
 
 # Crear nuevo archivo limpio
-nano /etc/nginx/sites-available/somnus
+nano /etc/nginx/sites-available/nocturna
 ```
 
 **Pega SOLO esto (sin la línea `\`nginx`):**
@@ -25,7 +25,7 @@ nano /etc/nginx/sites-available/somnus
 ```nginx
 server {
     listen 80;
-    server_name somnus.live www.somnus.live;
+    server_name nocturna.live www.nocturna.live;
 
     location / {
         proxy_pass http://localhost:3000;
@@ -47,7 +47,7 @@ server {
 
 ```bash
 # Editar archivo
-nano /etc/nginx/sites-available/somnus
+nano /etc/nginx/sites-available/nocturna
 
 # Eliminar la primera línea que dice: `nginx
 # Dejar solo desde "server {" en adelante
@@ -83,7 +83,7 @@ systemctl stop apache2
 systemctl disable apache2
 ```
 
-### Opción B: Dejar Apache y usar Nginx solo para somnus.live
-Nginx puede manejar solo `somnus.live` mientras Apache maneja otros dominios, pero solo uno puede usar el puerto 80 a la vez. Necesitarías:
+### Opción B: Dejar Apache y usar Nginx solo para nocturna.live
+Nginx puede manejar solo `nocturna.live` mientras Apache maneja otros dominios, pero solo uno puede usar el puerto 80 a la vez. Necesitarías:
 - Detener Apache temporalmente para que Nginx use puerto 80
 - O configurar Nginx en otro puerto (no recomendado)

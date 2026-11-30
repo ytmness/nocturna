@@ -5,10 +5,10 @@
 OPCIÓN 1: Eliminar primera línea con sed (RÁPIDO)
 ───────────────────────────────────────────────────────────────
 
-sed -i '1d' /etc/nginx/sites-available/somnus
+sed -i '1d' /etc/nginx/sites-available/nocturna
 
 # Verificar que se eliminó
-cat /etc/nginx/sites-available/somnus
+cat /etc/nginx/sites-available/nocturna
 
 # Verificar sintaxis
 nginx -t
@@ -19,15 +19,15 @@ OPCIÓN 2: Recrear archivo completo (MÁS SEGURO)
 ───────────────────────────────────────────────────────────────
 
 # Eliminar archivo
-rm /etc/nginx/sites-available/somnus
+rm /etc/nginx/sites-available/nocturna
 
 # Crear nuevo
-nano /etc/nginx/sites-available/somnus
+nano /etc/nginx/sites-available/nocturna
 
 # Pegar esto (SIN la línea `nginx):
 server {
     listen 80;
-    server_name somnus.live www.somnus.live;
+    server_name nocturna.live www.nocturna.live;
 
     location / {
         proxy_pass http://localhost:3000;

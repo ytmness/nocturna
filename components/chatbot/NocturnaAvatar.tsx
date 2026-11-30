@@ -57,7 +57,7 @@ function lerp(from: number, to: number, amount: number) {
   return from + (to - from) * amount;
 }
 
-export function SomnusAvatar({
+export function NocturnaAvatar({
   mood = "idle",
   size = 120,
   className,
@@ -277,7 +277,7 @@ export function SomnusAvatar({
   return (
     <svg
       aria-hidden="true"
-      className={cn("somnus-vaiven", `somnus-vaiven--${mood}`, className)}
+      className={cn("nocturna-vaiven", `nocturna-vaiven--${mood}`, className)}
       height={size}
       overflow="visible"
       viewBox="0 0 260 250"
@@ -310,7 +310,7 @@ export function SomnusAvatar({
 
       <g opacity="0" ref={droppedRef} />
 
-      <g className="somnus-vaiven__puppet" ref={puppetRef}>
+      <g className="nocturna-vaiven__puppet" ref={puppetRef}>
         <path
           d="M72 146 C70 92 96 62 130 62 C164 62 190 92 188 146 L190 196 C180 184 170 202 158 198 C146 194 140 178 130 180 C120 182 112 202 100 198 C88 194 80 182 70 190 C66 174 70 160 72 146 Z"
           fill={`url(#${bodyFill})`}
@@ -321,7 +321,7 @@ export function SomnusAvatar({
         <ellipse cx="108" cy="96" fill="#FFFFFF" opacity="0.55" rx="18" ry="12" />
         <ellipse cx="130" cy="178" fill="#1C1424" opacity="0.82" rx="7" ry="9" />
 
-        <g className="somnus-vaiven__eyes" ref={eyesRef}>
+        <g className="nocturna-vaiven__eyes" ref={eyesRef}>
           <g ref={openEyesRef}>
             <Eye
               blurId={blur}
@@ -374,7 +374,7 @@ export function SomnusAvatar({
           </text>
         </g>
 
-        <g className="somnus-vaiven__hat" ref={hatRef} />
+        <g className="nocturna-vaiven__hat" ref={hatRef} />
 
         <Arm
           armRef={armLRef}

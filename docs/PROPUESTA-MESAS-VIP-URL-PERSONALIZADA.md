@@ -74,7 +74,7 @@ https://tu-dominio.com/eventos/{eventId}/mesa/{tableNumber}/pagar/{inviteToken}?
 
 **Ejemplo:**
 ```
-https://somnus.com/eventos/abc123/mesa/42/pagar/x7k2m9p4?nombre=Maria+Garcia
+https://nocturna.com/eventos/abc123/mesa/42/pagar/x7k2m9p4?nombre=Maria+Garcia
 ```
 
 - **inviteToken**: UUID corto o hash único (8-12 caracteres)

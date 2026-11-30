@@ -38,12 +38,12 @@ export default function OrganizacionesPage() {
   }, [q]);
 
   return (
-    <div className="min-h-screen somnus-bg-main text-white">
+    <div className="min-h-screen nocturna-bg-main text-white">
       <div className="relative">
         <SiteHeader eventsHref="/" />
       </div>
 
-      <main className="somnus-page-under-header max-w-4xl mx-auto px-4 pb-16">
+      <main className="nocturna-page-under-header max-w-4xl mx-auto px-4 pb-16">
         <h1 className="text-3xl font-bold mb-2">Organizaciones</h1>
         <p className="text-white/60 mb-8">Descubre y sigue a tus organizadores favoritos</p>
 
@@ -70,7 +70,7 @@ export default function OrganizacionesPage() {
               <Link
                 key={org.id}
                 href={`/organizaciones/${org.slug}`}
-                className="somnus-card p-5 flex gap-4 hover:border-white/30 transition-colors"
+                className="nocturna-card p-5 flex gap-4 hover:border-white/30 transition-colors"
               >
                 <div className="w-14 h-14 rounded-xl bg-white/10 overflow-hidden flex-shrink-0 flex items-center justify-center">
                   {org.logoUrl ? (

@@ -16,7 +16,7 @@ ffmpeg -version
 ## 2. Optimizar el video con faststart
 
 ```bash
-cd /var/www/somnus
+cd /var/www/nocturna
 
 # Si el video está en actualizacionvisual (ajustar ruta según donde esté)
 # Primero verificar dónde está el video original
@@ -54,7 +54,7 @@ ffmpeg -i public/assets/cupido-angel-video.mp4 \
 ffprobe public/assets/cupido-angel-video.mp4 2>&1 | grep -i faststart
 
 # Reiniciar la aplicación
-pm2 restart somnus --update-env
+pm2 restart nocturna --update-env
 ```
 
 ## Nota

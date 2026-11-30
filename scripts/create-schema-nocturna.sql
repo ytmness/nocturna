@@ -1,5 +1,5 @@
 -- =====================================================
--- Script SQL para crear el schema completo de Somnus
+-- Script SQL para crear el schema completo de Nocturna
 -- Base de datos: rbcqxxbddvbomwarmjvd.supabase.co
 -- =====================================================
 
@@ -280,5 +280,5 @@ CREATE TRIGGER update_systemconfig_updated_at BEFORE UPDATE ON "SystemConfig"
 -- Ejemplo: contraseña "admin123" hasheada
 -- INSERT INTO "User" (id, email, password, name, role, "isActive", "emailVerified")
 -- VALUES 
---   ('admin-id', 'admin@somnus.com', '$2b$10$hashed_password_here', 'Admin Somnus', 'ADMIN', true, true),
---   ('vendedor-id', 'vendedor@somnus.com', '$2b$10$hashed_password_here', 'Vendedor Somnus', 'VENDEDOR', true, true);
+--   ('admin-id', 'admin@nocturna.com', '$2b$10$hashed_password_here', 'Admin Nocturna', 'ADMIN', true, true),
+--   ('vendedor-id', 'vendedor@nocturna.com', '$2b$10$hashed_password_here', 'Vendedor Nocturna', 'VENDEDOR', true, true);

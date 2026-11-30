@@ -20,7 +20,7 @@ import {
   normalizeImageFraming,
 } from "@/lib/utils/image-framing";
 import { eventTicketPurchaseState } from "@/lib/ticket-sales-window";
-import { SOMNUS_PLACEHOLDER_IMAGE_PATH } from "@/lib/brand";
+import { NOCTURNA_PLACEHOLDER_IMAGE_PATH } from "@/lib/brand";
 
 /** Light client-side sanitize: strip scripts/on* and keep common markup. */
 function sanitizeEventHtml(html: string): string {
@@ -109,16 +109,16 @@ export default function EventDetailPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen somnus-events-bg overflow-x-hidden">
+      <div className="min-h-screen nocturna-events-bg overflow-x-hidden">
         <header className="absolute top-0 left-0 right-0 z-30 px-4 sm:px-6 lg:px-12 py-4 sm:py-5">
           <span
             className="text-white/90 text-xs sm:text-sm font-medium uppercase tracking-wider"
             translate="no"
           >
-            SOMNUS
+            NOCTURNA
           </span>
         </header>
-        <main className="somnus-page-under-header pb-16 px-4 sm:px-6 lg:px-8">
+        <main className="nocturna-page-under-header pb-16 px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
             <div className="lg:col-span-5">
               <div className="aspect-[3/4] rounded-2xl bg-white/5 animate-pulse" />
@@ -141,24 +141,24 @@ export default function EventDetailPage() {
 
   if (loadError || !event) {
     return (
-      <div className="min-h-screen somnus-bg-main flex items-center justify-center px-4">
+      <div className="min-h-screen nocturna-bg-main flex items-center justify-center px-4">
         <div className="text-center max-w-md">
-          <h1 className="somnus-display text-3xl mb-4">Event unavailable</h1>
-          <p className="somnus-lede mx-auto mb-8 text-center">
+          <h1 className="nocturna-display text-3xl mb-4">Event unavailable</h1>
+          <p className="nocturna-lede mx-auto mb-8 text-center">
             We could not load this event. Check your connection and try again.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <button
               type="button"
               onClick={() => void loadEvent()}
-              className="somnus-btn"
+              className="nocturna-btn"
             >
               Try again
             </button>
             <button
               type="button"
               onClick={() => router.push("/")}
-              className="somnus-nav-link px-8 py-3.5 border border-white/30 text-white/90 uppercase tracking-wider text-sm"
+              className="nocturna-nav-link px-8 py-3.5 border border-white/30 text-white/90 uppercase tracking-wider text-sm"
             >
               Back to home
             </button>
@@ -190,7 +190,7 @@ export default function EventDetailPage() {
   const eventImage =
     event.imageUrl && !event.imageUrl.includes("unsplash")
       ? event.imageUrl
-      : SOMNUS_PLACEHOLDER_IMAGE_PATH;
+      : NOCTURNA_PLACEHOLDER_IMAGE_PATH;
 
   const posterFraming = imageFramingStyle(
     normalizeImageFraming({
@@ -232,15 +232,15 @@ export default function EventDetailPage() {
   })();
 
   return (
-    <div className="min-h-screen somnus-events-bg overflow-x-hidden">
+    <div className="min-h-screen nocturna-events-bg overflow-x-hidden">
       <SiteHeader eventsHref="/" />
 
-      <main className="somnus-page-under-header pb-16 px-4 sm:px-6 lg:px-8">
+      <main className="nocturna-page-under-header pb-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
           <button
             type="button"
             onClick={() => router.push("/")}
-            className="somnus-nav-link relative z-0 inline-flex items-center gap-2 text-white/70 hover:text-white text-sm mb-6 sm:mb-8"
+            className="nocturna-nav-link relative z-0 inline-flex items-center gap-2 text-white/70 hover:text-white text-sm mb-6 sm:mb-8"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden />
             Back to Events
@@ -270,7 +270,7 @@ export default function EventDetailPage() {
                 </span>
               )}
 
-              <h1 className="somnus-title-secondary text-3xl md:text-4xl lg:text-5xl mb-1 uppercase tracking-wider font-bold">
+              <h1 className="nocturna-title-secondary text-3xl md:text-4xl lg:text-5xl mb-1 uppercase tracking-wider font-bold">
                 {event.artist}
               </h1>
               {event.tour && (

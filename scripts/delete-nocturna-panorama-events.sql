@@ -1,11 +1,11 @@
 -- Ejecutar en Supabase → SQL Editor (una sola vez).
--- Borra los dos eventos SOMNUS + PANORAMA (28 feb / 26 mar 2026) y ventas/boletos ligados.
+-- Borra los dos eventos NOCTURNA + PANORAMA (28 feb / 26 mar 2026) y ventas/boletos ligados.
 
 -- 1) Revisa qué se va a borrar (opcional; comenta el resto y ejecuta solo esto si quieres verificar)
 -- SELECT id, name, artist, venue, "eventDate"
 -- FROM "Event"
 -- WHERE venue ILIKE '%PANORAMA%'
---   AND artist ILIKE '%SOMNUS%'
+--   AND artist ILIKE '%NOCTURNA%'
 --   AND (
 --     (name ILIKE '%28%' AND name ILIKE '%FEBRERO%' AND "eventDate" >= '2026-02-01' AND "eventDate" < '2026-03-01')
 --     OR
@@ -21,7 +21,7 @@ WHERE "ticketId" IN (
     SELECT id
     FROM "Event"
     WHERE venue ILIKE '%PANORAMA%'
-      AND artist ILIKE '%SOMNUS%'
+      AND artist ILIKE '%NOCTURNA%'
       AND (
         (name ILIKE '%28%' AND name ILIKE '%FEBRERO%' AND "eventDate" >= '2026-02-01' AND "eventDate" < '2026-03-01')
         OR
@@ -39,7 +39,7 @@ WHERE "ticketId" IN (
     SELECT id
     FROM "Event"
     WHERE venue ILIKE '%PANORAMA%'
-      AND artist ILIKE '%SOMNUS%'
+      AND artist ILIKE '%NOCTURNA%'
       AND (
         (name ILIKE '%28%' AND name ILIKE '%FEBRERO%' AND "eventDate" >= '2026-02-01' AND "eventDate" < '2026-03-01')
         OR
@@ -54,7 +54,7 @@ WHERE "eventId" IN (
   SELECT id
   FROM "Event"
   WHERE venue ILIKE '%PANORAMA%'
-    AND artist ILIKE '%SOMNUS%'
+    AND artist ILIKE '%NOCTURNA%'
     AND (
       (name ILIKE '%28%' AND name ILIKE '%FEBRERO%' AND "eventDate" >= '2026-02-01' AND "eventDate" < '2026-03-01')
       OR
@@ -67,7 +67,7 @@ WHERE "eventId" IN (
   SELECT id
   FROM "Event"
   WHERE venue ILIKE '%PANORAMA%'
-    AND artist ILIKE '%SOMNUS%'
+    AND artist ILIKE '%NOCTURNA%'
     AND (
       (name ILIKE '%28%' AND name ILIKE '%FEBRERO%' AND "eventDate" >= '2026-02-01' AND "eventDate" < '2026-03-01')
       OR
@@ -80,7 +80,7 @@ WHERE "eventId" IN (
   SELECT id
   FROM "Event"
   WHERE venue ILIKE '%PANORAMA%'
-    AND artist ILIKE '%SOMNUS%'
+    AND artist ILIKE '%NOCTURNA%'
     AND (
       (name ILIKE '%28%' AND name ILIKE '%FEBRERO%' AND "eventDate" >= '2026-02-01' AND "eventDate" < '2026-03-01')
       OR
@@ -93,7 +93,7 @@ WHERE "eventId" IN (
   SELECT id
   FROM "Event"
   WHERE venue ILIKE '%PANORAMA%'
-    AND artist ILIKE '%SOMNUS%'
+    AND artist ILIKE '%NOCTURNA%'
     AND (
       (name ILIKE '%28%' AND name ILIKE '%FEBRERO%' AND "eventDate" >= '2026-02-01' AND "eventDate" < '2026-03-01')
       OR
@@ -103,7 +103,7 @@ WHERE "eventId" IN (
 
 DELETE FROM "Event"
 WHERE venue ILIKE '%PANORAMA%'
-  AND artist ILIKE '%SOMNUS%'
+  AND artist ILIKE '%NOCTURNA%'
   AND (
     (name ILIKE '%28%' AND name ILIKE '%FEBRERO%' AND "eventDate" >= '2026-02-01' AND "eventDate" < '2026-03-01')
     OR

@@ -143,7 +143,7 @@ const STRIPE_PCT = 0.036;
 const STRIPE_FIXED_MXN = 3;
 const IVA_RATE = 0.16;
 const PLATFORM_BUFFER_MXN = 1;
-/** Cargo de plataforma Somnus que paga el comprador: 4% del subtotal. */
+/** Cargo de plataforma Nocturna que paga el comprador: 4% del subtotal. */
 export const BUYER_PLATFORM_FEE_PCT = 0.04;
 
 /**

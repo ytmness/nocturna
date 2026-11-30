@@ -7,7 +7,7 @@ import {
   ReceiptPrinter,
   type ReceiptPrinterStage,
 } from "@/components/receipt/ReceiptPrinter";
-import { SOMNUS_LOGO_PATH } from "@/lib/brand";
+import { NOCTURNA_LOGO_PATH } from "@/lib/brand";
 import {
   cn,
   formatCurrency,
@@ -57,12 +57,12 @@ function lineLabel(item: SaleLine) {
   return "Boleto";
 }
 
-function SomnusMark() {
+function NocturnaMark() {
   return (
     <img
-      alt="Somnus"
+      alt="Nocturna"
       className="h-6 w-auto object-contain"
-      src={SOMNUS_LOGO_PATH}
+      src={NOCTURNA_LOGO_PATH}
     />
   );
 }
@@ -114,7 +114,7 @@ export function CheckoutReceipt({
     };
   }, []);
 
-  const eventName = sale?.event?.name || "Evento Somnus";
+  const eventName = sale?.event?.name || "Evento Nocturna";
   const eventMeta = useMemo(() => {
     if (!sale?.event) return [];
     const date = sale.event.eventDate
@@ -143,7 +143,7 @@ export function CheckoutReceipt({
       <ReceiptPrinter.Root stage={stage}>
         <ReceiptPrinter.Machine>
           <ReceiptPrinter.Header>
-            <SomnusMark />
+            <NocturnaMark />
             <Link
               className="inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium uppercase tracking-wider text-white/80 transition-transform duration-150 ease-out hover:bg-white/10 hover:text-white active:scale-[0.97]"
               href="/"
@@ -159,7 +159,7 @@ export function CheckoutReceipt({
                 <div className="min-w-0">
                   <p className="truncate font-medium text-white">{eventName}</p>
                   <p className="mt-1 truncate text-xs text-white/55">
-                    {sale?.event?.artist || "Somnus Live"}
+                    {sale?.event?.artist || "Nocturna Live"}
                   </p>
                 </div>
                 <strong className="shrink-0 text-white">
@@ -178,7 +178,7 @@ export function CheckoutReceipt({
                 <img
                   alt=""
                   className="mx-auto h-7 w-auto object-contain brightness-0"
-                  src={SOMNUS_LOGO_PATH}
+                  src={NOCTURNA_LOGO_PATH}
                 />
                 <h2 className="mt-3 font-sans text-lg font-semibold tracking-tight">
                   Recibo

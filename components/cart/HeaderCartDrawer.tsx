@@ -66,7 +66,7 @@ export function HeaderCartDrawer() {
           <button
             type="button"
             onClick={closeCart}
-            className="somnus-nav-link p-2 text-white/70 hover:text-white"
+            className="nocturna-nav-link p-2 text-white/70 hover:text-white"
             aria-label="Close cart"
           >
             <X className="w-5 h-5" aria-hidden />
@@ -90,7 +90,7 @@ export function HeaderCartDrawer() {
                   closeCart();
                   router.push("/#eventos");
                 }}
-                className="somnus-btn px-6 py-3 text-sm"
+                className="nocturna-btn px-6 py-3 text-sm"
               >
                 View events
               </button>
@@ -119,7 +119,7 @@ export function HeaderCartDrawer() {
                       <button
                         type="button"
                         onClick={() => removeItem(index)}
-                        className="somnus-nav-link p-1.5 text-white/45 hover:text-red-400"
+                        className="nocturna-nav-link p-1.5 text-white/45 hover:text-red-400"
                         aria-label={`Remove ${item.section}`}
                       >
                         <Trash2 className="w-4 h-4" aria-hidden />
@@ -133,7 +133,7 @@ export function HeaderCartDrawer() {
         </div>
 
         {items.length > 0 && (
-          <div className="somnus-safe-bottom sticky bottom-0 bg-[#0A0A0A]/95 backdrop-blur-md border-t border-white/10 p-5 space-y-3">
+          <div className="nocturna-safe-bottom sticky bottom-0 bg-[#0A0A0A]/95 backdrop-blur-md border-t border-white/10 p-5 space-y-3">
             <div className="flex justify-between text-white/60 text-sm">
               <span>Subtotal</span>
               <span className="tabular-nums">
@@ -165,14 +165,14 @@ export function HeaderCartDrawer() {
             <button
               type="button"
               onClick={handleCheckout}
-              className="somnus-btn w-full py-3.5"
+              className="nocturna-btn w-full py-3.5"
             >
               Continue to checkout
             </button>
             <button
               type="button"
               onClick={clearCart}
-              className="somnus-nav-link w-full text-center text-xs uppercase tracking-wider text-white/45 hover:text-white py-2"
+              className="nocturna-nav-link w-full text-center text-xs uppercase tracking-wider text-white/45 hover:text-white py-2"
             >
               Clear cart
             </button>

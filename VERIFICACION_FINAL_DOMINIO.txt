@@ -5,14 +5,14 @@
 # ============================================
 
 # Ver configuración actual
-cat /var/www/somnus/.env | grep -E "DATABASE_URL|DIRECT_URL"
+cat /var/www/nocturna/.env | grep -E "DATABASE_URL|DIRECT_URL"
 
 # Debe mostrar:
 # DATABASE_URL=postgres://postgres.rbcqxxbddvbomwarmjvd:5S73wOjVjiSyRvFV@aws-0-us-east-1.pooler.supabase.com:5432/postgres
 # DIRECT_URL=postgres://postgres.rbcqxxbddvbomwarmjvd:5S73wOjVjiSyRvFV@aws-0-us-east-1.pooler.supabase.com:5432/postgres
 
 # Ver logs de la aplicación (buscar errores de base de datos)
-pm2 logs somnus --lines 50 | grep -i "error\|fatal\|tenant"
+pm2 logs nocturna --lines 50 | grep -i "error\|fatal\|tenant"
 
 # Si NO hay errores, debería estar funcionando
 
@@ -21,10 +21,10 @@ pm2 logs somnus --lines 50 | grep -i "error\|fatal\|tenant"
 # ============================================
 
 # Ver configuración
-cat /etc/nginx/sites-available/somnus
+cat /etc/nginx/sites-available/nocturna
 
 # Verificar que está activo
-ls -la /etc/nginx/sites-enabled/somnus
+ls -la /etc/nginx/sites-enabled/nocturna
 
 # Verificar sintaxis
 nginx -t
@@ -38,28 +38,28 @@ systemctl status nginx
 
 # Desde el servidor
 curl http://localhost
-curl -H "Host: somnus.live" http://localhost
-curl -H "Host: www.somnus.live" http://localhost
+curl -H "Host: nocturna.live" http://localhost
+curl -H "Host: www.nocturna.live" http://localhost
 
 # Ver logs de acceso de Nginx
-tail -20 /var/log/nginx/somnus-access.log
+tail -20 /var/log/nginx/nocturna-access.log
 
 # Ver logs de error de Nginx
-tail -20 /var/log/nginx/somnus-error.log
+tail -20 /var/log/nginx/nocturna-error.log
 
 # ============================================
 # 4. VERIFICAR DNS DESDE TU COMPUTADORA
 # ============================================
 
 # En Windows PowerShell:
-nslookup somnus.live
-nslookup www.somnus.live
+nslookup nocturna.live
+nslookup www.nocturna.live
 
 # Debe mostrar: 144.202.72.150
 
 # Probar desde navegador:
-# http://somnus.live
-# http://www.somnus.live
+# http://nocturna.live
+# http://www.nocturna.live
 
 # ============================================
 # 5. SI EL DOMINIO NO FUNCIONA
@@ -78,7 +78,7 @@ sudo ss -tlnp | grep :80
 # ============================================
 
 # Editar .env
-nano /var/www/somnus/.env
+nano /var/www/nocturna/.env
 
 # Asegurarse de que DATABASE_URL y DIRECT_URL tienen:
 # - Usuario: postgres.rbcqxxbddvbomwarmjvd
@@ -87,7 +87,7 @@ nano /var/www/somnus/.env
 # - Password: 5S73wOjVjiSyRvFV
 
 # Reiniciar aplicación
-pm2 restart somnus
+pm2 restart nocturna
 
 # Ver logs
-pm2 logs somnus --lines 30
+pm2 logs nocturna --lines 30

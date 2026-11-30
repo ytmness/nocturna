@@ -1,8 +1,8 @@
 /**
- * Elimina de la BD los eventos SOMNUS en PANORAMA (Feb/Mar 2026) con todos sus datos
+ * Elimina de la BD los eventos NOCTURNA en PANORAMA (Feb/Mar 2026) con todos sus datos
  * dependientes (ventas, boletos, escaneos, invites), porque la API admin no borra si hay ventas.
  *
- * Uso: npx tsx scripts/delete-somnus-panorama-events.ts
+ * Uso: npx tsx scripts/delete-nocturna-panorama-events.ts
  * Requiere .env.local con DATABASE_URL (misma que Supabase/Prisma).
  */
 
@@ -97,7 +97,7 @@ async function main() {
   const targets = events.filter(matchesTargetEvent);
 
   if (targets.length === 0) {
-    console.log("No se encontraron eventos que coincidan (SOMNUS + PANORAMA + Feb28/Mar26 2026).");
+    console.log("No se encontraron eventos que coincidan (NOCTURNA + PANORAMA + Feb28/Mar26 2026).");
     console.log("Eventos recientes con PANORAMA:");
     const panorama = events.filter((e) =>
       e.venue.toUpperCase().includes("PANORAMA")

@@ -1,4 +1,4 @@
--- Script SQL para inicializar la base de datos Somnus
+-- Script SQL para inicializar la base de datos Nocturna
 -- Ejecutar este script si la base de datos está vacía y Prisma db:push no funciona
 
 -- NOTA: Este script es solo de referencia. 

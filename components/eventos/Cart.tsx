@@ -38,7 +38,7 @@ export function Cart({ items, onClose, onRemoveItem, onCheckout }: CartProps) {
           <button
             type="button"
             onClick={onClose}
-            className="somnus-nav-link p-2 hover:bg-white/10 rounded-lg"
+            className="nocturna-nav-link p-2 hover:bg-white/10 rounded-lg"
             aria-label="Close cart"
           >
             <X className="w-6 h-6 text-white/80" aria-hidden />
@@ -67,7 +67,7 @@ export function Cart({ items, onClose, onRemoveItem, onCheckout }: CartProps) {
                     <button
                       type="button"
                       onClick={() => onRemoveItem(index)}
-                      className="somnus-nav-link p-2 hover:bg-red-500/10 rounded-lg shrink-0"
+                      className="nocturna-nav-link p-2 hover:bg-red-500/10 rounded-lg shrink-0"
                       aria-label={`Remove ${item.concertName} from cart`}
                     >
                       <Trash2 className="w-4 h-4 text-red-400" aria-hidden />
@@ -116,7 +116,7 @@ export function Cart({ items, onClose, onRemoveItem, onCheckout }: CartProps) {
             <button
               type="button"
               onClick={onCheckout}
-              className="somnus-btn w-full py-3.5"
+              className="nocturna-btn w-full py-3.5"
             >
               Proceed to Payment
             </button>

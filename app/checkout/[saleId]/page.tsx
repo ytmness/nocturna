@@ -85,7 +85,7 @@ export default function CheckoutPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen somnus-bg-main flex items-center justify-center">
+      <div className="min-h-screen nocturna-bg-main flex items-center justify-center">
         <div className="text-center">
           <div className="w-16 h-16 border-2 border-white/30 border-t-white rounded-full animate-spin mx-auto mb-4" />
           <p className="text-white/70">Cargando checkout...</p>
@@ -96,7 +96,7 @@ export default function CheckoutPage() {
 
   if (error || !sale) {
     return (
-      <div className="min-h-screen somnus-bg-main flex items-center justify-center p-4">
+      <div className="min-h-screen nocturna-bg-main flex items-center justify-center p-4">
         <div className="text-center max-w-md">
           <h1 className="text-2xl font-bold text-white mb-4">
             {error || "Venta no encontrada"}
@@ -113,12 +113,12 @@ export default function CheckoutPage() {
   }
 
   const totalPesos = Number(sale.total);
-  const eventName = sale.event?.name || "Evento Somnus";
+  const eventName = sale.event?.name || "Evento Nocturna";
 
   if (sale.awaitingApproval) {
     return (
-      <div className="min-h-screen somnus-bg-main flex items-center justify-center p-4">
-        <div className="somnus-card max-w-md w-full p-8 text-center">
+      <div className="min-h-screen nocturna-bg-main flex items-center justify-center p-4">
+        <div className="nocturna-card max-w-md w-full p-8 text-center">
           <h1 className="text-2xl font-bold text-white mb-3">
             Pendiente de aprobación
           </h1>
@@ -138,14 +138,14 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="min-h-screen somnus-bg-main">
+    <div className="min-h-screen nocturna-bg-main">
       <header className="border-b border-white/10 py-6 px-4 sm:px-6">
         <div className="max-w-2xl mx-auto flex justify-between items-center">
           <Link
             href="/"
             className="text-white/80 hover:text-white text-sm font-medium uppercase tracking-wider"
           >
-            ← SOMNUS
+            ← NOCTURNA
           </Link>
           <span className="text-white/60 text-sm">Pago seguro con Stripe</span>
         </div>
@@ -159,7 +159,7 @@ export default function CheckoutPage() {
           Usa Apple Pay o ingresa los datos de tu tarjeta para finalizar la compra
         </p>
 
-        <div className="somnus-card p-6 sm:p-8">
+        <div className="nocturna-card p-6 sm:p-8">
           <StripeCheckoutForm
             saleId={saleId}
             amountInPesos={totalPesos}
@@ -171,7 +171,7 @@ export default function CheckoutPage() {
         </div>
 
         <p className="text-white/50 text-xs text-center mt-6">
-          Tu información está protegida. Somnus utiliza Stripe para procesar pagos de forma segura.
+          Tu información está protegida. Nocturna utiliza Stripe para procesar pagos de forma segura.
         </p>
       </main>
     </div>

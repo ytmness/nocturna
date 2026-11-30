@@ -61,7 +61,7 @@ export function QRScanner({ eventId, eventName }: { eventId?: string; eventName?
 
       if (!isSecure && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
         setCameraError(
-          "La cámara requiere HTTPS en dispositivos móviles. Accede desde https://somnus.live"
+          "La cámara requiere HTTPS en dispositivos móviles. Accede desde https://nocturna.live"
         );
         setIsScanning(false);
         return;
@@ -223,7 +223,7 @@ export function QRScanner({ eventId, eventName }: { eventId?: string; eventName?
           )}
         </div>
 
-        <div className="relative bg-black somnus-qr-reader">
+        <div className="relative bg-black nocturna-qr-reader">
           <div id={qrCodeRegionId} className="w-full min-h-[260px] sm:min-h-[300px]" />
 
           {isProcessing && (
@@ -243,7 +243,7 @@ export function QRScanner({ eventId, eventName }: { eventId?: string; eventName?
                 <p className="text-sm text-white/60 mb-5 leading-relaxed">
                   {cameraError}
                 </p>
-                <button type="button" onClick={handleRetry} className="somnus-btn text-sm !py-2.5 !px-6">
+                <button type="button" onClick={handleRetry} className="nocturna-btn text-sm !py-2.5 !px-6">
                   Reintentar
                 </button>
               </div>

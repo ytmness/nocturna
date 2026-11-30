@@ -1,10 +1,10 @@
 #!/bin/bash
 # Script para corregir problemas comunes en el servidor (Vultr)
-# Ejecutar como root desde: cd /var/www/somnus && bash scripts/fix-server.sh
+# Ejecutar como root desde: cd /var/www/nocturna && bash scripts/fix-server.sh
 
 set -e
 
-echo "=== Somnus - Corrección de servidor ==="
+echo "=== Nocturna - Corrección de servidor ==="
 
 # 1. Sincronizar schema de BD (añade showQR si falta)
 echo ""
@@ -24,12 +24,12 @@ npm run build
 # 4. Reiniciar PM2
 echo ""
 echo "4. Reiniciando PM2..."
-pm2 restart somnus
+pm2 restart nocturna
 
 echo ""
 echo "=== Completado ==="
 echo ""
 echo "Si Clip sigue dando 'Unauthorized':"
 echo "  - Verifica CLIP_AUTH_TOKEN en .env"
-echo "  - pm2 restart somnus"
+echo "  - pm2 restart nocturna"
 echo ""

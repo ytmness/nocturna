@@ -80,12 +80,12 @@ export default function NotificacionesPage() {
   const groups = groupByDate(notifications);
 
   return (
-    <div className="min-h-screen somnus-bg-main text-white">
+    <div className="min-h-screen nocturna-bg-main text-white">
       <div className="relative">
         <SiteHeader eventsHref="/" />
       </div>
 
-      <main className="somnus-page-under-header max-w-2xl mx-auto px-4 pb-16">
+      <main className="nocturna-page-under-header max-w-2xl mx-auto px-4 pb-16">
         <div className="flex items-center justify-between mb-8">
           <h1 className="text-2xl font-bold">Notificaciones</h1>
           {notifications.some((n) => !n.readAt) && (
@@ -112,7 +112,7 @@ export default function NotificacionesPage() {
                 <h2 className="text-white/50 text-xs uppercase tracking-wider mb-3 capitalize">
                   {date}
                 </h2>
-                <ul className="somnus-card divide-y divide-white/10 overflow-hidden">
+                <ul className="nocturna-card divide-y divide-white/10 overflow-hidden">
                   {items.map((n) => (
                     <li key={n.id}>
                       <button

@@ -344,13 +344,13 @@ export function ImageUploadField({
             value={value}
             onChange={(e) => onChange(e.target.value)}
             placeholder={placeholder}
-            className="somnus-input flex-1 !py-2.5"
+            className="nocturna-input flex-1 !py-2.5"
           />
           {value && (
             <button
               type="button"
               onClick={handleClear}
-              className="somnus-nav-link px-3 py-2 rounded-lg border border-white/20 text-white/70 hover:text-white"
+              className="nocturna-nav-link px-3 py-2 rounded-lg border border-white/20 text-white/70 hover:text-white"
               title="Clear"
               aria-label="Clear image"
             >

@@ -17,8 +17,8 @@ const TARGET_KB = 500;
 const GALLERY_FOLDERS = [
   "panorama-photo-download-1of1 (1)",
   "panorama-photo-download-1of1",
-  "somnus-1-photo-download-1of1",
-  "somnus-photo-download-1of1",
+  "nocturna-1-photo-download-1of1",
+  "nocturna-photo-download-1of1",
 ];
 
 function findJpegs(dir: string): string[] {

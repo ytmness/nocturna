@@ -1,6 +1,6 @@
 #!/bin/bash
 set -euo pipefail
-cd /var/www/somnus
+cd /var/www/nocturna
 
 git add -A
 if git diff --cached --quiet; then
@@ -11,7 +11,7 @@ else
 fi
 
 NODE_OPTIONS=--max-old-space-size=4096 npm run build
-pm2 restart somnus --update-env
+pm2 restart nocturna --update-env
 
 RESET_ORGANIZERS_STRIPE=1 bash scripts/deploy-mx-stripe-migration.sh 2>/dev/null || true
 

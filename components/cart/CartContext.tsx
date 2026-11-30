@@ -33,7 +33,7 @@ interface CartContextValue {
   setItems: (items: GlobalCartItem[]) => void;
 }
 
-const STORAGE_KEY = "somnus-cart-v1";
+const STORAGE_KEY = "nocturna-cart-v1";
 
 const CartContext = createContext<CartContextValue | null>(null);
 

@@ -1,5 +1,5 @@
 /**
- * Borra datos operativos de Somnus conservando cuentas de usuario.
+ * Borra datos operativos de Nocturna conservando cuentas de usuario.
  *
  * CONSERVA: User, OtpCode, PasswordResetToken, Organizer, Organization, Venue,
  *           StaffMembership (sin evento), CommissionRule global/organizer, SystemConfig

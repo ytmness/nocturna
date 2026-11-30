@@ -2,7 +2,7 @@
   REGISTROS DNS PARA CONFIGURAR EN GODADDY
 ═══════════════════════════════════════════════════════════════
 
-DOMINIO: somnus.live
+DOMINIO: nocturna.live
 IP DEL SERVIDOR: 144.202.72.150
 
 ───────────────────────────────────────────────────────────────
@@ -30,7 +30,7 @@ TTL: 600 segundos (o el mínimo disponible)
   → CAMBIAR a: 144.202.72.150
 
 ❌ ELIMINAR o CAMBIAR:
-- Tipo: CNAME, Nombre: www, Valor: somnus.live.
+- Tipo: CNAME, Nombre: www, Valor: nocturna.live.
   → CAMBIAR a registro A con valor: 144.202.72.150
 
 ───────────────────────────────────────────────────────────────
@@ -49,7 +49,7 @@ TTL: 600 segundos (o el mínimo disponible)
 
 1. Ve a: https://dcc.godaddy.com/
 2. Inicia sesión
-3. Busca "somnus.live" y haz clic en "DNS" o "Manage DNS"
+3. Busca "nocturna.live" y haz clic en "DNS" o "Manage DNS"
 4. Edita el registro A de "@" y cambia el valor a: 144.202.72.150
 5. Si existe CNAME de "www", elimínalo
 6. Crea o edita registro A de "www" con valor: 144.202.72.150
@@ -61,8 +61,8 @@ TTL: 600 segundos (o el mínimo disponible)
 ───────────────────────────────────────────────────────────────
 
 En Windows PowerShell o CMD:
-  nslookup somnus.live
-  nslookup www.somnus.live
+  nslookup nocturna.live
+  nslookup www.nocturna.live
 
 Ambos deberían mostrar: 144.202.72.150
 

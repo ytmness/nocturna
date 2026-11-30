@@ -127,17 +127,17 @@ export default function AdminPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen somnus-bg-main flex items-center justify-center">
+      <div className="min-h-screen nocturna-bg-main flex items-center justify-center">
         <div className="text-white text-xl">Cargando...</div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen somnus-bg-main overflow-x-hidden">
+    <div className="min-h-screen nocturna-bg-main overflow-x-hidden">
       <SiteHeader eventsHref="/" />
 
-      <div className="somnus-page-under-header pb-3 sm:pb-4 border-b border-white/10">
+      <div className="nocturna-page-under-header pb-3 sm:pb-4 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between gap-3 min-w-0">
             <div className="min-w-0 flex items-start gap-1 sm:gap-2">
@@ -145,7 +145,7 @@ export default function AdminPage() {
                 type="button"
                 onClick={() => setMobileNavOpen(true)}
                 data-tour="admin-menu"
-                className="lg:hidden somnus-nav-link p-2 -ml-2 mt-0.5 text-white/70 hover:text-white"
+                className="lg:hidden nocturna-nav-link p-2 -ml-2 mt-0.5 text-white/70 hover:text-white"
                 aria-label="Open admin menu"
               >
                 <Menu className="w-5 h-5" aria-hidden />
@@ -158,7 +158,7 @@ export default function AdminPage() {
                   <button
                     type="button"
                     onClick={tour.start}
-                    className="somnus-nav-link p-1.5 text-white/50 hover:text-white shrink-0"
+                    className="nocturna-nav-link p-1.5 text-white/50 hover:text-white shrink-0"
                     aria-label="Replay tutorial"
                     title="Replay tutorial"
                   >
@@ -187,7 +187,7 @@ export default function AdminPage() {
         </div>
       </div>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8 somnus-safe-bottom">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8 nocturna-safe-bottom">
         <div className="flex gap-6 lg:gap-8 items-start">
           <AdminSidebar
             activeSection={activeSection}

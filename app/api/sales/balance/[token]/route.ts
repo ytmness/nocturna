@@ -128,7 +128,7 @@ export async function POST(
         eventId: sale.eventId,
         balancePayment: "true",
         connectedAccountId: connectedAccountId || "",
-        source: "somnus.live",
+        source: "nocturna.live",
       },
     };
 

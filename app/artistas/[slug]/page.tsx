@@ -42,12 +42,12 @@ export default async function ArtistProfilePage({ params }: PageProps) {
   if (!artist) notFound();
 
   return (
-    <div className="min-h-screen somnus-bg-main text-white">
+    <div className="min-h-screen nocturna-bg-main text-white">
       <div className="relative">
         <SiteHeader eventsHref="/" />
       </div>
 
-      <main className="somnus-page-under-header max-w-3xl mx-auto px-4 pb-16 space-y-8">
+      <main className="nocturna-page-under-header max-w-3xl mx-auto px-4 pb-16 space-y-8">
         <div className="flex flex-col sm:flex-row gap-6 items-start">
           <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl overflow-hidden bg-white/10 relative flex-shrink-0">
             {artist.imageUrl ? (
@@ -113,7 +113,7 @@ export default async function ArtistProfilePage({ params }: PageProps) {
                 <Link
                   key={event.id}
                   href={`/eventos/${event.id}`}
-                  className="somnus-card overflow-hidden hover:border-white/30 transition-colors group"
+                  className="nocturna-card overflow-hidden hover:border-white/30 transition-colors group"
                 >
                   <div className="aspect-video relative bg-white/5">
                     {event.imageUrl ? (

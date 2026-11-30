@@ -8,7 +8,7 @@ Si el video 4K es muy grande, Nginx puede rechazar la solicitud por defecto.
 ### 1. Editar configuración de Nginx
 
 ```bash
-sudo nano /etc/nginx/sites-available/somnus
+sudo nano /etc/nginx/sites-available/nocturna
 ```
 
 O si usas configuración por defecto:

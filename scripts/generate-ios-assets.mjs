@@ -1,6 +1,6 @@
 /**
  * Genera los assets graficos que necesitan la app iOS y los pases de Apple Wallet
- * a partir del wordmark oficial `public/assets/SOMNUS LOGO BLANCO.png`.
+ * a partir del wordmark oficial `public/assets/NOCTURNA LOGO BLANCO.png`.
  *
  *   node scripts/generate-ios-assets.mjs
  *
@@ -8,8 +8,8 @@
  *   ios-config/assets/icon.png            (1024x1024, fuente de @capacitor/assets)
  *   ios-config/assets/splash.png          (2732x2732)
  *   ios-config/assets/splash-dark.png     (2732x2732)
- *   assets/wallet-pass/Somnus.pass/icon{,@2x,@3x}.png
- *   assets/wallet-pass/Somnus.pass/logo{,@2x,@3x}.png
+ *   assets/wallet-pass/Nocturna.pass/icon{,@2x,@3x}.png
+ *   assets/wallet-pass/Nocturna.pass/logo{,@2x,@3x}.png
  *
  * Reejecutar despues de cambiar el logo de marca.
  */
@@ -19,11 +19,11 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const WORDMARK = path.join(ROOT, "public", "assets", "SOMNUS LOGO BLANCO.png");
+const WORDMARK = path.join(ROOT, "public", "assets", "NOCTURNA LOGO BLANCO.png");
 const IOS_ASSETS = path.join(ROOT, "ios-config", "assets");
 const IOS_ICONS = path.join(ROOT, "ios-config", "icons");
 const RESOURCES = path.join(ROOT, "resources");
-const PASS_DIR = path.join(ROOT, "assets", "wallet-pass", "Somnus.pass");
+const PASS_DIR = path.join(ROOT, "assets", "wallet-pass", "Nocturna.pass");
 
 const BLACK = { r: 10, g: 10, b: 10, alpha: 1 };
 const TRANSPARENT = { r: 0, g: 0, b: 0, alpha: 0 };

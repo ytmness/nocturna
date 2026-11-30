@@ -1,7 +1,7 @@
 #!/bin/bash
 # Despliega migración Stripe MX: sube código, build, reset organizadores (opcional), push main.
 set -euo pipefail
-cd /var/www/somnus
+cd /var/www/nocturna
 
 echo "==> git pull"
 git pull origin main
@@ -10,7 +10,7 @@ echo "==> build"
 NODE_OPTIONS=--max-old-space-size=4096 npm run build
 
 echo "==> pm2 restart"
-pm2 restart somnus --update-env
+pm2 restart nocturna --update-env
 
 if [ "${RESET_ORGANIZERS_STRIPE:-}" = "1" ]; then
   echo "==> reset organizadores Stripe"

@@ -1,5 +1,5 @@
 {
-  "name": "somnus",
+  "name": "nocturna",
   "version": "1.0.0",
   "private": true,
   "scripts": {
@@ -11,7 +11,7 @@
     "db:push": "prisma db push",
     "db:studio": "prisma studio",
     "db:update-quantities": "tsx scripts/update-ticket-quantities.ts",
-    "db:delete-somnus-panorama": "tsx scripts/delete-somnus-panorama-events.ts",
+    "db:delete-nocturna-panorama": "tsx scripts/delete-nocturna-panorama-events.ts",
     "compress-gallery": "tsx scripts/compress-gallery.ts",
     "test:auth": "tsx scripts/test-auth-logic.ts",
     "test:guestlist": "tsx scripts/test-guestlist-logic.ts",

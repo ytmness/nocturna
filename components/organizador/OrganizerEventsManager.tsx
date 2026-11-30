@@ -84,7 +84,7 @@ export function OrganizerEventsManager({
   };
 
   return (
-    <section className="somnus-card p-6 space-y-4">
+    <section className="nocturna-card p-6 space-y-4">
       <div className="flex items-center justify-between gap-4">
         <h2 className="text-xl font-semibold">Mis eventos</h2>
         <button

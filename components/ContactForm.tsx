@@ -194,7 +194,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="somnus-btn w-full sm:w-auto px-12 py-4"
+        className="nocturna-btn w-full sm:w-auto px-12 py-4"
       >
         {isSubmitting ? "Sending…" : "Send"}
       </button>

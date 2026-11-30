@@ -280,7 +280,7 @@ export function RevenueDashboard() {
             <KpiCard label="Ventas completadas" value={String(summary.salesCount)} />
             <KpiCard label="GMV boletos" value={formatMoney(summary.gmvSubtotal)} />
             <KpiCard
-              label="Comisión Somnus"
+              label="Comisión Nocturna"
               value={formatMoney(summary.platformCommission)}
               highlight
             />
@@ -375,7 +375,7 @@ export function RevenueDashboard() {
                   <tr className="text-white/50 border-b border-white/10">
                     <th className="text-left py-2">Organizador</th>
                     <th className="text-right py-2">Ventas</th>
-                    <th className="text-right py-2">Comisión Somnus</th>
+                    <th className="text-right py-2">Comisión Nocturna</th>
                     <th className="text-right py-2">Neto organizador</th>
                   </tr>
                 </thead>

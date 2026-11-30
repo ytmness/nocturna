@@ -3,7 +3,7 @@
 ## ❌ Error
 
 ```
-nginx: [emerg] unknown directive "`nginx" in /etc/nginx/sites-enabled/somnus:2
+nginx: [emerg] unknown directive "`nginx" in /etc/nginx/sites-enabled/nocturna:2
 ```
 
 Esto indica que hay un carácter extraño o texto incorrecto en la línea 2 del archivo.
@@ -16,20 +16,20 @@ Esto indica que hay un carácter extraño o texto incorrecto en la línea 2 del 
 
 ```bash
 # Ver qué tiene el archivo
-cat /etc/nginx/sites-available/somnus
+cat /etc/nginx/sites-available/nocturna
 
 # Ver con números de línea para identificar el problema
-cat -n /etc/nginx/sites-available/somnus
+cat -n /etc/nginx/sites-available/nocturna
 ```
 
 ### Paso 2: Eliminar y Recrear el Archivo
 
 ```bash
 # Eliminar el archivo actual
-rm /etc/nginx/sites-available/somnus
+rm /etc/nginx/sites-available/nocturna
 
 # Crear nuevo archivo limpio
-nano /etc/nginx/sites-available/somnus
+nano /etc/nginx/sites-available/nocturna
 ```
 
 ### Paso 3: Pegar Configuración Correcta
@@ -39,7 +39,7 @@ nano /etc/nginx/sites-available/somnus
 ```nginx
 server {
     listen 80;
-    server_name somnus.live www.somnus.live;
+    server_name nocturna.live www.nocturna.live;
 
     location / {
         proxy_pass http://localhost:3000;
@@ -86,21 +86,21 @@ systemctl status nginx
 
 ```bash
 # Ver primeras 5 líneas
-head -5 /etc/nginx/sites-available/somnus
+head -5 /etc/nginx/sites-available/nocturna
 
 # Ver con caracteres especiales visibles
-cat -A /etc/nginx/sites-available/somnus
+cat -A /etc/nginx/sites-available/nocturna
 ```
 
 ### Verificar el enlace simbólico
 
 ```bash
 # Verificar que el enlace apunta correctamente
-ls -la /etc/nginx/sites-enabled/somnus
+ls -la /etc/nginx/sites-enabled/nocturna
 
 # Si está roto, eliminarlo y recrearlo
-rm /etc/nginx/sites-enabled/somnus
-ln -s /etc/nginx/sites-available/somnus /etc/nginx/sites-enabled/somnus
+rm /etc/nginx/sites-enabled/nocturna
+ln -s /etc/nginx/sites-available/nocturna /etc/nginx/sites-enabled/nocturna
 ```
 
 ---
@@ -109,21 +109,21 @@ ln -s /etc/nginx/sites-available/somnus /etc/nginx/sites-enabled/somnus
 
 ```bash
 # 1. Ver contenido actual
-cat /etc/nginx/sites-available/somnus
+cat /etc/nginx/sites-available/nocturna
 
 # 2. Eliminar archivo
-rm /etc/nginx/sites-available/somnus
+rm /etc/nginx/sites-available/nocturna
 
 # 3. Crear nuevo archivo
-nano /etc/nginx/sites-available/somnus
+nano /etc/nginx/sites-available/nocturna
 # (pegar configuración de arriba)
 
 # 4. Verificar enlace
-ls -la /etc/nginx/sites-enabled/somnus
+ls -la /etc/nginx/sites-enabled/nocturna
 
 # Si no existe o está roto:
-rm -f /etc/nginx/sites-enabled/somnus
-ln -s /etc/nginx/sites-available/somnus /etc/nginx/sites-enabled/somnus
+rm -f /etc/nginx/sites-enabled/nocturna
+ln -s /etc/nginx/sites-available/nocturna /etc/nginx/sites-enabled/nocturna
 
 # 5. Verificar sintaxis
 nginx -t

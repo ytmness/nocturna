@@ -2,10 +2,10 @@ import { chromium } from "playwright";
 import fs from "fs";
 import path from "path";
 
-const BASE = process.env.SMOKE_BASE_URL || "https://somnus.live";
+const BASE = process.env.SMOKE_BASE_URL || "https://nocturna.live";
 const OUT = path.resolve("scripts/_smoke-out");
 const stamp = Date.now();
-const email = `smoke+${stamp}@somnus.live`;
+const email = `smoke+${stamp}@nocturna.live`;
 const password = "SmokeTest123!";
 const name = "Smoke Tester";
 

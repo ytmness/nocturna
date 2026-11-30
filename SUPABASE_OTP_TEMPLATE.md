@@ -14,7 +14,7 @@ Supabase envía por defecto un **magic link**. Para que todos reciban solo el **
 ### Subject
 
 ```
-Tu código de acceso - Somnus
+Tu código de acceso - Nocturna
 ```
 
 ### Body (HTML) – Estilo blanco (igual que login)
@@ -97,18 +97,18 @@ Tu código de acceso - Somnus
 <body>
   <div class="container">
     <div class="header">
-      <h1>SOMNUS</h1>
+      <h1>NOCTURNA</h1>
       <p>Verificación de Email</p>
     </div>
     <div class="content">
       <h2>Tu código de verificación</h2>
-      <p>Usa este código para iniciar sesión en Somnus:</p>
+      <p>Usa este código para iniciar sesión en Nocturna:</p>
       <div class="code">{{ .Token }}</div>
       <p>El código expira en 1 hora.</p>
       <p>Si no solicitaste esto, ignora este correo.</p>
     </div>
     <div class="footer">
-      <p>© 2025 Somnus. Todos los derechos reservados.</p>
+      <p>© 2025 Nocturna. Todos los derechos reservados.</p>
     </div>
   </div>
 </body>
@@ -120,16 +120,16 @@ Tu código de acceso - Somnus
 ```html
 <div style="max-width:600px;margin:0 auto;padding:40px 24px;font-family:Arial,sans-serif;background:#FFFFFF;color:#0A0A0A;">
   <div style="text-align:center;padding:24px 0;border-bottom:1px solid #E5E5E5;">
-    <h1 style="margin:0;font-size:24px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#0A0A0A;">SOMNUS</h1>
+    <h1 style="margin:0;font-size:24px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#0A0A0A;">NOCTURNA</h1>
     <p style="margin:8px 0 0;font-size:14px;color:#666;">Verificación de Email</p>
   </div>
   <div style="padding:32px 0;">
     <h2 style="margin:0 0 16px;font-size:18px;color:#0A0A0A;">Tu código de verificación</h2>
-    <p style="margin:0 0 16px;font-size:15px;color:#333;">Usa este código para iniciar sesión en Somnus:</p>
+    <p style="margin:0 0 16px;font-size:15px;color:#333;">Usa este código para iniciar sesión en Nocturna:</p>
     <div style="background:#0A0A0A;color:#FFF;font-size:28px;font-weight:800;letter-spacing:8px;padding:20px;margin:20px 0;border-radius:8px;text-align:center;">{{ .Token }}</div>
     <p style="margin:0;font-size:14px;color:#666;">Expira en 1 hora. Si no solicitaste esto, ignora el correo.</p>
   </div>
-  <p style="text-align:center;margin-top:24px;font-size:12px;color:#999;">© 2025 Somnus</p>
+  <p style="text-align:center;margin-top:24px;font-size:12px;color:#999;">© 2025 Nocturna</p>
 </div>
 ```
 
@@ -140,8 +140,8 @@ Tu código de acceso - Somnus
 ## 2. Site URL
 
 En **Authentication** → **URL Configuration**:
-- **Site URL:** `https://somnus.live`
-- **Redirect URLs:** `https://somnus.live/**` y `https://somnus.live/auth/callback`
+- **Site URL:** `https://nocturna.live`
+- **Redirect URLs:** `https://nocturna.live/**` y `https://nocturna.live/auth/callback`
 
 ---
 

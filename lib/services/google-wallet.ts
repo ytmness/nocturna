@@ -40,7 +40,7 @@ export async function createGoogleWalletObject(
 
   const classId =
     process.env.GOOGLE_WALLET_CLASS_ID?.trim() ||
-    `${issuerId}.somnus_ticket`;
+    `${issuerId}.nocturna_ticket`;
   const objectId = `${issuerId}.${ticket.id}`;
 
   // Stub: estructura lista para firmar con la service account cuando exista.

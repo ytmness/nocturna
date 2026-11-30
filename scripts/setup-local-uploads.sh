@@ -3,7 +3,7 @@
 # Uso: sudo bash scripts/setup-local-uploads.sh
 set -euo pipefail
 
-APP_DIR="${APP_DIR:-/var/www/somnus}"
+APP_DIR="${APP_DIR:-/var/www/nocturna}"
 UPLOAD_DIR="${UPLOAD_DIR:-$APP_DIR/uploads}"
 
 mkdir -p "$UPLOAD_DIR"/{posters,gallery,orgs}
@@ -19,7 +19,7 @@ echo ""
 echo "Opcional Nginx (sirve estático sin pasar por Node):"
 cat <<'NGINX'
 location /uploads/ {
-    alias /var/www/somnus/uploads/;
+    alias /var/www/nocturna/uploads/;
     access_log off;
     expires 30d;
     add_header Cache-Control "public, immutable";

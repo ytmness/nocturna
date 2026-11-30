@@ -1,22 +1,22 @@
-# Comandos para activar configuración de Nginx para somnus.live
+# Comandos para activar configuración de Nginx para nocturna.live
 
 # 1. Ver qué archivos existen
 ls -la /etc/nginx/sites-available/
 ls -la /etc/nginx/sites-enabled/
 
-# 2. Ver contenido del archivo somnus (si existe)
-cat /etc/nginx/sites-available/somnus
+# 2. Ver contenido del archivo nocturna (si existe)
+cat /etc/nginx/sites-available/nocturna
 
 # 3. Si el archivo NO existe o está vacío, crearlo:
-nano /etc/nginx/sites-available/somnus
+nano /etc/nginx/sites-available/nocturna
 
 # Pegar esta configuración COMPLETA:
 server {
     listen 80;
-    server_name somnus.live www.somnus.live;
+    server_name nocturna.live www.nocturna.live;
 
-    access_log /var/log/nginx/somnus-access.log;
-    error_log /var/log/nginx/somnus-error.log;
+    access_log /var/log/nginx/nocturna-access.log;
+    error_log /var/log/nginx/nocturna-error.log;
 
     location / {
         proxy_pass http://localhost:3000;
@@ -38,10 +38,10 @@ server {
 # Guardar: CTRL+O, ENTER, CTRL+X
 
 # 4. Crear enlace simbólico (activar el sitio)
-ln -sf /etc/nginx/sites-available/somnus /etc/nginx/sites-enabled/
+ln -sf /etc/nginx/sites-available/nocturna /etc/nginx/sites-enabled/
 
 # 5. Verificar que el enlace se creó
-ls -la /etc/nginx/sites-enabled/somnus
+ls -la /etc/nginx/sites-enabled/nocturna
 
 # 6. Verificar sintaxis de Nginx
 nginx -t
@@ -59,12 +59,12 @@ systemctl status nginx
 # 10. Verificar que ahora está activo
 grep -r "server_name" /etc/nginx/sites-enabled/
 
-# Debe mostrar: somnus.live www.somnus.live
+# Debe mostrar: nocturna.live www.nocturna.live
 
 # 11. Probar conexión
 curl http://localhost
-curl -H "Host: somnus.live" http://localhost
+curl -H "Host: nocturna.live" http://localhost
 
 # 12. Ver logs si hay problemas
 tail -20 /var/log/nginx/error.log
-tail -20 /var/log/nginx/somnus-error.log
+tail -20 /var/log/nginx/nocturna-error.log

@@ -28,7 +28,7 @@ sudo ss -tlnp | grep :80
 
 ```bash
 # Verificar que la configuración existe
-cat /etc/nginx/sites-available/somnus
+cat /etc/nginx/sites-available/nocturna
 
 # Verificar sintaxis
 nginx -t
@@ -106,15 +106,15 @@ journalctl -xe | grep nginx
 nginx -t
 
 # Ver configuración completa
-cat /etc/nginx/sites-available/somnus
+cat /etc/nginx/sites-available/nocturna
 ```
 
 ### Verificar permisos
 
 ```bash
 # Verificar permisos del archivo
-ls -la /etc/nginx/sites-available/somnus
-ls -la /etc/nginx/sites-enabled/somnus
+ls -la /etc/nginx/sites-available/nocturna
+ls -la /etc/nginx/sites-enabled/nocturna
 ```
 
 ---

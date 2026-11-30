@@ -11,7 +11,7 @@ El dominio está redirigiendo a SearchHounds, lo que indica que está en modo "P
 ### Paso 1: Verificar Estado del Dominio en GoDaddy
 
 1. **Ve a tu cuenta de GoDaddy**
-2. **Busca el dominio** `somnus.live`
+2. **Busca el dominio** `nocturna.live`
 3. **Ve a "Configuración" o "Settings"** del dominio
 4. **Busca opciones como**:
    - "Domain Parking"
@@ -57,13 +57,13 @@ En GoDaddy, busca:
 
 ```bash
 # Ver configuración de Nginx
-cat /etc/nginx/sites-available/somnus
+cat /etc/nginx/sites-available/nocturna
 
 # Verificar que no hay redirects o rewrites
-grep -i "redirect\|rewrite\|return" /etc/nginx/sites-available/somnus
+grep -i "redirect\|rewrite\|return" /etc/nginx/sites-available/nocturna
 
 # Ver logs de acceso
-tail -20 /var/log/nginx/somnus-access.log
+tail -20 /var/log/nginx/nocturna-access.log
 ```
 
 ### Verificar que la App Está Corriendo
@@ -85,7 +85,7 @@ curl http://localhost
 
 ### Opción 1: Desactivar CashParking (si está activo)
 
-1. Ve a: **My Products** → **Domains** → `somnus.live`
+1. Ve a: **My Products** → **Domains** → `nocturna.live`
 2. Busca: **"CashParking"** o **"Monetización"**
 3. Haz clic en **"Manage"** o **"Settings"**
 4. **Desactiva** o **Elimina** el servicio
@@ -93,7 +93,7 @@ curl http://localhost
 
 ### Opción 2: Verificar Domain Forwarding
 
-1. Ve a: **DNS Management** para `somnus.live`
+1. Ve a: **DNS Management** para `nocturna.live`
 2. Busca sección: **"Forwarding"** o **"Redirects"**
 3. Si hay algún forwarding configurado, **ELIMÍNALO**
 4. Guarda cambios
@@ -121,13 +121,13 @@ Asegúrate de que los nameservers sean los de GoDaddy:
 
 ```bash
 # Desde el servidor
-nslookup somnus.live
+nslookup nocturna.live
 
 # Debería mostrar SOLO: 144.202.72.150
 # NO debería mostrar ninguna IP de servicios de parking
 
 # Verificar www también
-nslookup www.somnus.live
+nslookup www.nocturna.live
 ```
 
 ---
@@ -165,5 +165,5 @@ curl -I http://localhost:3000
 curl -I http://localhost
 
 # Ver logs de Nginx para ver qué está pasando
-tail -50 /var/log/nginx/somnus-access.log | grep somnus.live
+tail -50 /var/log/nginx/nocturna-access.log | grep nocturna.live
 ```

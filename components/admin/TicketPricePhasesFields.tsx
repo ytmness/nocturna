@@ -66,7 +66,7 @@ export function TicketPricePhasesFields({
         <button
           type="button"
           onClick={addRow}
-          className="somnus-nav-link inline-flex items-center gap-1 text-xs text-[#7BA3E8] hover:text-white border border-white/20 rounded-lg px-2 py-1"
+          className="nocturna-nav-link inline-flex items-center gap-1 text-xs text-[#7BA3E8] hover:text-white border border-white/20 rounded-lg px-2 py-1"
         >
           <Plus className="w-3.5 h-3.5" aria-hidden />
           Add phase
@@ -91,7 +91,7 @@ export function TicketPricePhasesFields({
                   value={row.label ?? ""}
                   onChange={(e) => updateRow(i, { label: e.target.value })}
                   placeholder="Early bird"
-                  className="somnus-input !px-2 !py-1.5 text-sm"
+                  className="nocturna-input !px-2 !py-1.5 text-sm"
                 />
               </div>
               <div className="sm:col-span-2">
@@ -106,7 +106,7 @@ export function TicketPricePhasesFields({
                   onChange={(e) =>
                     updateRow(i, { price: parseFloat(e.target.value) || 0 })
                   }
-                  className="somnus-input !px-2 !py-1.5 text-sm"
+                  className="nocturna-input !px-2 !py-1.5 text-sm"
                 />
               </div>
               <div className="sm:col-span-3">
@@ -117,7 +117,7 @@ export function TicketPricePhasesFields({
                   type="datetime-local"
                   value={row.startsAt}
                   onChange={(e) => updateRow(i, { startsAt: e.target.value })}
-                  className="somnus-input !px-2 !py-1.5 text-sm"
+                  className="nocturna-input !px-2 !py-1.5 text-sm"
                 />
               </div>
               <div className="sm:col-span-3">
@@ -128,14 +128,14 @@ export function TicketPricePhasesFields({
                   type="datetime-local"
                   value={row.endsAt}
                   onChange={(e) => updateRow(i, { endsAt: e.target.value })}
-                  className="somnus-input !px-2 !py-1.5 text-sm"
+                  className="nocturna-input !px-2 !py-1.5 text-sm"
                 />
               </div>
               <div className="sm:col-span-1 flex justify-end">
                 <button
                   type="button"
                   onClick={() => removeRow(i)}
-                  className="somnus-nav-link p-2 text-white/50 hover:text-red-400"
+                  className="nocturna-nav-link p-2 text-white/50 hover:text-red-400"
                   aria-label="Remove phase"
                 >
                   <Trash2 className="w-4 h-4" aria-hidden />

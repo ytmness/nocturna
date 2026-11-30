@@ -8,7 +8,7 @@ import { SignJWT, jwtVerify } from "jose";
  * enlace firmado desde el WebView autenticado y luego lo abre en Safari.
  */
 
-const AUDIENCE = "somnus:wallet-pass";
+const AUDIENCE = "nocturna:wallet-pass";
 const TTL_SECONDS = 600;
 
 function getSecret(): Uint8Array {

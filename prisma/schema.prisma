@@ -977,7 +977,7 @@ model AuditLog {
 
 model GallerySection {
   id        String   @id @default(uuid())
-  title     String   // ej: "Panorama", "Somnus 1"
+  title     String   // ej: "Panorama", "Nocturna 1"
   sortOrder Int      @default(0)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

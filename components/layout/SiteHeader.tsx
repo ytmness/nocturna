@@ -31,7 +31,7 @@ type NavItem = {
 };
 
 const navLinkClass =
-  "somnus-nav-link text-white/80 text-xs sm:text-sm font-medium uppercase tracking-wider hover:text-white";
+  "nocturna-nav-link text-white/80 text-xs sm:text-sm font-medium uppercase tracking-wider hover:text-white";
 
 function buildNavItems(
   user: SessionUser | null,
@@ -177,15 +177,15 @@ export function SiteHeader({ onUserChange, eventsHref = "#eventos" }: SiteHeader
 
   return (
     <>
-      <header className="somnus-safe-header fixed top-0 left-0 right-0 z-30 px-4 sm:px-6 lg:px-12 flex items-center justify-between gap-3 bg-gradient-to-b from-[#0A0A0A]/95 via-[#0A0A0A]/70 to-transparent">
+      <header className="nocturna-safe-header fixed top-0 left-0 right-0 z-30 px-4 sm:px-6 lg:px-12 flex items-center justify-between gap-3 bg-gradient-to-b from-[#0A0A0A]/95 via-[#0A0A0A]/70 to-transparent">
         <button
           type="button"
           onClick={() => router.push("/")}
-          className="somnus-nav-link relative z-10 text-white/90 text-xs sm:text-sm font-medium uppercase tracking-wider hover:text-white shrink-0 leading-none py-2"
-          aria-label="SOMNUS home"
+          className="nocturna-nav-link relative z-10 text-white/90 text-xs sm:text-sm font-medium uppercase tracking-wider hover:text-white shrink-0 leading-none py-2"
+          aria-label="NOCTURNA home"
           translate="no"
         >
-          SOMNUS
+          NOCTURNA
         </button>
 
         <nav className="relative z-10 flex items-center gap-1.5 sm:gap-3 lg:gap-5 min-w-0 shrink" aria-label="Main">
@@ -199,7 +199,7 @@ export function SiteHeader({ onUserChange, eventsHref = "#eventos" }: SiteHeader
                 type="button"
                 onClick={() => cart.toggleCart()}
                 data-tour="client-cart"
-                className="somnus-nav-link relative p-2 text-white/80 hover:text-white"
+                className="nocturna-nav-link relative p-2 text-white/80 hover:text-white"
                 aria-label={
                   cartCount > 0 ? `Cart, ${cartCount} items` : "Cart"
                 }
@@ -226,7 +226,7 @@ export function SiteHeader({ onUserChange, eventsHref = "#eventos" }: SiteHeader
                     type="button"
                     onClick={() => setProfileOpen((v) => !v)}
                     data-tour="client-profile"
-                    className="somnus-nav-link inline-flex items-center gap-1 max-w-[9rem] sm:max-w-[12rem] px-2.5 py-1.5 text-white/90 text-xs sm:text-sm font-medium uppercase tracking-wider hover:text-white border border-white/25 rounded-full"
+                    className="nocturna-nav-link inline-flex items-center gap-1 max-w-[9rem] sm:max-w-[12rem] px-2.5 py-1.5 text-white/90 text-xs sm:text-sm font-medium uppercase tracking-wider hover:text-white border border-white/25 rounded-full"
                     aria-expanded={profileOpen}
                     aria-haspopup="menu"
                     aria-label={`Profile menu for ${displayName}`}
@@ -283,7 +283,7 @@ export function SiteHeader({ onUserChange, eventsHref = "#eventos" }: SiteHeader
                 <button
                   type="button"
                   onClick={() => router.push("/login")}
-                  className="somnus-nav-link hidden sm:inline text-white/90 text-xs sm:text-sm font-medium px-2 py-1 uppercase tracking-wider hover:text-white"
+                  className="nocturna-nav-link hidden sm:inline text-white/90 text-xs sm:text-sm font-medium px-2 py-1 uppercase tracking-wider hover:text-white"
                 >
                   Sign in
                 </button>
@@ -296,9 +296,9 @@ export function SiteHeader({ onUserChange, eventsHref = "#eventos" }: SiteHeader
                 setMenuOpen((v) => !v);
               }}
               data-tour="client-menu"
-              className="somnus-nav-link lg:hidden p-2 text-white/85 hover:text-white"
+              className="nocturna-nav-link lg:hidden p-2 text-white/85 hover:text-white"
               aria-expanded={menuOpen}
-              aria-controls="somnus-mobile-nav"
+              aria-controls="nocturna-mobile-nav"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
             >
               {menuOpen ? (
@@ -313,7 +313,7 @@ export function SiteHeader({ onUserChange, eventsHref = "#eventos" }: SiteHeader
 
       {menuOpen && (
         <div
-          id="somnus-mobile-nav"
+          id="nocturna-mobile-nav"
           className="fixed inset-0 z-40 lg:hidden"
           role="dialog"
           aria-modal="true"
@@ -325,7 +325,7 @@ export function SiteHeader({ onUserChange, eventsHref = "#eventos" }: SiteHeader
             aria-label="Close menu"
             onClick={() => setMenuOpen(false)}
           />
-          <div className="somnus-mobile-nav-sheet absolute left-4 right-4 overflow-y-auto rounded-2xl border border-white/12 bg-[#0A0A0A]/92 backdrop-blur-xl shadow-[0_24px_80px_rgba(0,0,0,0.45)]">
+          <div className="nocturna-mobile-nav-sheet absolute left-4 right-4 overflow-y-auto rounded-2xl border border-white/12 bg-[#0A0A0A]/92 backdrop-blur-xl shadow-[0_24px_80px_rgba(0,0,0,0.45)]">
             <nav className="flex flex-col p-2" aria-label="Mobile">
               {navItems.map((item) => (
                 <div key={`${item.href}-${item.label}`}>

@@ -1,8 +1,8 @@
-import { somnusAssetUrl, SOMNUS_LOGO_PATH } from "@/lib/brand";
+import { nocturnaAssetUrl, NOCTURNA_LOGO_PATH } from "@/lib/brand";
 import { getAppUrl } from "@/lib/payments/config";
 
-export const SOMNUS_FROM_NAME = "Somnus";
-export const SOMNUS_SUPPORT_EMAIL = "tickets@somnus.live";
+export const NOCTURNA_FROM_NAME = "Nocturna";
+export const NOCTURNA_SUPPORT_EMAIL = "tickets@nocturna.live";
 
 const BG = "#0A0A0A";
 const SURFACE = "#121212";
@@ -11,11 +11,11 @@ const INK = "#F4F4F4";
 const MUTED = "#C8C8C8";
 const ACCENT = "#5B8DEF";
 
-export function somnusLogoUrl(appUrl = getAppUrl()): string {
-  return somnusAssetUrl(SOMNUS_LOGO_PATH, appUrl);
+export function nocturnaLogoUrl(appUrl = getAppUrl()): string {
+  return nocturnaAssetUrl(NOCTURNA_LOGO_PATH, appUrl);
 }
 
-export function wrapSomnusEmail(params: {
+export function wrapNocturnaEmail(params: {
   preheader: string;
   heading: string;
   subheading?: string;
@@ -25,7 +25,7 @@ export function wrapSomnusEmail(params: {
   appUrl?: string;
 }): string {
   const appUrl = (params.appUrl || getAppUrl()).replace(/\/$/, "");
-  const logoUrl = somnusLogoUrl(appUrl);
+  const logoUrl = nocturnaLogoUrl(appUrl);
   const year = new Date().getFullYear();
   const cta = params.cta
     ? `
@@ -49,7 +49,7 @@ export function wrapSomnusEmail(params: {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>SOMNUS</title>
+    <title>NOCTURNA</title>
   </head>
   <body style="margin:0;padding:0;background:${BG};">
     <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:${BG};">
@@ -61,7 +61,7 @@ export function wrapSomnusEmail(params: {
           <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;width:100%;">
             <tr>
               <td align="center" style="padding:0 0 24px 0;">
-                <img src="${logoUrl}" alt="SOMNUS" width="176" style="display:block;width:176px;max-width:70%;height:auto;border:0;" />
+                <img src="${logoUrl}" alt="NOCTURNA" width="176" style="display:block;width:176px;max-width:70%;height:auto;border:0;" />
               </td>
             </tr>
             <tr>
@@ -99,10 +99,10 @@ export function wrapSomnusEmail(params: {
                     : ""
                 }
                 <div style="font-family:Arial,Helvetica,sans-serif;color:#8A8A8A;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;">
-                  © ${year} SOMNUS
+                  © ${year} NOCTURNA
                 </div>
                 <div style="margin-top:6px;font-family:Arial,Helvetica,sans-serif;font-size:12px;">
-                  <a href="${appUrl}" style="color:${ACCENT};text-decoration:none;">somnus.live</a>
+                  <a href="${appUrl}" style="color:${ACCENT};text-decoration:none;">nocturna.live</a>
                 </div>
               </td>
             </tr>
