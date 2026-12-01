@@ -38,7 +38,7 @@ ffmpeg -i "public/assets/NOMBRE_VIDEO.mp4" \
 cd nocturna-main
 
 # Crear backups y versiones optimizadas
-for f in "SOMNUS VIVA BRUNCH 2.0.mp4" "SOMNUS 30-08-25 AFTERMOVIE 2.0.mp4" "SOMNYS BLACKOUTorBLACKOUT.mp4" "PANORAMA SOMNUSNIGHTS AFTERMOVIE 4.0.mp4"; do
+for f in "VIVA BRUNCH 2.0.mp4" "30-08-25 AFTERMOVIE 2.0.mp4" "BLACKOUTorBLACKOUT.mp4" "PANORAMA AFTERMOVIE 4.0.mp4"; do
   ffmpeg -i "public/assets/$f" \
     -vf "scale=1920:-2" \
     -c:v libx264 -profile:v high -level 4.1 \
