@@ -83,7 +83,7 @@ function ResetPasswordForm() {
               >
                 {tokenError}{" "}
                 <Link href="/login" className="nocturna-nav-link underline text-white">
-                  Sign in
+                  Iniciar sesión
                 </Link>
               </p>
             )}
@@ -192,7 +192,7 @@ function ResetPasswordForm() {
                   href="/login"
                   className="nocturna-nav-link text-white hover:underline font-medium"
                 >
-                  Sign in
+                  Iniciar sesión
                 </Link>
               </p>
             </div>

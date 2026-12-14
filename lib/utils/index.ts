@@ -1,5 +1,12 @@
 import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
+import {
+  calculateBuyerFeeBreakdown,
+  calculateStripeServiceFeePesos,
+  DEFAULT_BUYER_PLATFORM_FEE_PCT,
+  type FeeRuleInput,
+  type PaymentsProvider,
+} from "@/lib/payments/fee-math";
 
 /**
  * Combina clases de Tailwind CSS de manera eficiente
@@ -12,7 +19,7 @@ export function cn(...inputs: ClassValue[]) {
  * Formatea un número como moneda MXN
  */
 export function formatCurrency(amount: number): string {
-  return new Intl.NumberFormat("en-US", {
+  return new Intl.NumberFormat("es-MX", {
     style: "currency",
     currency: "MXN",
   }).format(amount);
@@ -23,7 +30,7 @@ export function formatCurrency(amount: number): string {
  */
 export function formatDate(date: Date | string): string {
   const d = typeof date === "string" ? new Date(date) : date;
-  return new Intl.DateTimeFormat("en-US", {
+  return new Intl.DateTimeFormat("es-MX", {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -37,7 +44,7 @@ export function formatDate(date: Date | string): string {
  */
 export function formatEventCalendarDate(
   date: Date | string,
-  locale = "en-US"
+  locale = "es-MX"
 ): string {
   const d = typeof date === "string" ? new Date(date) : date;
   return new Intl.DateTimeFormat(locale, {
@@ -101,7 +108,7 @@ export function isEventPastByCalendar(iso: string | Date): boolean {
  */
 export function formatDateTime(date: Date | string): string {
   const d = typeof date === "string" ? new Date(date) : date;
-  return new Intl.DateTimeFormat("en-US", {
+  return new Intl.DateTimeFormat("es-MX", {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -134,54 +141,47 @@ export function calculateTotal(subtotal: number): number {
   return subtotal + calculateTax(subtotal);
 }
 
-/**
- * Cargo de servicio de pasarela (lo paga el cliente).
- * Cubre comisión estimada Stripe MX sobre el total (3.6% + $3 + IVA 16%) + $1 colchón.
- * F = stripe(S+F) + buffer  →  F = (stripeFactor*S + fixed*(1+IVA) + buffer) / (1 - stripeFactor)
- */
-const STRIPE_PCT = 0.036;
-const STRIPE_FIXED_MXN = 3;
-const IVA_RATE = 0.16;
-const PLATFORM_BUFFER_MXN = 1;
-/** Cargo de plataforma Nocturna que paga el comprador: 4% del subtotal. */
-export const BUYER_PLATFORM_FEE_PCT = 0.04;
+/** @deprecated Prefer DEFAULT_BUYER_PLATFORM_FEE_PCT from fee-math */
+export const BUYER_PLATFORM_FEE_PCT = DEFAULT_BUYER_PLATFORM_FEE_PCT;
 
 /**
- * Calcula el cargo de servicio que absorbe Stripe + colchón de plataforma.
- * `totalCommission` es lo cobrado al cliente; base/IVA desglosan el estimado Stripe.
+ * @deprecated Solo fórmula Stripe. Preferir calculateBuyerFeeBreakdown.
  */
 export function calculateServiceFee(subtotal: number): {
   commissionBase: number;
   ivaOnCommission: number;
   totalCommission: number;
 } {
-  const s = Math.max(0, Number(subtotal) || 0);
-  const stripeFactor = STRIPE_PCT * (1 + IVA_RATE);
-  const denom = 1 - stripeFactor;
-  const numerator =
-    stripeFactor * s +
-    STRIPE_FIXED_MXN * (1 + IVA_RATE) +
-    PLATFORM_BUFFER_MXN +
-    BUYER_PLATFORM_FEE_PCT * s;
-  const totalCommission = Math.round((numerator / denom) * 100) / 100;
-
-  const totalForStripe = s + totalCommission;
-  const stripePreTax = STRIPE_PCT * totalForStripe + STRIPE_FIXED_MXN;
-  const ivaOnCommission = Math.round(stripePreTax * IVA_RATE * 100) / 100;
-  const commissionBase = Math.round(stripePreTax * 100) / 100;
-
-  return { commissionBase, ivaOnCommission, totalCommission };
+  return calculateStripeServiceFeePesos(subtotal);
 }
 
 /** @deprecated Usar calculateServiceFee */
 export const calculateClipCommission = calculateServiceFee;
 
-/** Total que paga el cliente: subtotal + cargo de servicio. Redondeado a 2 decimales. */
+/** Total cliente según proveedor (y regla opcional de comisión). */
+export function calculateTotalWithBuyerFee(
+  subtotal: number,
+  options: {
+    provider: PaymentsProvider;
+    rule?: FeeRuleInput;
+    defaultPlatformFeePct?: number;
+  }
+): number {
+  return calculateBuyerFeeBreakdown(subtotal, options).totalPesos;
+}
+
+/** @deprecated Usa calculateTotalWithBuyerFee con provider */
 export function calculateTotalWithServiceFee(subtotal: number): number {
-  const { totalCommission } = calculateServiceFee(subtotal);
-  return Math.round((subtotal + totalCommission) * 100) / 100;
+  return calculateTotalWithBuyerFee(subtotal, { provider: "stripe" });
 }
 
 /** @deprecated Usar calculateTotalWithServiceFee */
 export const calculateTotalWithClipCommission = calculateTotalWithServiceFee;
+
+export {
+  calculateBuyerFeeBreakdown,
+  calculateBuyerServiceFeePesos,
+  type FeeRuleInput,
+  type PaymentsProvider,
+} from "@/lib/payments/fee-math";
 

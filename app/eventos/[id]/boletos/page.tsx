@@ -5,7 +5,7 @@ import { useRouter, useParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Plus, Minus, X, Ticket, Lock, AlertTriangle } from "lucide-react";
 import { toast } from "sonner";
-import { calculateServiceFee } from "@/lib/utils";
+import { calculateBuyerFeeBreakdown, type FeeRuleInput } from "@/lib/payments/fee-math";
 import {
   effectiveTicketPriceAt,
   priceForGuestCount,
@@ -418,15 +418,30 @@ export default function EventBoletosPage() {
   const getSubtotal = () =>
     Math.max(0, getSubtotalBeforeDiscount() - getDiscountAmount());
 
+  const feeOpts = () => {
+    const buyerFee = event?.buyerFee as
+      | {
+          provider?: "codi" | "stripe";
+          defaultPlatformFeePct?: number;
+          rule?: FeeRuleInput;
+        }
+      | undefined;
+    return {
+      provider: (buyerFee?.provider === "stripe" ? "stripe" : "codi") as
+        | "codi"
+        | "stripe",
+      rule: (buyerFee?.rule ?? null) as FeeRuleInput,
+      defaultPlatformFeePct: buyerFee?.defaultPlatformFeePct,
+    };
+  };
+
   const getTotal = () => {
     const sub = getSubtotal();
-    const { totalCommission } = calculateServiceFee(sub);
-    return sub + totalCommission;
+    return calculateBuyerFeeBreakdown(sub, feeOpts()).totalPesos;
   };
 
   const getCommission = () => {
-    const { totalCommission } = calculateServiceFee(getSubtotal());
-    return totalCommission;
+    return calculateBuyerFeeBreakdown(getSubtotal(), feeOpts()).serviceFeePesos;
   };
 
   const applyDiscountCode = async () => {
@@ -545,7 +560,7 @@ export default function EventBoletosPage() {
 
       const data = await response.json();
       if (!response.ok)
-        throw new Error(data.error || "Could not process order");
+        throw new Error(data.error || "No se pudo procesar la orden");
 
       if (data.data?.saleId) {
         toast.success("Redirecting to payment…");
@@ -1037,7 +1052,7 @@ export default function EventBoletosPage() {
           <button
             type="button"
             className="absolute inset-0 bg-black/50"
-            aria-label="Close cart"
+            aria-label="Cerrar carrito"
             onClick={() => setShowCart(false)}
           />
           <div
@@ -1048,20 +1063,20 @@ export default function EventBoletosPage() {
           >
             <div className="sticky top-0 bg-[#0A0A0A] border-b border-white/10 p-6 flex items-center justify-between z-10">
               <h3 id="boletos-cart-title" className="text-white font-bold text-lg">
-                Your Cart
+                Tu carrito
               </h3>
               <button
                 type="button"
                 onClick={() => setShowCart(false)}
                 className="nocturna-nav-link text-white/70 hover:text-white p-2"
-                aria-label="Close cart"
+                aria-label="Cerrar carrito"
               >
                 <X className="w-5 h-5" aria-hidden />
               </button>
             </div>
             <div className="p-6">
               {cartItems.length === 0 ? (
-                <p className="text-white/50 text-center py-8">Your cart is empty</p>
+                <p className="text-white/50 text-center py-8">Tu carrito está vacío</p>
               ) : (
                 <div className="space-y-4">
                   {cartItems.map((item, i) => (
@@ -1083,7 +1098,7 @@ export default function EventBoletosPage() {
                           type="button"
                           onClick={() => handleRemoveFromCart(i)}
                           className="nocturna-nav-link text-white/50 hover:text-red-400 p-1"
-                          aria-label={`Remove ${item.name}`}
+                          aria-label={`Quitar ${item.name}`}
                         >
                           <X className="w-4 h-4" aria-hidden />
                         </button>
@@ -1106,7 +1121,7 @@ export default function EventBoletosPage() {
                         </span>
                         <span className="tabular-nums">
                           $
-                          {(a.price * (addOnQuantities[a.id] || 0)).toLocaleString()}
+                          {(a.price * (addOnQuantities[a.id] || 0)).toLocaleString("es-MX")}
                         </span>
                       </div>
                     ))}
@@ -1134,22 +1149,22 @@ export default function EventBoletosPage() {
                   <div className="flex justify-between text-white/70">
                     <span>Subtotal</span>
                     <span className="tabular-nums">
-                      ${getSubtotalBeforeDiscount().toLocaleString()}
+                      ${getSubtotalBeforeDiscount().toLocaleString("es-MX")}
                     </span>
                   </div>
                   {appliedDiscount && (
                     <div className="flex justify-between text-emerald-300/90 text-sm">
                       <span>Descuento ({appliedDiscount.code})</span>
                       <span className="tabular-nums">
-                        −${appliedDiscount.discountAmount.toLocaleString()}
+                        −${appliedDiscount.discountAmount.toLocaleString("es-MX")}
                       </span>
                     </div>
                   )}
                   <div className="flex justify-between text-white/70">
-                    <span>Service fee</span>
+                    <span>Cargo por servicio</span>
                     <span className="tabular-nums">
                       $
-                      {getCommission().toLocaleString(undefined, {
+                      {getCommission().toLocaleString("es-MX", {
                         minimumFractionDigits: 2,
                         maximumFractionDigits: 2,
                       })}
@@ -1159,7 +1174,7 @@ export default function EventBoletosPage() {
                     <span>Total</span>
                     <span className="tabular-nums">
                       $
-                      {getTotal().toLocaleString(undefined, {
+                      {getTotal().toLocaleString("es-MX", {
                         minimumFractionDigits: 2,
                         maximumFractionDigits: 2,
                       })}{" "}
@@ -1178,7 +1193,7 @@ export default function EventBoletosPage() {
                     }}
                     className="nocturna-btn w-full mt-4"
                   >
-                    Proceed to payment
+                    Ir a pagar
                   </Button>
                 </div>
               )}
@@ -1197,13 +1212,13 @@ export default function EventBoletosPage() {
           >
             <div className="flex items-center justify-between mb-6">
               <h3 id="checkout-title" className="text-white font-bold text-xl">
-                Purchase information
+                Datos de compra
               </h3>
               <button
                 type="button"
                 onClick={() => setShowCheckoutModal(false)}
                 className="nocturna-nav-link text-white/70 hover:text-white p-1"
-                aria-label="Close checkout"
+                aria-label="Cerrar checkout"
               >
                 <X className="w-6 h-6" aria-hidden />
               </button>
@@ -1211,7 +1226,7 @@ export default function EventBoletosPage() {
             <div className="space-y-4 mb-6">
               <div>
                 <label htmlFor="buyer-name" className="block text-white/90 font-medium mb-2">
-                  Full name *
+                  Nombre completo *
                 </label>
                 <input
                   id="buyer-name"
@@ -1226,7 +1241,7 @@ export default function EventBoletosPage() {
               </div>
               <div>
                 <label htmlFor="buyer-email" className="block text-white/90 font-medium mb-2">
-                  Email *
+                  Correo electrónico *
                 </label>
                 <input
                   id="buyer-email"
@@ -1241,7 +1256,7 @@ export default function EventBoletosPage() {
               </div>
               <div>
                 <label htmlFor="buyer-phone" className="block text-white/90 font-medium mb-2">
-                  Phone (optional)
+                  Teléfono (opcional)
                 </label>
                 <input
                   id="buyer-phone"
@@ -1258,22 +1273,22 @@ export default function EventBoletosPage() {
                 <div className="flex justify-between text-white/70">
                   <span>Subtotal</span>
                   <span className="tabular-nums">
-                    ${getSubtotalBeforeDiscount().toLocaleString()}
+                    ${getSubtotalBeforeDiscount().toLocaleString("es-MX")}
                   </span>
                 </div>
                 {appliedDiscount && (
                   <div className="flex justify-between text-emerald-300/90 text-sm">
                     <span>Descuento ({appliedDiscount.code})</span>
                     <span className="tabular-nums">
-                      −${appliedDiscount.discountAmount.toLocaleString()}
+                      −${appliedDiscount.discountAmount.toLocaleString("es-MX")}
                     </span>
                   </div>
                 )}
                 <div className="flex justify-between text-white/70">
-                  <span>Service fee</span>
+                  <span>Cargo por servicio</span>
                   <span className="tabular-nums">
                     $
-                    {getCommission().toLocaleString(undefined, {
+                    {getCommission().toLocaleString("es-MX", {
                       minimumFractionDigits: 2,
                       maximumFractionDigits: 2,
                     })}
@@ -1283,7 +1298,7 @@ export default function EventBoletosPage() {
                   <span>Total</span>
                   <span className="tabular-nums">
                     $
-                    {getTotal().toLocaleString(undefined, {
+                    {getTotal().toLocaleString("es-MX", {
                       minimumFractionDigits: 2,
                       maximumFractionDigits: 2,
                     })}{" "}
@@ -1300,7 +1315,7 @@ export default function EventBoletosPage() {
                 className="flex-1 border-white/30 text-white bg-transparent hover:bg-white/10"
                 disabled={isProcessingCheckout}
               >
-                Cancel
+                Cancelar
               </Button>
               <Button
                 type="button"
@@ -1308,7 +1323,7 @@ export default function EventBoletosPage() {
                 className="flex-1 nocturna-btn"
                 disabled={isProcessingCheckout}
               >
-                {isProcessingCheckout ? "Processing…" : "Confirm purchase"}
+                {isProcessingCheckout ? "Procesando…" : "Confirmar compra"}
               </Button>
             </div>
           </div>

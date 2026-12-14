@@ -144,9 +144,19 @@ model Organizer {
   commissionRules CommissionRule[]
   venues          Venue[]
   staffMemberships StaffMembership[]
+  peyBankAccountId     String?
+  peyClabeLast4        String?
+  peyHolderName        String?
+  peyEntity            String?
+  peyCodiStatus        String?
+  peyBankAccountError  String?
+  peyRegisteredAt      DateTime?
+  codiCharges          CodiCharge[]
+  commissionSettlements CommissionSettlement[]
 
   @@index([stripeAccountId])
   @@index([stripeOnboardingStatus])
+  @@index([peyBankAccountId])
 }
 
 model Organization {
@@ -470,6 +480,11 @@ model Event {
   organizerId       String?  // null = evento de plataforma
   organizationId    String?  // marca/organización bajo la que se publica
   venueId           String?  // FK a Venue reutilizable
+  closedAt          DateTime?
+  commissionAccruedPesos  Decimal @default(0) @db.Decimal(12, 2)
+  commissionSettledPesos  Decimal @default(0) @db.Decimal(12, 2)
+  commissionSettledAt     DateTime?
+  settlementStatus        SettlementStatus @default(NONE)
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt
 
@@ -492,6 +507,9 @@ model Event {
   guestListEntries  GuestListEntry[]
   campaignBlasts    CampaignBlast[]
   promoterLinks     PromoterLink[]
+  codiCharges       CodiCharge[]
+  commissionSettlements CommissionSettlement[]
+  ledgerEntries     CommissionLedgerEntry[]
 
   @@index([eventDate])
   @@index([isActive])
@@ -708,6 +726,7 @@ model Sale {
   campaignBlast     CampaignBlast?   @relation(fields: [campaignBlastId], references: [id], onDelete: SetNull)
   paymentLink       PaymentLink?     @relation(fields: [paymentLinkId], references: [id], onDelete: SetNull)
   guestListEntry    GuestListEntry?
+  codiCharges       CodiCharge[]
 
   @@index([eventId])
   @@index([status])
@@ -1449,5 +1468,110 @@ model OrgMembership {
 
   @@unique([userId, organizationId])
   @@index([organizationId])
+  @@index([status])
+}
+
+// =====================================================
+// CODI / PEY — comisión y cobros
+// =====================================================
+
+enum SettlementStatus {
+  NONE
+  OPEN
+  AWAITING_PAYMENT
+  PAID
+}
+
+enum CodiChargeKind {
+  SALE
+  SETTLEMENT
+}
+
+enum CodiChargeStatus {
+  PENDING
+  PAID
+  EXPIRED
+  CANCELLED
+}
+
+enum LedgerType {
+  ACCRUAL
+  SETTLEMENT
+  ADJUSTMENT
+}
+
+model CodiCharge {
+  id             String           @id @default(cuid())
+  kind           CodiChargeKind
+  status         CodiChargeStatus @default(PENDING)
+  peyQrId        String?
+  peyTransactionId String?
+  qrString       String?          @db.Text
+  qrImageBase64  String?          @db.Text
+  amountPesos    Decimal          @db.Decimal(12, 2)
+  concept        String
+  numRef         String?
+  bankAccountId  String?
+  expiresAt      DateTime?
+  paidAt         DateTime?
+  mock           Boolean          @default(false)
+  metadata       Json?
+  saleId         String?
+  settlementId   String?
+  eventId        String?
+  organizerId    String?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  sale         Sale?                   @relation(fields: [saleId], references: [id], onDelete: SetNull)
+  settlement   CommissionSettlement?   @relation(fields: [settlementId], references: [id], onDelete: SetNull)
+  event        Event?                  @relation(fields: [eventId], references: [id], onDelete: SetNull)
+  organizer    Organizer?              @relation(fields: [organizerId], references: [id], onDelete: SetNull)
+
+  @@index([peyQrId])
+  @@index([peyTransactionId])
+  @@index([saleId])
+  @@index([settlementId])
+  @@index([eventId])
+  @@index([organizerId])
+  @@index([status, kind])
+}
+
+model CommissionLedgerEntry {
+  id           String     @id @default(cuid())
+  eventId      String
+  organizerId  String
+  saleId       String?
+  settlementId String?
+  type         LedgerType
+  amountPesos  Decimal    @db.Decimal(12, 2)
+  note         String?
+  createdAt    DateTime   @default(now())
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([eventId])
+  @@index([organizerId])
+  @@index([saleId])
+  @@index([type])
+}
+
+model CommissionSettlement {
+  id                String           @id @default(cuid())
+  organizerId       String
+  eventId           String
+  amountPesos       Decimal          @db.Decimal(12, 2)
+  status            SettlementStatus @default(AWAITING_PAYMENT)
+  paidAt            DateTime?
+  peyTransactionId  String?
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+
+  organizer Organizer    @relation(fields: [organizerId], references: [id], onDelete: Cascade)
+  event     Event        @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  charges   CodiCharge[]
+
+  @@index([organizerId])
+  @@index([eventId])
   @@index([status])
 }

@@ -73,7 +73,7 @@ export default function MisBoletosPage() {
 
         if (!sessionData.user) {
           setAuthRequired(true);
-          toast.error("Sign in required");
+          toast.error("Debes iniciar sesión");
           router.push("/login");
           return;
         }
@@ -146,7 +146,7 @@ export default function MisBoletosPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center py-20">
               <h1 className="nocturna-display text-2xl sm:text-3xl text-white mb-3 uppercase tracking-wider">
-                Sign in required
+                Debes iniciar sesión
               </h1>
               <p className="nocturna-text-body text-white/60 mb-8">
                 Redirecting you to sign in…
@@ -156,7 +156,7 @@ export default function MisBoletosPage() {
                 onClick={() => router.push("/login")}
                 className="nocturna-btn px-8 py-3.5"
               >
-                Sign in
+                Iniciar sesión
               </button>
             </div>
           </div>

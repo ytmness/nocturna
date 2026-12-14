@@ -120,7 +120,7 @@ export function NocturnaHeader({ user: userProp, userRole: userRoleProp, showNav
             onClick={() => router.push("/login")}
             className="nocturna-nav-link text-white/90 text-xs sm:text-sm font-medium px-2 py-1 uppercase tracking-wider hover:text-white"
           >
-            {user?.name || user?.email || "Sign in"}
+            {user?.name || user?.email || "Iniciar sesión"}
           </button>
         </nav>
       )}

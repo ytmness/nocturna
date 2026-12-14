@@ -19,12 +19,12 @@ interface EventCreatorShellProps {
 }
 
 export function EventCreatorShell({
-  title = "Create event",
+  title = "Crear evento",
   onClose,
   onSubmit,
   isSubmitting,
   submitLabel,
-  submittingLabel = "Saving…",
+  submittingLabel = "Guardando…",
   error,
   flyer,
   aside,

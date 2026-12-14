@@ -32,7 +32,7 @@ function LoginContent() {
   useEffect(() => {
     if (!errorParam) return;
     if (errorParam === "auth_failed") {
-      toast.error("Could not complete sign-in. Please try again.");
+      toast.error("No se pudo iniciar sesión. Inténtalo de nuevo.");
     } else if (errorParam === "account_inactive") {
       toast.error("Your account is deactivated. Contact support.");
     } else if (
@@ -42,7 +42,7 @@ function LoginContent() {
       errorParam === "Callback" ||
       errorParam === "InvalidCheck"
     ) {
-      toast.error("Could not complete sign-in. Please try again.");
+      toast.error("No se pudo iniciar sesión. Inténtalo de nuevo.");
     } else if (errorParam === "Configuration") {
       toast.error(
         "Sign-in is temporarily unavailable. Try email and password or contact support."
@@ -119,10 +119,10 @@ function LoginContent() {
           window.location.href = `/verificar-email?${verifyQs.toString()}`;
           return;
         }
-        throw new Error(data.error || "Could not sign in");
+        throw new Error(data.error || "No se pudo iniciar sesión");
       }
 
-      toast.success("Welcome back!");
+      toast.success("¡Bienvenido de nuevo!");
       const redirectPath =
         redirectParam != null
           ? resolveAuthRedirectPath(
@@ -140,7 +140,7 @@ function LoginContent() {
             ));
       window.location.href = redirectPath;
     } catch (error: unknown) {
-      toast.error(error instanceof Error ? error.message : "Could not sign in");
+      toast.error(error instanceof Error ? error.message : "No se pudo iniciar sesión");
     } finally {
       setIsLoading(false);
     }
@@ -148,7 +148,7 @@ function LoginContent() {
 
   const handleForgotPassword = async () => {
     if (!email.trim()) {
-      setEmailError("Enter your email to reset your password");
+      setEmailError("Escribe tu correo para restablecer tu contraseña");
       return;
     }
     setEmailError(null);
@@ -162,13 +162,13 @@ function LoginContent() {
       });
       const data = await response.json();
       if (!response.ok) {
-        throw new Error(data.error || "Could not send reset link");
+        throw new Error(data.error || "No se pudo enviar el enlace de restablecimiento");
       }
       toast.success("Check your email to reset your password");
       router.replace("/login?reset=sent");
     } catch (error: unknown) {
       toast.error(
-        error instanceof Error ? error.message : "Could not send reset link"
+        error instanceof Error ? error.message : "No se pudo enviar el enlace de restablecimiento"
       );
     } finally {
       setIsResetting(false);
@@ -186,7 +186,7 @@ function LoginContent() {
               <div>
                 <p className="nocturna-eyebrow mb-3">Account</p>
                 <h1 className="nocturna-display text-4xl md:text-5xl mb-4">
-                  Welcome to
+                  Bienvenido a
                 </h1>
                 <div className="mb-6">
                   <Image
@@ -199,8 +199,8 @@ function LoginContent() {
                   />
                 </div>
                 <p className="nocturna-lede mb-8">
-                  Sign in to manage your tickets, browse upcoming events, and
-                  unlock exclusive experiences.
+                  Inicia sesión para ver tus boletos, explorar eventos y
+                  acceder a experiencias exclusivas.
                 </p>
               </div>
 
@@ -211,10 +211,10 @@ function LoginContent() {
                   </div>
                   <div>
                     <h3 className="nocturna-title-secondary text-lg mb-2 uppercase">
-                      Your tickets
+                      Tus boletos
                     </h3>
                     <p className="nocturna-text-body text-sm">
-                      Access every ticket you bought and download them anytime
+                      Consulta todos tus boletos y descárgalos cuando quieras
                     </p>
                   </div>
                 </div>
@@ -225,10 +225,10 @@ function LoginContent() {
                   </div>
                   <div>
                     <h3 className="nocturna-title-secondary text-lg mb-2 uppercase">
-                      Exclusive events
+                      Eventos exclusivos
                     </h3>
                     <p className="nocturna-text-body text-sm">
-                      Discover and book tickets for the best live experiences
+                      Descubre y compra boletos para las mejores experiencias en vivo
                     </p>
                   </div>
                 </div>
@@ -239,10 +239,10 @@ function LoginContent() {
                   </div>
                   <div>
                     <h3 className="nocturna-title-secondary text-lg mb-2 uppercase">
-                      Built-in security
+                      Seguridad integrada
                     </h3>
                     <p className="nocturna-text-body text-sm">
-                      Your data is protected with high security standards
+                      Tus datos están protegidos con altos estándares de seguridad
                     </p>
                   </div>
                 </div>
@@ -254,10 +254,10 @@ function LoginContent() {
                 <div className="nocturna-card p-6 sm:p-8 lg:p-10">
                   <div className="lg:hidden text-center mb-8">
                     <h1 className="nocturna-title-secondary text-3xl mb-2 uppercase">
-                      Sign in
+                      Iniciar sesión
                     </h1>
                     <p className="nocturna-text-body text-sm">
-                      Choose how you want to access your account
+                      Elige cómo quieres entrar a tu cuenta
                     </p>
                   </div>
 
@@ -266,16 +266,16 @@ function LoginContent() {
                       <Lock className="w-8 h-8 text-[#7BA3E8]" />
                     </div>
                     <h1 className="nocturna-title-secondary text-3xl mb-2 uppercase">
-                      Sign in
+                      Iniciar sesión
                     </h1>
                     <p className="nocturna-text-body">
-                      Choose how you want to access your account
+                      Elige cómo quieres entrar a tu cuenta
                     </p>
                   </div>
 
                   {emailParam && (
                     <p className="text-[#7BA3E8] text-sm text-center bg-[#5B8DEF]/10 border border-[#5B8DEF]/25 rounded-lg py-2 px-3 mb-6">
-                      Sign in with your checkout email to view your tickets
+                      Inicia sesión con el correo de tu compra para ver tus boletos
                     </p>
                   )}
 
@@ -301,7 +301,7 @@ function LoginContent() {
                         htmlFor="email"
                         className="block nocturna-title-secondary text-sm mb-2 uppercase"
                       >
-                        Email
+                        Correo electrónico
                       </label>
                       <div className="relative">
                         <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-white/60 pointer-events-none" />
@@ -339,7 +339,7 @@ function LoginContent() {
                           htmlFor="password"
                           className="block nocturna-title-secondary text-sm uppercase"
                         >
-                          Password
+                          Contraseña
                         </label>
                         <button
                           type="button"
@@ -347,7 +347,7 @@ function LoginContent() {
                           disabled={isResetting}
                           className="nocturna-nav-link text-xs text-white/60 hover:text-white disabled:opacity-50"
                         >
-                          {isResetting ? "Sending…" : "Forgot password?"}
+                          {isResetting ? "Enviando…" : "¿Olvidaste tu contraseña?"}
                         </button>
                       </div>
                       <div className="relative">
@@ -361,13 +361,13 @@ function LoginContent() {
                           minLength={8}
                           autoComplete="current-password"
                           className="nocturna-input pl-10 pr-12"
-                          placeholder="At least 8 characters"
+                          placeholder="Mínimo 8 caracteres"
                         />
                         <button
                           type="button"
                           onClick={() => setShowPassword(!showPassword)}
                           className="nocturna-nav-link absolute right-3 top-1/2 -translate-y-1/2 text-white/60 hover:text-white"
-                          aria-label={showPassword ? "Hide password" : "Show password"}
+                          aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
                         >
                           {showPassword ? (
                             <EyeOff className="w-5 h-5" />
@@ -386,17 +386,17 @@ function LoginContent() {
                       {isLoading ? (
                         <span className="flex items-center gap-2 justify-center">
                           <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
-                          Signing in…
+                          Iniciando sesión…
                         </span>
                       ) : (
-                        "Sign in"
+                        "Iniciar sesión"
                       )}
                     </button>
                   </form>
 
                   <div className="mt-6 pt-6 border-t border-white/10">
                     <p className="nocturna-text-body text-center text-sm">
-                      New to Nocturna?{" "}
+                      ¿Nuevo en Nocturna?{" "}
                       <Link
                         href={`/register${
                           redirectParam
@@ -409,7 +409,7 @@ function LoginContent() {
                         }`}
                         className="nocturna-nav-link text-white hover:underline transition-colors font-medium"
                       >
-                        Create a free account
+                        Crea una cuenta gratis
                       </Link>
                     </p>
                   </div>
