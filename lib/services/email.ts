@@ -1,6 +1,6 @@
 import crypto from "crypto";
 import { sendMail } from "@/lib/services/mailer";
-import { wrapSomnusEmail, SOMNUS_SUPPORT_EMAIL } from "@/lib/services/email-brand";
+import { wrapNocturnaEmail, NOCTURNA_SUPPORT_EMAIL } from "@/lib/services/email-brand";
 
 export interface EmailOptions {
   to: string;
@@ -26,8 +26,8 @@ export async function sendVerificationCode(
   name: string,
   code: string
 ): Promise<boolean> {
-  const subject = "Tu código Somnus";
-  const html = wrapSomnusEmail({
+  const subject = "Tu código Nocturna";
+  const html = wrapNocturnaEmail({
     preheader: `Tu código de verificación es ${code}`,
     heading: `Hola, ${name}.`,
     subheading: "Usa este código para continuar. Caduca en 10 minutos.",
@@ -41,9 +41,9 @@ export async function sendVerificationCode(
         </div>
       </div>
     `,
-    footerNote: `Si no pediste este código, ignora el correo. ${SOMNUS_SUPPORT_EMAIL}`,
+    footerNote: `Si no pediste este código, ignora el correo. ${NOCTURNA_SUPPORT_EMAIL}`,
   });
-  const text = `SOMNUS — Hola ${name}, tu código es: ${code}. Expira en 10 minutos.`;
+  const text = `NOCTURNA — Hola ${name}, tu código es: ${code}. Expira en 10 minutos.`;
   return sendEmail({ to: email, subject, html, text });
 }
 
@@ -52,15 +52,15 @@ export async function sendPasswordResetEmail(
   name: string,
   resetUrl: string
 ): Promise<boolean> {
-  const subject = "Restablecer contraseña · Somnus";
-  const html = wrapSomnusEmail({
-    preheader: "Elige una nueva contraseña para tu cuenta Somnus",
+  const subject = "Restablecer contraseña · Nocturna";
+  const html = wrapNocturnaEmail({
+    preheader: "Elige una nueva contraseña para tu cuenta Nocturna",
     heading: `Hola, ${name}.`,
     subheading: "Este enlace caduca en 1 hora. Si no lo pediste, ignora el correo.",
     bodyHtml: `<div style="height:8px;line-height:8px;font-size:0;">&nbsp;</div>`,
     cta: { href: resetUrl, label: "Restablecer contraseña" },
     footerNote: `O copia este enlace:<br>${resetUrl}`,
   });
-  const text = `SOMNUS — Hola ${name}. Restablece tu contraseña aquí: ${resetUrl}`;
+  const text = `NOCTURNA — Hola ${name}. Restablece tu contraseña aquí: ${resetUrl}`;
   return sendEmail({ to: email, subject, html, text });
 }

@@ -1,13 +1,13 @@
 import type { CapacitorConfig } from "@capacitor/cli";
 
 /**
- * Somnus se distribuye como shell nativo sobre la web de producción.
+ * Nocturna se distribuye como shell nativo sobre la web de producción.
  * `server.url` apunta al dominio real: no hay export estático porque la app
  * es SSR con Next.js App Router.
  */
 const config: CapacitorConfig = {
-  appId: "live.somnus.app",
-  appName: "Somnus",
+  appId: "live.nocturna.app",
+  appName: "Nocturna",
   webDir: "capacitor/www",
   ios: {
     contentInset: "never",
@@ -16,11 +16,11 @@ const config: CapacitorConfig = {
     limitsNavigationsToAppBoundDomains: false,
   },
   server: {
-    url: "https://somnus.live",
+    url: "https://nocturna.live",
     cleartext: false,
     allowNavigation: [
-      "somnus.live",
-      "*.somnus.live",
+      "nocturna.live",
+      "*.nocturna.live",
       "js.stripe.com",
       "hooks.stripe.com",
       "checkout.stripe.com",

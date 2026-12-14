@@ -1,5 +1,5 @@
 /**
- * Verificación unificada del coordinador Somnus.
+ * Verificación unificada del coordinador Nocturna.
  * Ejecutar: npm run verify
  */
 import { execSync } from "node:child_process";
@@ -13,7 +13,7 @@ const steps: { name: string; cmd: string }[] = [
 
 let failed = 0;
 
-console.log("\n=== Coordinador Somnus — verificación ===\n");
+console.log("\n=== Coordinador Nocturna — verificación ===\n");
 
 for (const step of steps) {
   process.stdout.write(`▶ ${step.name}... `);

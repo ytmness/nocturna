@@ -5,7 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 
 /**
  * Legacy: mapa de mesas con filas (Patriotas).
- * Somnus vende mesas solo por link desde Admin.
+ * Nocturna vende mesas solo por link desde Admin.
  */
 export default function EventMesasRedirectPage() {
   const router = useRouter();

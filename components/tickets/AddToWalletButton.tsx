@@ -64,7 +64,7 @@ export function AddToWalletButton({ ticketId, enabled }: AddToWalletButtonProps)
       onClick={onClick}
       disabled={loading}
       aria-busy={loading}
-      className="somnus-nav-link inline-flex items-center gap-2 min-h-[44px] px-5 rounded-lg border border-white/25 bg-black text-white text-sm font-medium hover:bg-white/10 hover:border-white/40 disabled:opacity-50 disabled:cursor-not-allowed"
+      className="nocturna-nav-link inline-flex items-center gap-2 min-h-[44px] px-5 rounded-lg border border-white/25 bg-black text-white text-sm font-medium hover:bg-white/10 hover:border-white/40 disabled:opacity-50 disabled:cursor-not-allowed"
     >
       <Wallet className="w-4 h-4" aria-hidden="true" />
       {loading ? "Preparando…" : "Agregar a Apple Wallet"}

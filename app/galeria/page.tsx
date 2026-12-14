@@ -136,14 +136,14 @@ function GaleriaContent() {
       : null;
 
   return (
-    <div className="min-h-screen somnus-bg-main overflow-x-hidden">
+    <div className="min-h-screen nocturna-bg-main overflow-x-hidden">
       <SiteHeader eventsHref="/" />
 
-      <main className="somnus-page-under-header pb-24 px-4 sm:px-6 lg:px-8">
-        <h1 className="somnus-title-secondary text-center text-4xl md:text-5xl mb-3 uppercase tracking-wider">
+      <main className="nocturna-page-under-header pb-24 px-4 sm:px-6 lg:px-8">
+        <h1 className="nocturna-title-secondary text-center text-4xl md:text-5xl mb-3 uppercase tracking-wider">
           Gallery
         </h1>
-        <p className="somnus-text-body text-center mb-4 max-w-xl mx-auto text-white/60">
+        <p className="nocturna-text-body text-center mb-4 max-w-xl mx-auto text-white/60">
           Newest editions first. Tap a row to scroll to its photos — each row
           shows a horizontal strip of previews (and +N if there are more).
         </p>
@@ -180,7 +180,7 @@ function GaleriaContent() {
             : sections.length === 0 ? (
                 <div className="liquid-glass rounded-2xl ring-1 ring-white/10 py-16 px-6 flex flex-col items-center justify-center gap-3 text-center">
                   <ImageIcon className="w-12 h-12 text-white/30" aria-hidden />
-                  <p className="somnus-text-body text-white/60">
+                  <p className="nocturna-text-body text-white/60">
                     La galería está vacía por ahora.
                   </p>
                 </div>
@@ -290,7 +290,7 @@ function GaleriaContent() {
         </section>
 
         <div className="max-w-5xl mx-auto mb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 border-b border-white/10 pb-4">
-          <h2 className="somnus-title-secondary text-xl sm:text-2xl uppercase tracking-wider text-white/90">
+          <h2 className="nocturna-title-secondary text-xl sm:text-2xl uppercase tracking-wider text-white/90">
             Photos
           </h2>
           <p className="text-white/50 text-sm min-h-[1.25rem]">
@@ -320,7 +320,7 @@ function GaleriaContent() {
                 className="w-12 h-12 text-white/30"
                 aria-hidden
               />
-              <p className="somnus-text-body text-white/60">
+              <p className="nocturna-text-body text-white/60">
                 No photos in this edition yet
               </p>
             </div>
@@ -429,7 +429,7 @@ function GaleriaContent() {
 
 function GaleriaFallback() {
   return (
-    <div className="min-h-screen somnus-bg-main flex items-center justify-center">
+    <div className="min-h-screen nocturna-bg-main flex items-center justify-center">
       <p className="text-white/70">Loading gallery...</p>
     </div>
   );

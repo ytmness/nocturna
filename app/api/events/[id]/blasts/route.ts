@@ -158,7 +158,7 @@ export async function POST(request: NextRequest, { params }: RouteCtx) {
       blast.trackingCode
     );
     const emailSubject =
-      subject?.trim() || `Somnus · ${event.name}`;
+      subject?.trim() || `Nocturna · ${event.name}`;
 
     let sentCount = 0;
     const eligible = recipients.filter((r) => {

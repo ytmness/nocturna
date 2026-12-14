@@ -5,9 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Send, X } from "lucide-react";
 import {
-  SomnusAvatar,
+  NocturnaAvatar,
   type AvatarMood,
-} from "@/components/chatbot/SomnusAvatar";
+} from "@/components/chatbot/NocturnaAvatar";
 import {
   CHAT_INTRO,
   type FaqLink,
@@ -114,7 +114,7 @@ function HelpChat() {
           >
             <header className="flex items-center gap-2 px-2.5 py-2">
               <div className="shrink-0">
-                <SomnusAvatar mood={mood} size={58} />
+                <NocturnaAvatar mood={mood} size={58} />
               </div>
               <h2
                 className="min-w-0 flex-1 truncate text-[13px] font-medium text-white"
@@ -221,7 +221,7 @@ function HelpChat() {
           {open ? (
             <X className="size-5 text-white" />
           ) : (
-            <SomnusAvatar mood="idle" size={44} />
+            <NocturnaAvatar mood="idle" size={44} />
           )}
         </button>
       </div>

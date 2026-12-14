@@ -19,12 +19,12 @@ interface EventCreatorShellProps {
 }
 
 export function EventCreatorShell({
-  title = "Create event",
+  title = "Crear evento",
   onClose,
   onSubmit,
   isSubmitting,
   submitLabel,
-  submittingLabel = "Saving…",
+  submittingLabel = "Guardando…",
   error,
   flyer,
   aside,
@@ -92,7 +92,7 @@ export function EventCreatorShell({
                   type="button"
                   onClick={onClose}
                   disabled={isSubmitting}
-                  className="somnus-nav-link px-4 py-2.5 text-xs sm:text-sm uppercase tracking-wider text-white/70 hover:text-white disabled:opacity-40"
+                  className="nocturna-nav-link px-4 py-2.5 text-xs sm:text-sm uppercase tracking-wider text-white/70 hover:text-white disabled:opacity-40"
                 >
                   Cancelar
                 </button>
@@ -100,7 +100,7 @@ export function EventCreatorShell({
                   type="button"
                   onClick={onSubmit}
                   disabled={isSubmitting}
-                  className="somnus-btn px-6 py-3 text-sm disabled:opacity-50"
+                  className="nocturna-btn px-6 py-3 text-sm disabled:opacity-50"
                 >
                   {isSubmitting ? submittingLabel : submitLabel}
                 </button>

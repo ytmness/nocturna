@@ -1,4 +1,4 @@
-# Stripe Connect — somnus.live
+# Stripe Connect — nocturna.live
 
 ## Resumen
 
@@ -14,7 +14,7 @@ STRIPE_SECRET_KEY=sk_test_...
 STRIPE_WEBHOOK_SECRET=whsec_...
 PAYMENTS_ENABLE_OXXO=false
 PAYMENTS_ENABLE_INSTALLMENTS_MX=false
-NEXT_PUBLIC_APP_URL=https://somnus.live
+NEXT_PUBLIC_APP_URL=https://nocturna.live
 ```
 
 ## Instalación local
@@ -60,7 +60,7 @@ stripe trigger charge.refunded
 
 1. Activar **Connect** en la cuenta del cliente
 2. Completar perfil de plataforma
-3. Crear webhook endpoint: `https://somnus.live/api/stripe/webhook`
+3. Crear webhook endpoint: `https://nocturna.live/api/stripe/webhook`
 4. Eventos mínimos:
    - `payment_intent.succeeded`
    - `payment_intent.payment_failed`
@@ -73,7 +73,7 @@ stripe trigger charge.refunded
 ## Go-live
 
 1. Configurar claves Stripe en `.env` del servidor
-2. Crear webhook en Dashboard apuntando a `https://somnus.live/api/stripe/webhook`
+2. Crear webhook en Dashboard apuntando a `https://nocturna.live/api/stripe/webhook`
 3. Probar compra con tarjeta de test `4242 4242 4242 4242`
 4. Monitorear: pagos Stripe vs tickets emitidos vs webhooks
 

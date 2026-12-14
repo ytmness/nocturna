@@ -25,10 +25,10 @@ curl http://localhost
 
 ```bash
 # Ver logs de PM2
-pm2 logs somnus --lines 20
+pm2 logs nocturna --lines 20
 
 # Verificar que no hay errores
-pm2 logs somnus --err
+pm2 logs nocturna --err
 ```
 
 ### 3. Configurar PM2 para Iniciar al Arrancar
@@ -54,7 +54,7 @@ pm2 startup
 2. **Limpia completamente la caché del navegador**:
    - Chrome/Edge: `Ctrl + Shift + Delete` → Limpiar todo
    - O prueba en modo incógnito
-3. **Abre**: `http://somnus.live`
+3. **Abre**: `http://nocturna.live`
 4. **Debería cargar** tu aplicación Next.js directamente
 
 ### Si Aún Redirige
@@ -75,13 +75,13 @@ Si después de esperar aún redirige a SearchHounds:
 pm2 status
 
 # Ver logs en tiempo real
-pm2 logs somnus
+pm2 logs nocturna
 
 # Ver uso de recursos
 pm2 monit
 
 # Reiniciar si es necesario
-pm2 restart somnus
+pm2 restart nocturna
 ```
 
 ---
@@ -104,12 +104,12 @@ pm2 restart somnus
 Cuando hagas cambios y quieras actualizar:
 
 ```bash
-cd /var/www/somnus
+cd /var/www/nocturna
 git pull origin main
 rm -rf .next
 npm run build
-pm2 restart somnus
-pm2 logs somnus
+pm2 restart nocturna
+pm2 logs nocturna
 ```
 
 ---
@@ -123,7 +123,7 @@ Después de que todo funcione, puedes configurar SSL/HTTPS:
 apt install -y certbot python3-certbot-nginx
 
 # Obtener certificado SSL
-certbot --nginx -d somnus.live -d www.somnus.live
+certbot --nginx -d nocturna.live -d www.nocturna.live
 
 # Renovar automáticamente
 certbot renew --dry-run

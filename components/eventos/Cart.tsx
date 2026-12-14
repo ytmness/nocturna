@@ -1,18 +1,44 @@
+"use client";
+
 import { X, Trash2, ShoppingBag } from "lucide-react";
 import { CartItem } from "./types";
-import { calculateServiceFee } from "@/lib/utils";
+import {
+  calculateBuyerFeeBreakdown,
+  type FeeRuleInput,
+  type PaymentsProvider,
+} from "@/lib/payments/fee-math";
+import { useBuyerFee } from "@/hooks/useBuyerFee";
 
 interface CartProps {
   items: CartItem[];
   onClose: () => void;
   onRemoveItem: (index: number) => void;
   onCheckout: () => void;
+  feeRule?: FeeRuleInput;
+  feeProvider?: PaymentsProvider;
+  defaultPlatformFeePct?: number;
 }
 
-export function Cart({ items, onClose, onRemoveItem, onCheckout }: CartProps) {
+export function Cart({
+  items,
+  onClose,
+  onRemoveItem,
+  onCheckout,
+  feeRule,
+  feeProvider,
+  defaultPlatformFeePct,
+}: CartProps) {
+  const { config } = useBuyerFee(feeRule);
+  const provider = feeProvider ?? config.provider;
+  const pct = defaultPlatformFeePct ?? config.defaultPlatformFeePct;
+
   const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  const { totalCommission } = calculateServiceFee(subtotal);
-  const total = subtotal + totalCommission;
+  const { serviceFeePesos: totalCommission, totalPesos: total } =
+    calculateBuyerFeeBreakdown(subtotal, {
+      provider,
+      rule: feeRule ?? config.rule ?? null,
+      defaultPlatformFeePct: pct,
+    });
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
@@ -32,14 +58,14 @@ export function Cart({ items, onClose, onRemoveItem, onCheckout }: CartProps) {
           <div className="flex items-center gap-3">
             <ShoppingBag className="w-6 h-6 text-[#7BA3E8]" aria-hidden />
             <h2 id="cart-title" className="text-white text-lg font-semibold uppercase tracking-wider">
-              Your Cart
+              Tu carrito
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="somnus-nav-link p-2 hover:bg-white/10 rounded-lg"
-            aria-label="Close cart"
+            className="nocturna-nav-link p-2 hover:bg-white/10 rounded-lg"
+            aria-label="Cerrar carrito"
           >
             <X className="w-6 h-6 text-white/80" aria-hidden />
           </button>
@@ -49,8 +75,8 @@ export function Cart({ items, onClose, onRemoveItem, onCheckout }: CartProps) {
           {items.length === 0 ? (
             <div className="text-center py-12">
               <ShoppingBag className="w-16 h-16 text-white/20 mx-auto mb-4" aria-hidden />
-              <p className="text-white/70">Your cart is empty</p>
-              <p className="text-white/45 mt-2 text-sm">Add tickets to get started</p>
+              <p className="text-white/70">Tu carrito está vacío</p>
+              <p className="text-white/45 mt-2 text-sm">Agrega boletos para continuar</p>
             </div>
           ) : (
             <div className="space-y-4">
@@ -67,8 +93,8 @@ export function Cart({ items, onClose, onRemoveItem, onCheckout }: CartProps) {
                     <button
                       type="button"
                       onClick={() => onRemoveItem(index)}
-                      className="somnus-nav-link p-2 hover:bg-red-500/10 rounded-lg shrink-0"
-                      aria-label={`Remove ${item.concertName} from cart`}
+                      className="nocturna-nav-link p-2 hover:bg-red-500/10 rounded-lg shrink-0"
+                      aria-label={`Quitar ${item.concertName} del carrito`}
                     >
                       <Trash2 className="w-4 h-4 text-red-400" aria-hidden />
                     </button>
@@ -77,10 +103,10 @@ export function Cart({ items, onClose, onRemoveItem, onCheckout }: CartProps) {
                   <div className="flex items-center justify-between gap-3">
                     <div className="min-w-0">
                       <p className="text-white/70 truncate">{item.section}</p>
-                      <p className="text-white/45 text-sm">Quantity: {item.quantity}</p>
+                      <p className="text-white/45 text-sm">Cantidad: {item.quantity}</p>
                     </div>
                     <p className="text-[#7BA3E8] font-medium tabular-nums shrink-0">
-                      ${(item.price * item.quantity).toLocaleString()} MXN
+                      ${(item.price * item.quantity).toLocaleString("es-MX")} MXN
                     </p>
                   </div>
                 </div>
@@ -93,13 +119,13 @@ export function Cart({ items, onClose, onRemoveItem, onCheckout }: CartProps) {
           <div className="sticky bottom-0 bg-[#0A0A0A]/95 backdrop-blur-md border-t border-white/10 p-6">
             <div className="space-y-3 mb-4">
               <div className="flex items-center justify-between text-white/60 text-sm">
-                <span>Subtotal ({totalItems} tickets)</span>
-                <span className="tabular-nums">${subtotal.toLocaleString()} MXN</span>
+                <span>Subtotal ({totalItems} boletos)</span>
+                <span className="tabular-nums">${subtotal.toLocaleString("es-MX")} MXN</span>
               </div>
               <div className="flex items-center justify-between text-white/70 text-sm">
-                <span>Service fee</span>
+                <span>Cargo por servicio</span>
                 <span className="tabular-nums">
-                  ${totalCommission.toLocaleString(undefined, {
+                  ${totalCommission.toLocaleString("es-MX", {
                     minimumFractionDigits: 2,
                     maximumFractionDigits: 2,
                   })}{" "}
@@ -109,16 +135,20 @@ export function Cart({ items, onClose, onRemoveItem, onCheckout }: CartProps) {
               <div className="border-t border-white/10 pt-3 flex items-center justify-between">
                 <span className="text-white font-semibold">Total</span>
                 <span className="text-[#7BA3E8] font-semibold tabular-nums">
-                  ${total.toLocaleString()} MXN
+                  ${total.toLocaleString("es-MX", {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2,
+                  })}{" "}
+                  MXN
                 </span>
               </div>
             </div>
             <button
               type="button"
               onClick={onCheckout}
-              className="somnus-btn w-full py-3.5"
+              className="nocturna-btn w-full py-3.5"
             >
-              Proceed to Payment
+              Ir a pagar
             </button>
           </div>
         )}

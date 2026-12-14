@@ -37,4 +37,4 @@ export function matchFaq(question: string): FaqEntry | null {
 }
 
 export const FAQ_FALLBACK =
-  "Eso se me sale un poco. Prueba con comprar, mis boletos, entrar al evento o pagos. Si es un caso tuyo, escribe a tickets@somnus.live.";
+  "Eso se me sale un poco. Prueba con comprar, mis boletos, entrar al evento o pagos. Si es un caso tuyo, escribe a tickets@nocturna.live.";

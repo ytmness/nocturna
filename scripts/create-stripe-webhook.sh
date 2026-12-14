@@ -1,10 +1,10 @@
 #!/bin/bash
 # Crea o actualiza el webhook de producción (no requiere Connect activo).
 set -euo pipefail
-cd /var/www/somnus
+cd /var/www/nocturna
 source .env 2>/dev/null || true
 SK="${STRIPE_SECRET_KEY:?STRIPE_SECRET_KEY no configurado}"
-WEBHOOK_URL="${STRIPE_WEBHOOK_URL:-https://somnus.live/api/stripe/webhook}"
+WEBHOOK_URL="${STRIPE_WEBHOOK_URL:-https://nocturna.live/api/stripe/webhook}"
 
 set_kv() {
   local key="$1"

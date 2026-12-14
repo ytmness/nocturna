@@ -8,12 +8,12 @@ async function main() {
 
   const adminPassword = await bcrypt.hash("admin123", 10);
   const admin = await prisma.user.upsert({
-    where: { email: "admin@somnus.com" },
+    where: { email: "admin@nocturna.com" },
     update: {},
     create: {
-      email: "admin@somnus.com",
+      email: "admin@nocturna.com",
       password: adminPassword,
-      name: "Admin Somnus",
+      name: "Admin Nocturna",
       role: "ADMIN",
       isActive: true,
       emailVerified: true,
@@ -23,12 +23,12 @@ async function main() {
 
   const vendedorPassword = await bcrypt.hash("vendedor123", 10);
   const vendedor = await prisma.user.upsert({
-    where: { email: "vendedor@somnus.com" },
+    where: { email: "vendedor@nocturna.com" },
     update: {},
     create: {
-      email: "vendedor@somnus.com",
+      email: "vendedor@nocturna.com",
       password: vendedorPassword,
-      name: "Vendedor Somnus",
+      name: "Vendedor Nocturna",
       role: "VENDEDOR",
       isActive: true,
       emailVerified: true,
@@ -93,8 +93,8 @@ async function main() {
   }
 
   console.log("\nCredenciales:");
-  console.log("  admin@somnus.com / admin123");
-  console.log("  vendedor@somnus.com / vendedor123");
+  console.log("  admin@nocturna.com / admin123");
+  console.log("  vendedor@nocturna.com / vendedor123");
 }
 
 main()

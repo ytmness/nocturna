@@ -12,7 +12,7 @@ require 'xcodeproj'
 ROOT = File.expand_path('..', __dir__)
 PROJECT_PATH = File.join(ROOT, 'ios', 'App', 'App.xcodeproj')
 
-BUNDLE_ID = ENV.fetch('BUNDLE_ID', 'live.somnus.app')
+BUNDLE_ID = ENV.fetch('BUNDLE_ID', 'live.nocturna.app')
 DEPLOYMENT_TARGET = ENV.fetch('IOS_DEPLOYMENT_TARGET', '15.0')
 ENTITLEMENTS_RELATIVE = 'App/App.entitlements'
 

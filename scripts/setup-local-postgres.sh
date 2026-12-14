@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Instala/configura Postgres local + DB/usuario somnus en Ubuntu/Debian.
+# Instala/configura Postgres local + DB/usuario nocturna en Ubuntu/Debian.
 # Uso: sudo bash scripts/setup-local-postgres.sh
 set -euo pipefail
 
-DB_NAME="${DB_NAME:-somnus}"
-DB_USER="${DB_USER:-somnus_app}"
+DB_NAME="${DB_NAME:-nocturna}"
+DB_USER="${DB_USER:-nocturna_app}"
 DB_PASS="${DB_PASS:-$(openssl rand -hex 16)}"
 
 echo "==> Instalando PostgreSQL si falta..."

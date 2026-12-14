@@ -91,7 +91,7 @@ export const ORGANIZER_TOUR: TourStep[] = [
 export const CLIENT_TOUR: TourStep[] = [
   {
     id: "welcome",
-    title: "Welcome to Somnus",
+    title: "Welcome to Nocturna",
     body: "A quick tour of how to find events, buy tickets, and manage your account.",
   },
   {

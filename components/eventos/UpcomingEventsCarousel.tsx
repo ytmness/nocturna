@@ -143,7 +143,7 @@ function UpcomingEventsCarouselInner({
               swiper.slidePrev();
             }}
             aria-label="Previous"
-            className="somnus-nav-link absolute left-1 md:-left-12 lg:-left-16 top-1/2 -translate-y-1/2 z-50 flex items-center justify-center w-10 h-10 md:w-14 md:h-14 rounded-full bg-black/70 hover:bg-black/90 text-white backdrop-blur-sm transition-colors border border-white/20 pointer-events-auto cursor-pointer"
+            className="nocturna-nav-link absolute left-1 md:-left-12 lg:-left-16 top-1/2 -translate-y-1/2 z-50 flex items-center justify-center w-10 h-10 md:w-14 md:h-14 rounded-full bg-black/70 hover:bg-black/90 text-white backdrop-blur-sm transition-colors border border-white/20 pointer-events-auto cursor-pointer"
           >
             <ChevronLeft className="w-6 h-6 md:w-7 md:h-7" aria-hidden />
           </button>
@@ -155,7 +155,7 @@ function UpcomingEventsCarouselInner({
               swiper.slideNext();
             }}
             aria-label="Next"
-            className="somnus-nav-link absolute right-1 md:-right-12 lg:-right-16 top-1/2 -translate-y-1/2 z-50 flex items-center justify-center w-10 h-10 md:w-14 md:h-14 rounded-full bg-black/70 hover:bg-black/90 text-white backdrop-blur-sm transition-colors border border-white/20 pointer-events-auto cursor-pointer"
+            className="nocturna-nav-link absolute right-1 md:-right-12 lg:-right-16 top-1/2 -translate-y-1/2 z-50 flex items-center justify-center w-10 h-10 md:w-14 md:h-14 rounded-full bg-black/70 hover:bg-black/90 text-white backdrop-blur-sm transition-colors border border-white/20 pointer-events-auto cursor-pointer"
           >
             <ChevronRight className="w-6 h-6 md:w-7 md:h-7" aria-hidden />
           </button>
@@ -222,7 +222,7 @@ function UpcomingEventsCarouselInner({
               aria-selected={activeIndex === i}
               onClick={() => swiper?.slideToLoop(i)}
               aria-label={`Go to slide ${i + 1}`}
-              className="somnus-nav-link flex items-center justify-center min-w-[44px] min-h-[44px]"
+              className="nocturna-nav-link flex items-center justify-center min-w-[44px] min-h-[44px]"
             >
               <span
                 className={`block w-2 h-2 rounded-full transition-transform ${

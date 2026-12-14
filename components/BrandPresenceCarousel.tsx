@@ -17,7 +17,7 @@ const BRAND_LOGOS = [
 export function BrandPresenceCarousel() {
   return (
     <section className="py-16 sm:py-24 border-t border-white/10 overflow-hidden bg-[#0a0a0a]">
-      <h2 className="somnus-title-secondary text-center text-2xl sm:text-3xl md:text-4xl mb-12 uppercase tracking-widest font-bold">
+      <h2 className="nocturna-title-secondary text-center text-2xl sm:text-3xl md:text-4xl mb-12 uppercase tracking-widest font-bold">
         Brand Presence
       </h2>
       <div className="relative">

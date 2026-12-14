@@ -322,7 +322,7 @@ export default function PagarInvitePage() {
 
   if (!authChecked || isLoading) {
     return (
-      <div className="min-h-screen somnus-bg-main flex items-center justify-center relative z-0">
+      <div className="min-h-screen nocturna-bg-main flex items-center justify-center relative z-0">
         <div className="text-center relative z-10">
           <div className="w-14 h-14 border-2 border-white/20 border-t-[#5B8DEF] rounded-full animate-spin mx-auto mb-4" />
           <p className="text-white/60 text-sm">Cargando…</p>
@@ -333,7 +333,7 @@ export default function PagarInvitePage() {
 
   if (authChecked && !sessionUser) {
     return (
-      <div className="min-h-screen somnus-bg-main flex items-center justify-center relative z-0">
+      <div className="min-h-screen nocturna-bg-main flex items-center justify-center relative z-0">
         <div className="text-center relative z-10">
           <div className="w-14 h-14 border-2 border-white/20 border-t-[#5B8DEF] rounded-full animate-spin mx-auto mb-4" />
           <p className="text-white/60 text-sm">Redirigiendo a iniciar sesión…</p>
@@ -344,7 +344,7 @@ export default function PagarInvitePage() {
 
   if (error || !invite) {
     return (
-      <div className="min-h-screen somnus-bg-main flex items-center justify-center p-4 relative z-0">
+      <div className="min-h-screen nocturna-bg-main flex items-center justify-center p-4 relative z-0">
         <div className="text-center max-w-md relative z-10">
           <h1 className="text-xl font-semibold text-white mb-4">{error || "Invitación no encontrada"}</h1>
           <Link
@@ -437,7 +437,7 @@ export default function PagarInvitePage() {
   if (invite.isPool) {
     const poolFull = !!invite.tableReserved;
     return (
-      <div className="min-h-screen somnus-bg-main text-white pb-32 relative z-0">
+      <div className="min-h-screen nocturna-bg-main text-white pb-32 relative z-0">
         <header className="sticky top-0 z-40 flex items-center justify-between gap-3 px-4 h-14 border-b border-white/10 bg-[#0A0A0A]/90 backdrop-blur-md">
           <Link
             href="/"
@@ -636,7 +636,7 @@ export default function PagarInvitePage() {
                 S
               </span>
               <span>
-                Creado por <span className="text-white/75 font-medium">Somnus</span>
+                Creado por <span className="text-white/75 font-medium">Nocturna</span>
               </span>
             </div>
           </section>
@@ -701,7 +701,7 @@ export default function PagarInvitePage() {
                     onClick={() => {
                       router.replace(`/register?redirect=${encodeURIComponent(inviteReturnPath)}`);
                     }}
-                    className="mt-2 somnus-btn px-4 py-2 text-xs"
+                    className="mt-2 nocturna-btn px-4 py-2 text-xs"
                   >
                     Continuar
                   </button>
@@ -1073,9 +1073,9 @@ export default function PagarInvitePage() {
     );
   }
 
-  /* ——— Modo link individual (no pool): layout clásico Somnus ——— */
+  /* ——— Modo link individual (no pool): layout clásico Nocturna ——— */
   return (
-    <div className="min-h-screen somnus-bg-main">
+    <div className="min-h-screen nocturna-bg-main">
       <header className="border-b border-white/10 py-6 px-4 sm:px-6">
         <div className="max-w-2xl mx-auto flex justify-between items-center">
           <Link
@@ -1083,7 +1083,7 @@ export default function PagarInvitePage() {
             className="text-white/80 hover:text-white text-sm font-medium uppercase tracking-wider flex items-center gap-2"
           >
             <ArrowLeft className="w-4 h-4" />
-            SOMNUS
+            NOCTURNA
           </Link>
           <span className="text-white/60 text-sm">Pago seguro con Stripe</span>
         </div>
@@ -1148,7 +1148,7 @@ export default function PagarInvitePage() {
         </p>
 
         {invite.tableReserved || invite.status === "PAID" ? (
-          <div className="somnus-card p-8 text-center">
+          <div className="nocturna-card p-8 text-center">
             <div className="w-16 h-16 rounded-full bg-green-500/20 flex items-center justify-center mx-auto mb-4">
               <span className="text-3xl">✓</span>
             </div>
@@ -1162,7 +1162,7 @@ export default function PagarInvitePage() {
             </Link>
           </div>
         ) : (
-          <div className="somnus-card p-6 sm:p-8 mb-6">
+          <div className="nocturna-card p-6 sm:p-8 mb-6">
             <div className="flex items-center gap-4 mb-6">
               <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center">
                 <CreditCard className="w-6 h-6 text-white" />

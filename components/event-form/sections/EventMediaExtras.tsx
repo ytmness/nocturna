@@ -48,7 +48,7 @@ export function EventMediaExtras({ data, onChange }: EventMediaExtrasProps) {
             type="url"
             value={data.externalUrl}
             onChange={(e) => onChange({ externalUrl: e.target.value })}
-            className="somnus-input !py-2.5 text-sm"
+            className="nocturna-input !py-2.5 text-sm"
             placeholder="https://…"
           />
         </ExpandablePill>
@@ -68,7 +68,7 @@ export function EventMediaExtras({ data, onChange }: EventMediaExtrasProps) {
             type="url"
             value={data.videoUrl}
             onChange={(e) => onChange({ videoUrl: e.target.value })}
-            className="somnus-input !py-2.5 text-sm"
+            className="nocturna-input !py-2.5 text-sm"
             placeholder="https://www.youtube.com/watch?v=…"
           />
         </ExpandablePill>
@@ -96,7 +96,7 @@ export function EventMediaExtras({ data, onChange }: EventMediaExtrasProps) {
               type="text"
               value={data.songTitle}
               onChange={(e) => onChange({ songTitle: e.target.value })}
-              className="somnus-input !py-2.5 text-sm"
+              className="nocturna-input !py-2.5 text-sm"
               placeholder="Track name"
             />
           </div>
@@ -112,7 +112,7 @@ export function EventMediaExtras({ data, onChange }: EventMediaExtrasProps) {
               type="text"
               value={data.songArtist}
               onChange={(e) => onChange({ songArtist: e.target.value })}
-              className="somnus-input !py-2.5 text-sm"
+              className="nocturna-input !py-2.5 text-sm"
               placeholder="Artist name"
             />
           </div>
@@ -128,7 +128,7 @@ export function EventMediaExtras({ data, onChange }: EventMediaExtrasProps) {
               type="text"
               value={data.songId}
               onChange={(e) => onChange({ songId: e.target.value })}
-              className="somnus-input !py-2.5 text-sm"
+              className="nocturna-input !py-2.5 text-sm"
               placeholder="Apple Music / catalog id"
             />
           </div>
@@ -144,7 +144,7 @@ export function EventMediaExtras({ data, onChange }: EventMediaExtrasProps) {
               type="url"
               value={data.songPreviewUrl}
               onChange={(e) => onChange({ songPreviewUrl: e.target.value })}
-              className="somnus-input !py-2.5 text-sm"
+              className="nocturna-input !py-2.5 text-sm"
               placeholder="https://…"
             />
           </div>
@@ -195,7 +195,7 @@ export function EventMediaExtras({ data, onChange }: EventMediaExtrasProps) {
                 <p className="text-xs text-white/50 pt-1">Artist {index + 1}</p>
                 <button
                   type="button"
-                  aria-label="Remove artist"
+                  aria-label="Quitar artista"
                   onClick={() =>
                     onChange({
                       artists: artists
@@ -218,7 +218,7 @@ export function EventMediaExtras({ data, onChange }: EventMediaExtrasProps) {
                     }),
                   })
                 }
-                className="somnus-input !py-2.5 text-sm"
+                className="nocturna-input !py-2.5 text-sm"
                 placeholder="Name *"
                 required
               />
@@ -233,7 +233,7 @@ export function EventMediaExtras({ data, onChange }: EventMediaExtrasProps) {
                       }),
                     })
                   }
-                  className="somnus-input !py-2.5 text-sm"
+                  className="nocturna-input !py-2.5 text-sm"
                   placeholder="Instagram URL"
                 />
                 <input
@@ -246,7 +246,7 @@ export function EventMediaExtras({ data, onChange }: EventMediaExtrasProps) {
                       }),
                     })
                   }
-                  className="somnus-input !py-2.5 text-sm"
+                  className="nocturna-input !py-2.5 text-sm"
                   placeholder="Spotify URL"
                 />
               </div>
@@ -260,7 +260,7 @@ export function EventMediaExtras({ data, onChange }: EventMediaExtrasProps) {
                     }),
                   })
                 }
-                className="somnus-input !py-2.5 text-sm"
+                className="nocturna-input !py-2.5 text-sm"
                 placeholder="Image URL"
               />
             </div>

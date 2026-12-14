@@ -3,7 +3,7 @@
 ## 1. En el VPS
 
 ```bash
-cd /var/www/somnus
+cd /var/www/nocturna
 sudo bash scripts/setup-local-postgres.sh
 # Guarda DATABASE_URL / DIRECT_URL que imprime el script
 ```
@@ -14,20 +14,20 @@ Usa la URL **directa** (no pooler):
 
 ```bash
 export SUPABASE_DIRECT_URL='postgres://postgres.[PROJECT]:[PASSWORD]@db.[PROJECT].supabase.co:5432/postgres'
-export LOCAL_DB_URL='postgresql://somnus_app:[PASS]@localhost:5432/somnus'
+export LOCAL_DB_URL='postgresql://nocturna_app:[PASS]@localhost:5432/nocturna'
 bash scripts/migrate-db-to-vps.sh
 ```
 
 ## 3. Actualizar `.env` del servidor
 
 ```env
-DATABASE_URL=postgresql://somnus_app:[PASS]@localhost:5432/somnus
-DIRECT_URL=postgresql://somnus_app:[PASS]@localhost:5432/somnus
+DATABASE_URL=postgresql://nocturna_app:[PASS]@localhost:5432/nocturna
+DIRECT_URL=postgresql://nocturna_app:[PASS]@localhost:5432/nocturna
 ```
 
 ```bash
 npx prisma generate
-pm2 restart somnus
+pm2 restart nocturna
 ```
 
 ## 4. Backups
@@ -35,7 +35,7 @@ pm2 restart somnus
 ```bash
 chmod +x scripts/backup-postgres.sh
 # Cron diario 3am
-echo '0 3 * * * /var/www/somnus/scripts/backup-postgres.sh >> /var/log/somnus-pg-backup.log 2>&1' | sudo tee /etc/cron.d/somnus-pg-backup
+echo '0 3 * * * /var/www/nocturna/scripts/backup-postgres.sh >> /var/log/nocturna-pg-backup.log 2>&1' | sudo tee /etc/cron.d/nocturna-pg-backup
 ```
 
 ## 5. Rollback

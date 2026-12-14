@@ -3,13 +3,13 @@
 <!--
   Entitlements de la app iOS. El merchant ID debe existir en
   Apple Developer > Identifiers > Merchant IDs y estar habilitado
-  en la capability "Apple Pay" del App ID live.somnus.app.
+  en la capability "Apple Pay" del App ID live.nocturna.app.
 -->
 <plist version="1.0">
 <dict>
 	<key>com.apple.developer.in-app-payments</key>
 	<array>
-		<string>merchant.live.somnus</string>
+		<string>merchant.live.nocturna</string>
 	</array>
 </dict>
 </plist>

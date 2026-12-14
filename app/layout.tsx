@@ -4,7 +4,7 @@ import "./globals.css";
 import { Providers } from "./providers";
 import { Toaster } from "sonner";
 import { NativeShell } from "@/components/native/NativeShell";
-import { SOMNUS_LOGO_PATH, SOMNUS_OG_IMAGE_PATH } from "@/lib/brand";
+import { NOCTURNA_LOGO_PATH, NOCTURNA_OG_IMAGE_PATH } from "@/lib/brand";
 import { getAppUrl } from "@/lib/payments/config";
 
 // Fuente principal para texto (según mockup)
@@ -43,49 +43,49 @@ export const viewport: Viewport = {
 
 const siteUrl = getAppUrl().startsWith("http")
   ? getAppUrl()
-  : "https://somnus.live";
+  : "https://nocturna.live";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Somnus",
-    template: "%s | Somnus",
+    default: "Nocturna",
+    template: "%s | Nocturna",
   },
-  description: "Boletos y eventos Somnus — compra entradas en línea.",
-  keywords: ["boletos", "eventos", "Somnus", "tickets"],
-  authors: [{ name: "Somnus" }],
+  description: "Boletos y eventos Nocturna — compra entradas en línea.",
+  keywords: ["boletos", "eventos", "Nocturna", "tickets"],
+  authors: [{ name: "Nocturna" }],
   manifest: "/manifest.json",
   themeColor: "#5B8DEF",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "Somnus",
+    title: "Nocturna",
   },
   openGraph: {
-    title: "Somnus",
-    description: "Boletos y eventos Somnus — compra entradas en línea.",
+    title: "Nocturna",
+    description: "Boletos y eventos Nocturna — compra entradas en línea.",
     type: "website",
-    siteName: "Somnus",
+    siteName: "Nocturna",
     locale: "es_MX",
     url: "/",
     images: [
       {
-        url: SOMNUS_OG_IMAGE_PATH,
+        url: NOCTURNA_OG_IMAGE_PATH,
         width: 1200,
         height: 630,
-        alt: "Somnus — eventos y boletos",
+        alt: "Nocturna — eventos y boletos",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Somnus",
-    description: "Boletos y eventos Somnus — compra entradas en línea.",
-    images: [SOMNUS_OG_IMAGE_PATH],
+    title: "Nocturna",
+    description: "Boletos y eventos Nocturna — compra entradas en línea.",
+    images: [NOCTURNA_OG_IMAGE_PATH],
   },
   icons: {
-    icon: SOMNUS_LOGO_PATH,
-    apple: SOMNUS_LOGO_PATH,
+    icon: NOCTURNA_LOGO_PATH,
+    apple: NOCTURNA_LOGO_PATH,
   },
 };
 
@@ -95,7 +95,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${archivo.variable} ${anton.variable} ${cinzel.variable}`} suppressHydrationWarning>
+    <html lang="es-MX" className={`${archivo.variable} ${anton.variable} ${cinzel.variable}`} suppressHydrationWarning>
       <body className={`${archivo.className} antialiased`}>
         <Providers>
           <NativeShell />

@@ -114,7 +114,7 @@ export function ScanStats() {
         <button
           type="button"
           onClick={refresh}
-          className="somnus-nav-link text-[11px] uppercase tracking-wider text-white/45 hover:text-white"
+          className="nocturna-nav-link text-[11px] uppercase tracking-wider text-white/45 hover:text-white"
         >
           Actualizar
         </button>

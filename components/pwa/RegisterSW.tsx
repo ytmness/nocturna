@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 /**
- * Registra el service worker de Somnus solo en el navegador (no en Capacitor nativo).
+ * Registra el service worker de Nocturna solo en el navegador (no en Capacitor nativo).
  */
 export function RegisterSW() {
   useEffect(() => {

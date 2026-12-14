@@ -33,15 +33,15 @@ export async function generateTicketPDF(ticketData: TicketPDFData): Promise<Buff
   pdf.rect(0, 0, pageWidth, pageHeight, "F");
 
   // Borde azul media noche
-  pdf.setDrawColor(91, 141, 239); // somnus-blue
+  pdf.setDrawColor(91, 141, 239); // nocturna-blue
   pdf.setLineWidth(0.5);
   pdf.rect(2, 2, pageWidth - 4, pageHeight - 4);
 
-  // Logo/Header - "Somnus"
+  // Logo/Header - "Nocturna"
   pdf.setFontSize(16);
-  pdf.setTextColor(91, 141, 239); // somnus-blue
+  pdf.setTextColor(91, 141, 239); // nocturna-blue
   pdf.setFont("helvetica", "bold");
-  pdf.text("Somnus", 10, 12);
+  pdf.text("Nocturna", 10, 12);
   
   pdf.setFontSize(8);
   pdf.setTextColor(249, 251, 246); // brand-cream
@@ -116,7 +116,7 @@ export async function generateTicketPDF(ticketData: TicketPDFData): Promise<Buff
   pdf.setTextColor(249, 251, 246);
   pdf.text("✓ BOLETERA OFICIAL", pageWidth - 45, pageHeight - 15);
   pdf.text("✓ PRODUCCIÓN OFICIAL", pageWidth - 45, pageHeight - 11);
-  pdf.text("✓ Somnus", pageWidth - 45, pageHeight - 7);
+  pdf.text("✓ Nocturna", pageWidth - 45, pageHeight - 7);
 
   // Convertir a buffer
   const pdfBuffer = Buffer.from(pdf.output("arraybuffer"));

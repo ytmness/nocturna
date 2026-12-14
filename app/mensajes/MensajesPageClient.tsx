@@ -58,14 +58,14 @@ export default function MensajesPageClient() {
 
   if (loading) {
     return (
-      <div className="min-h-screen somnus-bg-main flex items-center justify-center">
+      <div className="min-h-screen nocturna-bg-main flex items-center justify-center">
         <div className="w-12 h-12 border-2 border-white/30 border-t-white rounded-full animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen somnus-bg-main text-white">
+    <div className="min-h-screen nocturna-bg-main text-white">
       <div className="relative">
         <SiteHeader
           eventsHref="/"
@@ -76,10 +76,10 @@ export default function MensajesPageClient() {
         />
       </div>
 
-      <main className="somnus-page-under-header max-w-5xl mx-auto px-4 pb-8">
+      <main className="nocturna-page-under-header max-w-5xl mx-auto px-4 pb-8">
         <h1 className="text-2xl font-bold mb-6">Mensajes</h1>
 
-        <div className="somnus-card overflow-hidden grid md:grid-cols-[280px_1fr] min-h-[500px]">
+        <div className="nocturna-card overflow-hidden grid md:grid-cols-[280px_1fr] min-h-[500px]">
           <div className="border-r border-white/10 overflow-y-auto max-h-[70vh]">
             <ConversationList
               conversations={conversations}

@@ -180,7 +180,7 @@ export function EventsTable({
           id="organizer-filter"
           value={organizerFilter}
           onChange={(e) => setOrganizerFilter(e.target.value)}
-          className="somnus-input !py-2 !px-3 text-sm w-auto min-w-[12rem]"
+          className="nocturna-input !py-2 !px-3 text-sm w-auto min-w-[12rem]"
         >
           <option value="all" className="bg-[#0A0A0A]">
             All

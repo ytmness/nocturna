@@ -289,7 +289,7 @@ function downloadExcel(customers: Customer[], eventId: string) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = `clientes-somnus-${format(new Date(), "yyyy-MM-dd")}.xls`;
+  link.download = `clientes-nocturna-${format(new Date(), "yyyy-MM-dd")}.xls`;
   document.body.appendChild(link);
   link.click();
   link.remove();

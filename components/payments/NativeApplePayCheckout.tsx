@@ -59,12 +59,12 @@ export function NativeApplePayCheckout({
 
       if (!native) {
         throw new Error(
-          "Apple Pay nativo solo funciona dentro de la app Somnus."
+          "Apple Pay nativo solo funciona dentro de la app Nocturna."
         );
       }
 
       const amount = (Math.round(Number(amountInPesos) * 100) / 100).toFixed(2);
-      const lineLabel = (eventName || "Somnus").slice(0, 64);
+      const lineLabel = (eventName || "Nocturna").slice(0, 64);
 
       setDebug("inicializando Stripe...");
       setStatus("Preparando pago…");
@@ -79,7 +79,7 @@ export function NativeApplePayCheckout({
           currency: "MXN",
           paymentSummaryItems: [
             { label: lineLabel, amount },
-            { label: "Somnus", amount },
+            { label: "Nocturna", amount },
           ],
         }),
         CREATE_TIMEOUT_MS,

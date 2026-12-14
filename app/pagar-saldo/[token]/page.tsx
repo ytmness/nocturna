@@ -67,7 +67,7 @@ export default function PagarSaldoPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen somnus-bg-main flex items-center justify-center">
+      <div className="min-h-screen nocturna-bg-main flex items-center justify-center">
         <div className="text-center">
           <div className="w-16 h-16 border-2 border-white/30 border-t-white rounded-full animate-spin mx-auto mb-4" />
           <p className="text-white/70">Cargando…</p>
@@ -78,7 +78,7 @@ export default function PagarSaldoPage() {
 
   if (error || !summary) {
     return (
-      <div className="min-h-screen somnus-bg-main flex items-center justify-center p-4">
+      <div className="min-h-screen nocturna-bg-main flex items-center justify-center p-4">
         <div className="text-center max-w-md">
           <h1 className="text-2xl font-bold text-white mb-4">
             {error || "Enlace no válido"}
@@ -96,8 +96,8 @@ export default function PagarSaldoPage() {
 
   if (summary.paid) {
     return (
-      <div className="min-h-screen somnus-bg-main flex items-center justify-center p-4">
-        <div className="somnus-card max-w-md w-full p-8 text-center">
+      <div className="min-h-screen nocturna-bg-main flex items-center justify-center p-4">
+        <div className="nocturna-card max-w-md w-full p-8 text-center">
           <h1 className="text-2xl font-bold text-white mb-2">Saldo pagado</h1>
           <p className="text-white/70 mb-4">
             El saldo de tu reserva para {summary.event.name} ya fue liquidado.
@@ -117,14 +117,14 @@ export default function PagarSaldoPage() {
     summary.balanceDuePesos ?? summary.balanceDueCents / 100;
 
   return (
-    <div className="min-h-screen somnus-bg-main">
+    <div className="min-h-screen nocturna-bg-main">
       <header className="border-b border-white/10 py-6 px-4 sm:px-6">
         <div className="max-w-2xl mx-auto flex justify-between items-center">
           <Link
             href="/"
             className="text-white/80 hover:text-white text-sm font-medium uppercase tracking-wider"
           >
-            ← SOMNUS
+            ← NOCTURNA
           </Link>
           <span className="text-white/60 text-sm">Pago de saldo</span>
         </div>
@@ -139,7 +139,7 @@ export default function PagarSaldoPage() {
           Hola {summary.buyerName}, liquida el saldo restante de tu reserva.
         </p>
 
-        <div className="somnus-card p-6 sm:p-8">
+        <div className="nocturna-card p-6 sm:p-8">
           {clientSecret && saleId && summary.buyerEmail ? (
             <StripeCheckoutForm
               saleId={saleId}

@@ -1,4 +1,4 @@
-# 🔍 Comparación de Schemas: Boletera-Regia vs Somnus
+# 🔍 Comparación de Schemas: Boletera-Regia vs Nocturna
 
 ## ✅ Estructura de Tablas - IDÉNTICA
 
@@ -25,7 +25,7 @@ createdAt timestamp without time zone NOT NULL DEFAULT CURRENT_TIMESTAMP
 updatedAt timestamp without time zone NOT NULL
 ```
 
-**Somnus (Prisma):**
+**Nocturna (Prisma):**
 ```sql
 createdAt TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
 updatedAt TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
@@ -46,13 +46,13 @@ updatedAt TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
 - `Ticket.qrCode` tiene `@unique` en Prisma
 - `SystemConfig.key` tiene `@unique` en Prisma
 
-**Somnus**: Incluye todas las constraints únicas explícitamente:
+**Nocturna**: Incluye todas las constraints únicas explícitamente:
 - ✅ `User_email_key` UNIQUE (email)
 - ✅ `Ticket_ticketNumber_key` UNIQUE (ticketNumber)
 - ✅ `Ticket_qrCode_key` UNIQUE (qrCode)
 - ✅ `SystemConfig_key_key` UNIQUE (key)
 
-**Conclusión**: El script de Somnus está correcto y completo.
+**Conclusión**: El script de Nocturna está correcto y completo.
 
 ---
 
@@ -60,14 +60,14 @@ updatedAt TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
 
 **Boletera-Regia**: No especifica `ON DELETE` (usa defaults de PostgreSQL)
 
-**Somnus**: Especifica explícitamente según Prisma:
+**Nocturna**: Especifica explícitamente según Prisma:
 - `TicketType -> Event`: `ON DELETE CASCADE` ✅
 - `Ticket -> Sale`: `ON DELETE CASCADE` ✅
 - `Sale -> User`: `ON DELETE SET NULL` ✅
 - `AuditLog -> User`: `ON DELETE SET NULL` ✅
 - Resto: `ON DELETE RESTRICT` (default)
 
-**Conclusión**: El script de Somnus sigue las especificaciones de Prisma, que son más explícitas y seguras.
+**Conclusión**: El script de Nocturna sigue las especificaciones de Prisma, que son más explícitas y seguras.
 
 ---
 
@@ -75,7 +75,7 @@ updatedAt TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
 
 **Boletera-Regia**: No muestra índices en el extracto
 
-**Somnus**: Incluye todos los índices según Prisma:
+**Nocturna**: Incluye todos los índices según Prisma:
 - ✅ User: email, role, emailVerified
 - ✅ Event: eventDate, isActive
 - ✅ TicketType: eventId, category, isActive
@@ -86,7 +86,7 @@ updatedAt TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
 - ✅ AuditLog: userId, action, createdAt, (entityType, entityId)
 - ✅ SystemConfig: key
 
-**Conclusión**: El script de Somnus incluye todos los índices necesarios para optimización.
+**Conclusión**: El script de Nocturna incluye todos los índices necesarios para optimización.
 
 ---
 
@@ -94,11 +94,11 @@ updatedAt TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
 
 **Boletera-Regia**: No muestra triggers
 
-**Somnus**: Incluye triggers automáticos para mantener `updatedAt` actualizado:
+**Nocturna**: Incluye triggers automáticos para mantener `updatedAt` actualizado:
 - ✅ Función `update_updated_at_column()`
 - ✅ Triggers en todas las tablas con `updatedAt`
 
-**Conclusión**: El script de Somnus es más completo y automático.
+**Conclusión**: El script de Nocturna es más completo y automático.
 
 ---
 
@@ -106,7 +106,7 @@ updatedAt TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
 
 ### Campos por Tabla - Comparación
 
-| Tabla | Boletera-Regia | Somnus | Estado |
+| Tabla | Boletera-Regia | Nocturna | Estado |
 |-------|----------------|--------|--------|
 | User | ✅ Completo | ✅ Completo | ✅ Igual |
 | Event | ✅ Completo | ✅ Completo | ✅ Igual |
@@ -122,15 +122,15 @@ updatedAt TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
 
 ## 🎯 Conclusión
 
-El script SQL de Somnus está **CORRECTO y COMPLETO**. 
+El script SQL de Nocturna está **CORRECTO y COMPLETO**. 
 
 **Diferencias encontradas son:**
-1. ✅ **Mejoras**: El script de Somnus incluye índices y triggers que optimizan la base de datos
+1. ✅ **Mejoras**: El script de Nocturna incluye índices y triggers que optimizan la base de datos
 2. ✅ **Compatibilidad**: Ambos schemas son funcionalmente idénticos
-3. ✅ **Completitud**: El script de Somnus sigue exactamente el schema de Prisma
+3. ✅ **Completitud**: El script de Nocturna sigue exactamente el schema de Prisma
 
 **Recomendación**: 
-- ✅ Usar el script de Somnus tal como está
+- ✅ Usar el script de Nocturna tal como está
 - ✅ Es más completo que el extracto de boletera-regia mostrado
 - ✅ Sigue las mejores prácticas de Prisma
 
@@ -144,7 +144,7 @@ El extracto de boletera-regia parece ser una exportación simplificada que:
 - No muestra triggers (pero pueden existir)
 - Usa tipos de datos ligeramente diferentes pero compatibles
 
-El script de Somnus es más explícito y completo, lo cual es mejor para:
+El script de Nocturna es más explícito y completo, lo cual es mejor para:
 - ✅ Mantenibilidad
 - ✅ Documentación
 - ✅ Debugging

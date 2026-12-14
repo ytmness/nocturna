@@ -1,14 +1,14 @@
-# App Android Somnus — Capacitor
+# App Android Nocturna — Capacitor
 
-La app es un shell de Capacitor que carga `https://somnus.live`, igual que iOS
+La app es un shell de Capacitor que carga `https://nocturna.live`, igual que iOS
 (`docs/IOS_APP_SETUP.md`). El sitio sigue en el VPS; Android solo empaqueta el WebView.
 
 Identificadores previstos:
 
 | Qué | Valor |
 | --- | --- |
-| Application ID | `live.somnus.app` |
-| Dominio | `https://somnus.live` |
+| Application ID | `live.nocturna.app` |
+| Dominio | `https://nocturna.live` |
 
 La carpeta `android/` **no se versiona** (igual que `ios/`). Se genera en CI o local.
 
@@ -29,7 +29,7 @@ evitar churn del lockfile. Al añadir Android, instálalo:
 npm install @capacitor/android@^8.5.0
 ```
 
-`capacitor.config.ts` ya apunta `server.url` a `https://somnus.live`.
+`capacitor.config.ts` ya apunta `server.url` a `https://nocturna.live`.
 
 ## 2. Google Pay / Stripe
 

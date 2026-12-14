@@ -68,7 +68,7 @@ export default function PagoEstadoContent() {
 
   if (error) {
     return (
-      <div className="min-h-screen somnus-bg-main flex items-center justify-center p-4">
+      <div className="min-h-screen nocturna-bg-main flex items-center justify-center p-4">
         <div className="text-center max-w-md">
           <h1 className="text-2xl font-bold text-white mb-4">{error}</h1>
           <Link href="/" className="text-white/70 hover:text-white underline">
@@ -80,7 +80,7 @@ export default function PagoEstadoContent() {
   }
 
   return (
-    <div className="min-h-screen somnus-bg-main flex items-center justify-center p-4">
+    <div className="min-h-screen nocturna-bg-main flex items-center justify-center p-4">
       <div className="text-center max-w-md">
         <div className="w-16 h-16 border-2 border-white/30 border-t-white rounded-full animate-spin mx-auto mb-4" />
         <h1 className="text-xl font-bold text-white mb-2">Verificando pago...</h1>

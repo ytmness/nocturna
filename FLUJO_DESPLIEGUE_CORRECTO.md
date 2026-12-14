@@ -8,16 +8,16 @@ cd c:\Users\sergi\Desktop\boletera-main\boletera-main
 git add .
 git commit -m "Descripción de cambios"
 git push origin main
-git push somnus main
+git push nocturna main
 ```
 
 ### 2. En el servidor - Bajar cambios y rebuild
 ```bash
-cd /var/www/somnus
+cd /var/www/nocturna
 git pull origin main
 rm -rf .next
 npm run build
-pm2 restart somnus --update-env
+pm2 restart nocturna --update-env
 ```
 
 ## Resumen del flujo completo:
@@ -32,7 +32,7 @@ pm2 restart somnus --update-env
 ## Comando todo-en-uno para servidor:
 
 ```bash
-cd /var/www/somnus && git pull origin main && rm -rf .next && npm run build && pm2 restart somnus --update-env
+cd /var/www/nocturna && git pull origin main && rm -rf .next && npm run build && pm2 restart nocturna --update-env
 ```
 
 ## Importante:

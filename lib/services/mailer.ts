@@ -27,8 +27,8 @@ export function resolveFromAddress(): string {
     extractEmailAddress(emailFrom) ||
     process.env.SMTP_FROM_EMAIL?.trim() ||
     process.env.SMTP_USER?.trim() ||
-    "tickets@somnus.live";
-  return `Somnus <${email}>`;
+    "tickets@nocturna.live";
+  return `Nocturna <${email}>`;
 }
 
 function logSimulated(options: MailOptions, reason: string) {

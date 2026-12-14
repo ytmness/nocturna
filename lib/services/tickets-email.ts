@@ -1,6 +1,6 @@
 import { generateQRPayload, generateQRCode } from "@/lib/services/qr-generator";
 import { sendMailOrThrow } from "@/lib/services/mailer";
-import { wrapSomnusEmail, SOMNUS_SUPPORT_EMAIL } from "@/lib/services/email-brand";
+import { wrapNocturnaEmail, NOCTURNA_SUPPORT_EMAIL } from "@/lib/services/email-brand";
 import { formatEventCalendarDate } from "@/lib/utils";
 import type { Ticket } from "@prisma/client";
 
@@ -90,7 +90,7 @@ export async function sendTicketsReceiptEmail(params: {
               ${ticketLine}
             </div>
             <div style="margin-top:12px;background:#FFFFFF;border-radius:8px;padding:12px;text-align:center;">
-              <img src="${qrDataUrl}" alt="QR Somnus" width="160" height="160" style="width:160px;height:160px;display:block;margin:0 auto;border:0;" />
+              <img src="${qrDataUrl}" alt="QR Nocturna" width="160" height="160" style="width:160px;height:160px;display:block;margin:0 auto;border:0;" />
               <div style="margin-top:8px;font-family:Arial,Helvetica,sans-serif;color:#121212;font-weight:700;font-size:11px;letter-spacing:0.06em;">
                 ${safeText(t.ticketNumber)}
               </div>
@@ -158,25 +158,25 @@ export async function sendTicketsReceiptEmail(params: {
     </table>
   `;
 
-  const html = wrapSomnusEmail({
+  const html = wrapNocturnaEmail({
     appUrl,
-    preheader: `Tus boletos Somnus para ${eventName || "el evento"}`,
+    preheader: `Tus boletos Nocturna para ${eventName || "el evento"}`,
     heading: `Listo, ${safeText(buyerName)}.`,
     subheading: "Guarda este correo. El QR es tu acceso al evento.",
     bodyHtml,
     cta: { href: `${appUrl.replace(/\/$/, "")}/mis-boletos`, label: "Ver mis boletos" },
-    footerNote: `Muestra el QR en la entrada. Si necesitas ayuda, escribe a ${SOMNUS_SUPPORT_EMAIL}.`,
+    footerNote: `Muestra el QR en la entrada. Si necesitas ayuda, escribe a ${NOCTURNA_SUPPORT_EMAIL}.`,
   });
 
-  const text = `SOMNUS
+  const text = `NOCTURNA
 Tus boletos para ${eventName || "el evento"}.
 Total: ${mxnFormat(total)}.
 Abre tus boletos en ${appUrl.replace(/\/$/, "")}/mis-boletos
-Ayuda: ${SOMNUS_SUPPORT_EMAIL}`;
+Ayuda: ${NOCTURNA_SUPPORT_EMAIL}`;
 
   await sendMailOrThrow({
     to: buyerEmail,
-    subject: `Tus boletos Somnus · ${eventName || "Recibo"}`,
+    subject: `Tus boletos Nocturna · ${eventName || "Recibo"}`,
     text,
     html,
   });

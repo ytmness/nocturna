@@ -1,4 +1,4 @@
-> **Obsoleto:** Somnus ya no usa Supabase. Ver [MIGRATION_OWN_STACK.md](./MIGRATION_OWN_STACK.md) y [MIGRATE_DB_OWN_SERVER.md](./MIGRATE_DB_OWN_SERVER.md).
+> **Obsoleto:** Nocturna ya no usa Supabase. Ver [MIGRATION_OWN_STACK.md](./MIGRATION_OWN_STACK.md) y [MIGRATE_DB_OWN_SERVER.md](./MIGRATE_DB_OWN_SERVER.md).
 
 ---
 

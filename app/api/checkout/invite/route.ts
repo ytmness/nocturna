@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db/prisma";
 import { getSession } from "@/lib/auth/session";
 import { calculateSaleAmounts } from "@/lib/payments/commissions";
-import { isStripeEnabled } from "@/lib/payments/config";
+import { isOnlinePaymentsEnabled, getPaymentsProvider } from "@/lib/payments/config";
 import { ticketTableLabel } from "@/lib/table-invite";
 import { ticketTypeInclude } from "@/lib/ticket-type-persist";
 import {
@@ -60,7 +60,7 @@ async function uniqueInviteToken(): Promise<string> {
  */
 export async function POST(request: NextRequest) {
   try {
-    if (!isStripeEnabled()) {
+    if (!isOnlinePaymentsEnabled()) {
       return NextResponse.json(
         { error: "El pago con tarjeta no está disponible. Contacta al administrador." },
         { status: 503 }
@@ -515,7 +515,7 @@ export async function POST(request: NextRequest) {
             total,
             platformFeeAmount: amounts.platformFeePesos,
             organizerNetAmount: amounts.organizerNetPesos,
-            paymentProvider: "stripe",
+            paymentProvider: getPaymentsProvider() === "codi" ? "pey" : "stripe",
             buyerName: buyerName.trim(),
             buyerEmail: buyerEmail.trim(),
             buyerPhone: buyerPhone?.trim() || null,

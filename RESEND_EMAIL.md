@@ -30,9 +30,9 @@ Por defecto Resend usa `onboarding@resend.dev`, que en el plan gratis **solo pue
 Para enviar a cualquier usuario:
 
 1. En Resend Dashboard → **Domains** → **Add Domain**
-2. Añade `somnus.live` (o tu dominio)
+2. Añade `nocturna.live` (o tu dominio)
 3. Configura los registros DNS que te indique
 4. Una vez verificado, añade al `.env`:
    ```
-   RESEND_FROM=Somnus <noreply@somnus.live>
+   RESEND_FROM=Nocturna <noreply@nocturna.live>
    ```

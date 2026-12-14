@@ -21,13 +21,18 @@ interface OrganizationOption {
 }
 
 interface OrganizerEventsManagerProps {
-  stripeReady: boolean;
+  /** Listo para publicar (Stripe o CoDi ACTIVE). Los borradores en CoDi no lo exigen. */
+  paymentsReady: boolean;
+  paymentsProvider: "codi" | "stripe";
+  publishBlocked?: boolean;
   organizations: OrganizationOption[];
   onRefreshOrgs: () => void;
 }
 
 export function OrganizerEventsManager({
-  stripeReady,
+  paymentsReady,
+  paymentsProvider,
+  publishBlocked = false,
   organizations,
   onRefreshOrgs,
 }: OrganizerEventsManagerProps) {
@@ -60,31 +65,47 @@ export function OrganizerEventsManager({
         credentials: "include",
         body: JSON.stringify({ isActive: !current }),
       });
-      if (!res.ok) throw new Error("Error al actualizar");
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json.error || "Error al actualizar");
       toast.success(current ? "Evento despublicado" : "Evento publicado");
       void loadEvents();
-    } catch {
-      toast.error("Error al actualizar evento");
+    } catch (err) {
+      toast.error(
+        err instanceof Error ? err.message : "Error al actualizar evento"
+      );
     }
   };
 
-  const canCreate = stripeReady && organizations.length > 0;
+  const isCodi = paymentsProvider === "codi";
+  // En CoDi se pueden crear borradores sin CLABE ACTIVE; en Stripe se mantiene el gate histórico.
+  const canCreate =
+    organizations.length > 0 && (isCodi || paymentsReady);
 
   const handleCreateClick = () => {
-    if (!stripeReady) {
+    if (organizations.length === 0) {
+      toast.error("Crea al menos una organización antes de crear eventos");
+      onRefreshOrgs();
+      return;
+    }
+    if (!isCodi && !paymentsReady) {
       toast.error("Conecta tu cuenta de Stripe antes de crear eventos");
       return;
     }
-    if (organizations.length === 0) {
-      toast.error("Crea al menos una organización antes de publicar eventos");
-      onRefreshOrgs();
-      return;
+    if (isCodi && !paymentsReady) {
+      toast.message(
+        "Puedes guardar el evento como borrador. Para publicarlo, registra tu CLABE CoDi y espera a que quede activa."
+      );
+    }
+    if (isCodi && publishBlocked) {
+      toast.message(
+        "Tienes comisión pendiente. Puedes crear borradores, pero no publicar hasta liquidarla."
+      );
     }
     setShowForm(true);
   };
 
   return (
-    <section className="somnus-card p-6 space-y-4">
+    <section className="nocturna-card p-6 space-y-4">
       <div className="flex items-center justify-between gap-4">
         <h2 className="text-xl font-semibold">Mis eventos</h2>
         <button
@@ -98,17 +119,31 @@ export function OrganizerEventsManager({
           }`}
         >
           <Plus className="w-4 h-4" aria-hidden />
-          Create event
+          Crear evento
         </button>
       </div>
 
-      {!stripeReady && (
+      {isCodi && !paymentsReady && (
         <div className="rounded-lg bg-amber-500/10 border border-amber-500/30 p-4 text-sm text-amber-200">
-          Conecta Stripe arriba para poder publicar eventos y recibir pagos.
+          Registra tu CLABE CoDi abajo para poder publicar y cobrar. Mientras
+          Banxico la activa (hasta 5 días hábiles) sí puedes armar borradores.
         </div>
       )}
 
-      {stripeReady && organizations.length === 0 && (
+      {!isCodi && !paymentsReady && (
+        <div className="rounded-lg bg-amber-500/10 border border-amber-500/30 p-4 text-sm text-amber-200">
+          Conecta Stripe abajo para poder crear y publicar eventos de pago.
+        </div>
+      )}
+
+      {isCodi && publishBlocked && (
+        <div className="rounded-lg bg-amber-500/10 border border-amber-500/30 p-4 text-sm text-amber-200">
+          Tienes comisión pendiente de un evento cerrado. Líquidala con CoDi en
+          el panel de abajo antes de publicar otro evento.
+        </div>
+      )}
+
+      {paymentsReady && organizations.length === 0 && (
         <div className="rounded-lg bg-amber-500/10 border border-amber-500/30 p-4 text-sm text-amber-200">
           Crea una organización arriba para poder publicar eventos bajo tu marca.
         </div>
@@ -117,7 +152,7 @@ export function OrganizerEventsManager({
       {loading ? (
         <p className="text-white/50 text-sm">Cargando eventos...</p>
       ) : events.length === 0 ? (
-        <p className="text-white/50 text-sm">No tienes eventos publicados aún.</p>
+        <p className="text-white/50 text-sm">Aún no tienes eventos.</p>
       ) : (
         <div className="space-y-2">
           {events.map((ev) => (
@@ -137,8 +172,8 @@ export function OrganizerEventsManager({
                   type="button"
                   onClick={() => setEditingEventId(ev.id)}
                   className="p-2 text-white/60 hover:text-white"
-                  title="Edit event"
-                  aria-label={`Edit ${ev.name}`}
+                  title="Editar evento"
+                  aria-label={`Editar ${ev.name}`}
                 >
                   <Pencil className="w-4 h-4" aria-hidden />
                 </button>

@@ -15,7 +15,7 @@ interface NavbarProps {
  * Navbar estilo mockup - Fondo oscuro con blur
  */
 export function NavbarMockup({
-  logoUrl = "/assets/SOMNUS LOGO BLANCO.png",
+  logoUrl = "/assets/nocturna-logo.png",
   cartItemsCount = 0,
   onCartClick,
 }: NavbarProps) {
@@ -36,9 +36,9 @@ export function NavbarMockup({
           <Link href="/" className="flex-shrink-0 hover:opacity-80 transition-opacity">
             <Image
               src={logoUrl}
-              alt="Somnus"
-              width={100}
-              height={50}
+              alt="Nocturna"
+              width={984}
+              height={177}
               className="h-10 md:h-12 w-auto"
               priority
             />
@@ -156,14 +156,14 @@ interface FooterProps {
 }
 
 export function FooterMockup({
-  logoUrl = "/assets/SOMNUS LOGO BLANCO.png",
+  logoUrl = "/assets/nocturna-logo.png",
 }: FooterProps) {
   const currentYear = new Date().getFullYear();
 
   const footerSections = {
     about: {
       title: "Sobre Nosotros",
-      content: "Somnus es tu plataforma de confianza para eventos en vivo. Ofrecemos una experiencia única de compra de boletos.",
+      content: "Nocturna es tu plataforma de confianza para eventos en vivo. Ofrecemos una experiencia única de compra de boletos.",
     },
     quickLinks: [
       { label: "Eventos", href: "/#eventos" },
@@ -175,7 +175,7 @@ export function FooterMockup({
     ],
     contact: {
       title: "Contacto",
-      email: "contacto@somnus.com",
+      email: "contacto@nocturna.com",
       phone: "+52 (81) 1234-5678",
       hours: "Lunes a Viernes: 9:00 AM - 8:00 PM",
     },
@@ -190,9 +190,9 @@ export function FooterMockup({
           <div className="lg:col-span-2">
             <Image
               src={logoUrl}
-              alt="Somnus"
-              width={120}
-              height={60}
+              alt="Nocturna"
+              width={984}
+              height={177}
               className="mb-6 opacity-90"
             />
             <p className="brand-text-body text-sm leading-relaxed max-w-md">
@@ -246,7 +246,7 @@ export function FooterMockup({
           <div className="flex flex-col items-center gap-4">
             {/* Copyright */}
             <p className="brand-footer-text text-center">
-              © {currentYear} Somnus. Todos los derechos reservados.
+              © {currentYear} Nocturna. Todos los derechos reservados.
             </p>
           </div>
         </div>

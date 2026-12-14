@@ -80,7 +80,7 @@ export function TableGroupPriceFields({
                       minGuests: parseInt(e.target.value, 10) || 1,
                     })
                   }
-                  className="somnus-input !py-2 text-sm"
+                  className="nocturna-input !py-2 text-sm"
                 />
               </div>
               <div>
@@ -96,7 +96,7 @@ export function TableGroupPriceFields({
                       maxGuests: parseInt(e.target.value, 10) || row.minGuests,
                     })
                   }
-                  className="somnus-input !py-2 text-sm"
+                  className="nocturna-input !py-2 text-sm"
                 />
               </div>
               <div>
@@ -111,7 +111,7 @@ export function TableGroupPriceFields({
                   onChange={(e) =>
                     update(index, { price: parseFloat(e.target.value) || 0 })
                   }
-                  className="somnus-input !py-2 text-sm"
+                  className="nocturna-input !py-2 text-sm"
                 />
               </div>
               <button

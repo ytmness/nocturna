@@ -9,7 +9,7 @@ import {
   useState,
 } from "react";
 
-const STORAGE_KEY = "somnus-carousel-poster-v3";
+const STORAGE_KEY = "nocturna-carousel-poster-v3";
 
 export type CarouselPosterSettings = {
   slideWidth: number;

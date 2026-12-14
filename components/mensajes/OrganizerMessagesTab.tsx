@@ -64,7 +64,7 @@ export function OrganizerMessagesTab({
   }
 
   return (
-    <section className="somnus-card overflow-hidden">
+    <section className="nocturna-card overflow-hidden">
       <div className="p-4 border-b border-white/10">
         <h2 className="text-xl font-semibold mb-3">Mensajes</h2>
         {organizations.length > 1 && (

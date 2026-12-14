@@ -3,7 +3,10 @@ import { randomUUID } from "crypto";
 import { prisma } from "@/lib/db/prisma";
 import { getSession, hasRole } from "@/lib/auth/session";
 import { updateEventSchema } from "@/lib/validations/schemas";
-import { userOwnsEvent } from "@/lib/auth/event-access";
+import {
+  userOwnsEvent,
+  assertOrganizerCanPublishEvents,
+} from "@/lib/auth/event-access";
 import { hashTicketPassword, optionalDate } from "@/lib/ticket-access";
 import {
   mapTicketTypeCreateData,
@@ -69,6 +72,11 @@ export async function GET(
       return NextResponse.json({ error: "Evento no encontrado" }, { status: 404 });
     }
 
+    const { getEventBuyerFeeConfig } = await import(
+      "@/lib/payments/commissions"
+    );
+    const buyerFee = await getEventBuyerFeeConfig(params.id);
+
     const sanitized = {
       ...event,
       ticketTypes: event.ticketTypes.map((tt) => {
@@ -81,6 +89,7 @@ export async function GET(
           passwordHash: undefined,
         };
       }),
+      buyerFee,
     };
 
     return NextResponse.json({ success: true, data: sanitized });
@@ -240,6 +249,18 @@ export async function PATCH(
       currentStatus: existingMeta?.status,
     });
     if (statusActive) {
+      if (
+        statusActive.status === "PUBLISHED" &&
+        existingMeta?.status !== "PUBLISHED"
+      ) {
+        const publishGate = await assertOrganizerCanPublishEvents(user!.id);
+        if (!publishGate.ok) {
+          return NextResponse.json(
+            { error: publishGate.message, code: publishGate.code },
+            { status: 403 }
+          );
+        }
+      }
       if (eventData.status !== undefined) updateData.status = statusActive.status;
       if (statusActive.status === "DRAFT") {
         updateData.isActive = false;

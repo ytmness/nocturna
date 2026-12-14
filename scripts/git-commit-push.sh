@@ -1,5 +1,5 @@
 #!/bin/bash
-cd /var/www/somnus
+cd /var/www/nocturna
 git commit -F - <<'EOF'
 Stripe Connect marketplace, auth fixes y UX comprador primero
 

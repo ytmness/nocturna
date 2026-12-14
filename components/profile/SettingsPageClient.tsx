@@ -119,7 +119,7 @@ export function SettingsPageClient() {
   return (
     <div className="min-h-screen bg-[#050505] text-white">
       <SiteHeader eventsHref="/" />
-      <main className="mx-auto w-full max-w-xl px-4 sm:px-6 somnus-page-under-header pb-24">
+      <main className="mx-auto w-full max-w-xl px-4 sm:px-6 nocturna-page-under-header pb-24">
         <h1 className="text-center text-sm font-semibold uppercase tracking-[0.25em] mb-10">
           Settings
         </h1>
@@ -331,7 +331,7 @@ export function SettingsPageClient() {
 
               {editField === "name" && (
                 <input
-                  className="somnus-input w-full"
+                  className="nocturna-input w-full"
                   value={draftName}
                   onChange={(e) => setDraftName(e.target.value)}
                   autoFocus
@@ -339,7 +339,7 @@ export function SettingsPageClient() {
               )}
               {editField === "bio" && (
                 <textarea
-                  className="somnus-input w-full min-h-[7rem] resize-y"
+                  className="nocturna-input w-full min-h-[7rem] resize-y"
                   value={draftBio}
                   maxLength={500}
                   onChange={(e) => setDraftBio(e.target.value)}
@@ -352,7 +352,7 @@ export function SettingsPageClient() {
                     @
                   </span>
                   <input
-                    className="somnus-input w-full !pl-8"
+                    className="nocturna-input w-full !pl-8"
                     value={draftIg}
                     onChange={(e) => setDraftIg(e.target.value)}
                     placeholder="username"
@@ -362,7 +362,7 @@ export function SettingsPageClient() {
               )}
               {editField === "phone" && (
                 <input
-                  className="somnus-input w-full"
+                  className="nocturna-input w-full"
                   value={draftPhone}
                   onChange={(e) => setDraftPhone(e.target.value)}
                   placeholder="+52…"
@@ -415,7 +415,7 @@ export function SettingsPageClient() {
                       void patch({ phone: draftPhone || null });
                     if (editField === "sms") void patch({ smsOptIn: draftSms });
                   }}
-                  className="somnus-btn inline-flex items-center gap-2 px-4 py-2 text-xs uppercase tracking-wider"
+                  className="nocturna-btn inline-flex items-center gap-2 px-4 py-2 text-xs uppercase tracking-wider"
                 >
                   {saving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   Save

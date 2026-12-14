@@ -3,18 +3,24 @@
 import { ShoppingBag, Trash2, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCart } from "./CartContext";
-import { calculateServiceFee } from "@/lib/utils";
+import { calculateBuyerFeeBreakdown } from "@/lib/payments/fee-math";
+import { useBuyerFee } from "@/hooks/useBuyerFee";
 
 export function HeaderCartDrawer() {
   const router = useRouter();
   const { items, isOpen, closeCart, removeItem, clearCart, itemCount } =
     useCart();
+  const { config } = useBuyerFee();
 
   if (!isOpen) return null;
 
   const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  const { totalCommission } = calculateServiceFee(subtotal);
-  const total = subtotal + totalCommission;
+  const { serviceFeePesos: totalCommission, totalPesos: total } =
+    calculateBuyerFeeBreakdown(subtotal, {
+      provider: config.provider,
+      rule: null,
+      defaultPlatformFeePct: config.defaultPlatformFeePct,
+    });
   const primaryEventId = items[0]?.eventId;
 
   const handleCheckout = () => {
@@ -44,7 +50,7 @@ export function HeaderCartDrawer() {
       <button
         type="button"
         className="absolute inset-0 bg-black/60"
-        aria-label="Close cart"
+        aria-label="Cerrar carrito"
         onClick={closeCart}
       />
       <div
@@ -60,14 +66,14 @@ export function HeaderCartDrawer() {
               id="header-cart-title"
               className="text-white font-semibold uppercase tracking-wider text-sm"
             >
-              Cart{itemCount > 0 ? ` (${itemCount})` : ""}
+              Carrito{itemCount > 0 ? ` (${itemCount})` : ""}
             </h2>
           </div>
           <button
             type="button"
             onClick={closeCart}
-            className="somnus-nav-link p-2 text-white/70 hover:text-white"
-            aria-label="Close cart"
+            className="nocturna-nav-link p-2 text-white/70 hover:text-white"
+            aria-label="Cerrar carrito"
           >
             <X className="w-5 h-5" aria-hidden />
           </button>
@@ -80,9 +86,9 @@ export function HeaderCartDrawer() {
                 className="w-12 h-12 text-white/20 mx-auto mb-4"
                 aria-hidden
               />
-              <p className="text-white/70 mb-2">Your cart is empty</p>
+              <p className="text-white/70 mb-2">Tu carrito está vacío</p>
               <p className="text-white/45 text-sm mb-6">
-                Pick tickets from an upcoming event
+                Elige boletos de un evento próximo
               </p>
               <button
                 type="button"
@@ -90,9 +96,9 @@ export function HeaderCartDrawer() {
                   closeCart();
                   router.push("/#eventos");
                 }}
-                className="somnus-btn px-6 py-3 text-sm"
+                className="nocturna-btn px-6 py-3 text-sm"
               >
-                View events
+                Ver eventos
               </button>
             </div>
           ) : (
@@ -109,18 +115,20 @@ export function HeaderCartDrawer() {
                       </p>
                       <p className="text-white/55 text-sm">{item.date}</p>
                       <p className="text-white/70 text-sm mt-1">
-                        {item.section} · Qty {item.quantity}
+                        {item.section} · Cant. {item.quantity}
                       </p>
                     </div>
                     <div className="flex flex-col items-end gap-2 shrink-0">
                       <p className="text-[#7BA3E8] font-medium tabular-nums">
-                        ${(item.price * item.quantity).toLocaleString()} MXN
+                        $
+                        {(item.price * item.quantity).toLocaleString("es-MX")}{" "}
+                        MXN
                       </p>
                       <button
                         type="button"
                         onClick={() => removeItem(index)}
-                        className="somnus-nav-link p-1.5 text-white/45 hover:text-red-400"
-                        aria-label={`Remove ${item.section}`}
+                        className="nocturna-nav-link p-1.5 text-white/45 hover:text-red-400"
+                        aria-label={`Quitar ${item.section}`}
                       >
                         <Trash2 className="w-4 h-4" aria-hidden />
                       </button>
@@ -133,18 +141,18 @@ export function HeaderCartDrawer() {
         </div>
 
         {items.length > 0 && (
-          <div className="somnus-safe-bottom sticky bottom-0 bg-[#0A0A0A]/95 backdrop-blur-md border-t border-white/10 p-5 space-y-3">
+          <div className="nocturna-safe-bottom sticky bottom-0 bg-[#0A0A0A]/95 backdrop-blur-md border-t border-white/10 p-5 space-y-3">
             <div className="flex justify-between text-white/60 text-sm">
               <span>Subtotal</span>
               <span className="tabular-nums">
-                ${subtotal.toLocaleString()} MXN
+                ${subtotal.toLocaleString("es-MX")} MXN
               </span>
             </div>
             <div className="flex justify-between text-white/70 text-sm">
-              <span>Service fee</span>
+              <span>Cargo por servicio</span>
               <span className="tabular-nums">
                 $
-                {totalCommission.toLocaleString(undefined, {
+                {totalCommission.toLocaleString("es-MX", {
                   minimumFractionDigits: 2,
                   maximumFractionDigits: 2,
                 })}{" "}
@@ -155,7 +163,7 @@ export function HeaderCartDrawer() {
               <span>Total</span>
               <span className="tabular-nums text-[#7BA3E8]">
                 $
-                {total.toLocaleString(undefined, {
+                {total.toLocaleString("es-MX", {
                   minimumFractionDigits: 2,
                   maximumFractionDigits: 2,
                 })}{" "}
@@ -165,16 +173,16 @@ export function HeaderCartDrawer() {
             <button
               type="button"
               onClick={handleCheckout}
-              className="somnus-btn w-full py-3.5"
+              className="nocturna-btn w-full py-3.5"
             >
-              Continue to checkout
+              Continuar al pago
             </button>
             <button
               type="button"
               onClick={clearCart}
-              className="somnus-nav-link w-full text-center text-xs uppercase tracking-wider text-white/45 hover:text-white py-2"
+              className="nocturna-nav-link w-full text-center text-xs uppercase tracking-wider text-white/45 hover:text-white py-2"
             >
-              Clear cart
+              Vaciar carrito
             </button>
           </div>
         )}

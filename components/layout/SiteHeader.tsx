@@ -31,24 +31,24 @@ type NavItem = {
 };
 
 const navLinkClass =
-  "somnus-nav-link text-white/80 text-xs sm:text-sm font-medium uppercase tracking-wider hover:text-white";
+  "nocturna-nav-link text-white/80 text-xs sm:text-sm font-medium uppercase tracking-wider hover:text-white";
 
 function buildNavItems(
   user: SessionUser | null,
   eventsHref: string
 ): NavItem[] {
   const items: NavItem[] = [
-    { href: eventsHref, label: "Events" },
+    { href: eventsHref, label: "Eventos" },
     { href: "/explorar", label: "Explorar" },
-    { href: "/galeria", label: "Gallery" },
+    { href: "/galeria", label: "Galería" },
   ];
 
   if (user?.role === "ADMIN") {
     items.push(
       { href: "/organizaciones", label: "Orgs" },
       { href: "/feed", label: "Feed" },
-      { href: "/mensajes", label: "Messages" },
-      { href: "/organizador", label: "Publish events" },
+      { href: "/mensajes", label: "Mensajes" },
+      { href: "/organizador", label: "Publicar eventos" },
       { href: "/admin", label: "Admin" }
     );
   }
@@ -58,11 +58,11 @@ function buildNavItems(
     user?.role === "ADMIN" ||
     user?.staffRoles?.includes("ACCESOS")
   ) {
-    items.push({ href: "/accesos", label: "Access" });
+    items.push({ href: "/accesos", label: "Accesos" });
   }
 
   if (user?.staffRoles?.includes("VENDEDOR")) {
-    items.push({ href: "/vendedor", label: "Seller" });
+    items.push({ href: "/vendedor", label: "Vendedor" });
   }
 
   if (user?.staffRoles?.includes("SUPERVISOR")) {
@@ -81,7 +81,7 @@ export function SiteHeader({ onUserChange, eventsHref = "#eventos" }: SiteHeader
   const cart = useCartOptional();
   const [user, setUser] = useState<SessionUser | null>(null);
   const [loading, setLoading] = useState(true);
-  const [profileOpen, setProfileOpen] = useState(false);
+  const [profileOpen, setPerfilOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const profileRef = useRef<HTMLDivElement>(null);
   const onUserChangeRef = useRef(onUserChange);
@@ -109,11 +109,11 @@ export function SiteHeader({ onUserChange, eventsHref = "#eventos" }: SiteHeader
     if (!profileOpen) return;
     const onPointerDown = (e: MouseEvent) => {
       if (!profileRef.current?.contains(e.target as Node)) {
-        setProfileOpen(false);
+        setPerfilOpen(false);
       }
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setProfileOpen(false);
+      if (e.key === "Escape") setPerfilOpen(false);
     };
     document.addEventListener("mousedown", onPointerDown);
     document.addEventListener("keydown", onKey);
@@ -138,7 +138,7 @@ export function SiteHeader({ onUserChange, eventsHref = "#eventos" }: SiteHeader
   }, [menuOpen]);
 
   const handleLogout = async () => {
-    setProfileOpen(false);
+    setPerfilOpen(false);
     setMenuOpen(false);
     try {
       await fetch("/api/auth/logout", { method: "POST", credentials: "include" });
@@ -147,7 +147,7 @@ export function SiteHeader({ onUserChange, eventsHref = "#eventos" }: SiteHeader
       toast.success("Signed out");
       window.location.href = "/";
     } catch {
-      toast.error("Could not sign out");
+      toast.error("No se pudo cerrar sesión");
     }
   };
 
@@ -177,15 +177,15 @@ export function SiteHeader({ onUserChange, eventsHref = "#eventos" }: SiteHeader
 
   return (
     <>
-      <header className="somnus-safe-header fixed top-0 left-0 right-0 z-30 px-4 sm:px-6 lg:px-12 flex items-center justify-between gap-3 bg-gradient-to-b from-[#0A0A0A]/95 via-[#0A0A0A]/70 to-transparent">
+      <header className="nocturna-safe-header fixed top-0 left-0 right-0 z-30 px-4 sm:px-6 lg:px-12 flex items-center justify-between gap-3 bg-gradient-to-b from-[#0A0A0A]/95 via-[#0A0A0A]/70 to-transparent">
         <button
           type="button"
           onClick={() => router.push("/")}
-          className="somnus-nav-link relative z-10 text-white/90 text-xs sm:text-sm font-medium uppercase tracking-wider hover:text-white shrink-0 leading-none py-2"
-          aria-label="SOMNUS home"
+          className="nocturna-nav-link relative z-10 text-white/90 text-xs sm:text-sm font-medium uppercase tracking-wider hover:text-white shrink-0 leading-none py-2"
+          aria-label="NOCTURNA home"
           translate="no"
         >
-          SOMNUS
+          NOCTURNA
         </button>
 
         <nav className="relative z-10 flex items-center gap-1.5 sm:gap-3 lg:gap-5 min-w-0 shrink" aria-label="Main">
@@ -199,7 +199,7 @@ export function SiteHeader({ onUserChange, eventsHref = "#eventos" }: SiteHeader
                 type="button"
                 onClick={() => cart.toggleCart()}
                 data-tour="client-cart"
-                className="somnus-nav-link relative p-2 text-white/80 hover:text-white"
+                className="nocturna-nav-link relative p-2 text-white/80 hover:text-white"
                 aria-label={
                   cartCount > 0 ? `Cart, ${cartCount} items` : "Cart"
                 }
@@ -224,12 +224,12 @@ export function SiteHeader({ onUserChange, eventsHref = "#eventos" }: SiteHeader
                 <div className="relative hidden sm:block" ref={profileRef}>
                   <button
                     type="button"
-                    onClick={() => setProfileOpen((v) => !v)}
+                    onClick={() => setPerfilOpen((v) => !v)}
                     data-tour="client-profile"
-                    className="somnus-nav-link inline-flex items-center gap-1 max-w-[9rem] sm:max-w-[12rem] px-2.5 py-1.5 text-white/90 text-xs sm:text-sm font-medium uppercase tracking-wider hover:text-white border border-white/25 rounded-full"
+                    className="nocturna-nav-link inline-flex items-center gap-1 max-w-[9rem] sm:max-w-[12rem] px-2.5 py-1.5 text-white/90 text-xs sm:text-sm font-medium uppercase tracking-wider hover:text-white border border-white/25 rounded-full"
                     aria-expanded={profileOpen}
                     aria-haspopup="menu"
-                    aria-label={`Profile menu for ${displayName}`}
+                    aria-label={`Perfil menu for ${displayName}`}
                   >
                     <span className="truncate">{displayName}</span>
                     <ChevronDown
@@ -248,15 +248,15 @@ export function SiteHeader({ onUserChange, eventsHref = "#eventos" }: SiteHeader
                         href="/perfil"
                         role="menuitem"
                         className="block px-4 py-2.5 text-xs uppercase tracking-wider text-white/80 hover:text-white hover:bg-white/5"
-                        onClick={() => setProfileOpen(false)}
+                        onClick={() => setPerfilOpen(false)}
                       >
-                        Profile
+                        Perfil
                       </Link>
                       <Link
                         href="/configuracion"
                         role="menuitem"
                         className="block px-4 py-2.5 text-xs uppercase tracking-wider text-white/80 hover:text-white hover:bg-white/5"
-                        onClick={() => setProfileOpen(false)}
+                        onClick={() => setPerfilOpen(false)}
                       >
                         Settings
                       </Link>
@@ -264,9 +264,9 @@ export function SiteHeader({ onUserChange, eventsHref = "#eventos" }: SiteHeader
                         href="/mis-boletos"
                         role="menuitem"
                         className="block px-4 py-2.5 text-xs uppercase tracking-wider text-white/80 hover:text-white hover:bg-white/5"
-                        onClick={() => setProfileOpen(false)}
+                        onClick={() => setPerfilOpen(false)}
                       >
-                        My tickets
+                        Mis boletos
                       </Link>
                       <button
                         type="button"
@@ -274,7 +274,7 @@ export function SiteHeader({ onUserChange, eventsHref = "#eventos" }: SiteHeader
                         onClick={handleLogout}
                         className="w-full text-left px-4 py-2.5 text-xs uppercase tracking-wider text-white/80 hover:text-white hover:bg-white/5"
                       >
-                        Sign out
+                        Cerrar sesión
                       </button>
                     </div>
                   )}
@@ -283,22 +283,22 @@ export function SiteHeader({ onUserChange, eventsHref = "#eventos" }: SiteHeader
                 <button
                   type="button"
                   onClick={() => router.push("/login")}
-                  className="somnus-nav-link hidden sm:inline text-white/90 text-xs sm:text-sm font-medium px-2 py-1 uppercase tracking-wider hover:text-white"
+                  className="nocturna-nav-link hidden sm:inline text-white/90 text-xs sm:text-sm font-medium px-2 py-1 uppercase tracking-wider hover:text-white"
                 >
-                  Sign in
+                  Iniciar sesión
                 </button>
               ))}
 
             <button
               type="button"
               onClick={() => {
-                setProfileOpen(false);
+                setPerfilOpen(false);
                 setMenuOpen((v) => !v);
               }}
               data-tour="client-menu"
-              className="somnus-nav-link lg:hidden p-2 text-white/85 hover:text-white"
+              className="nocturna-nav-link lg:hidden p-2 text-white/85 hover:text-white"
               aria-expanded={menuOpen}
-              aria-controls="somnus-mobile-nav"
+              aria-controls="nocturna-mobile-nav"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
             >
               {menuOpen ? (
@@ -313,7 +313,7 @@ export function SiteHeader({ onUserChange, eventsHref = "#eventos" }: SiteHeader
 
       {menuOpen && (
         <div
-          id="somnus-mobile-nav"
+          id="nocturna-mobile-nav"
           className="fixed inset-0 z-40 lg:hidden"
           role="dialog"
           aria-modal="true"
@@ -325,7 +325,7 @@ export function SiteHeader({ onUserChange, eventsHref = "#eventos" }: SiteHeader
             aria-label="Close menu"
             onClick={() => setMenuOpen(false)}
           />
-          <div className="somnus-mobile-nav-sheet absolute left-4 right-4 overflow-y-auto rounded-2xl border border-white/12 bg-[#0A0A0A]/92 backdrop-blur-xl shadow-[0_24px_80px_rgba(0,0,0,0.45)]">
+          <div className="nocturna-mobile-nav-sheet absolute left-4 right-4 overflow-y-auto rounded-2xl border border-white/12 bg-[#0A0A0A]/92 backdrop-blur-xl shadow-[0_24px_80px_rgba(0,0,0,0.45)]">
             <nav className="flex flex-col p-2" aria-label="Mobile">
               {navItems.map((item) => (
                 <div key={`${item.href}-${item.label}`}>
@@ -358,7 +358,7 @@ export function SiteHeader({ onUserChange, eventsHref = "#eventos" }: SiteHeader
                     className="block rounded-xl px-4 py-3.5 text-sm uppercase tracking-wider text-white/85 hover:text-white hover:bg-white/5"
                     onClick={() => setMenuOpen(false)}
                   >
-                    Profile
+                    Perfil
                   </Link>
                   <Link
                     href="/configuracion"
@@ -372,14 +372,14 @@ export function SiteHeader({ onUserChange, eventsHref = "#eventos" }: SiteHeader
                     className="block rounded-xl px-4 py-3.5 text-sm uppercase tracking-wider text-white/85 hover:text-white hover:bg-white/5"
                     onClick={() => setMenuOpen(false)}
                   >
-                    My tickets
+                    Mis boletos
                   </Link>
                   <button
                     type="button"
                     onClick={handleLogout}
                     className="w-full text-left rounded-xl px-4 py-3.5 text-sm uppercase tracking-wider text-white/85 hover:text-white hover:bg-white/5"
                   >
-                    Sign out
+                    Cerrar sesión
                   </button>
                 </>
               ) : (
@@ -389,7 +389,7 @@ export function SiteHeader({ onUserChange, eventsHref = "#eventos" }: SiteHeader
                     className="block rounded-xl px-4 py-3.5 text-sm uppercase tracking-wider text-white/85 hover:text-white hover:bg-white/5"
                     onClick={() => setMenuOpen(false)}
                   >
-                    Sign in
+                    Iniciar sesión
                   </Link>
                   <Link
                     href="/register"

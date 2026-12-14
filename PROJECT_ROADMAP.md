@@ -32,7 +32,7 @@
 ### UI Base
 - [x] Layout principal
 - [x] Providers (React Query)
-- [x] Homepage con diseño Somnus
+- [x] Homepage con diseño Nocturna
 - [x] Componentes UI básicos (Button)
 - [x] Estilos globales con variables CSS
 

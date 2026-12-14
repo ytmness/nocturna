@@ -5,7 +5,8 @@ import { useParams, useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { calculateServiceFee } from "@/lib/utils";
+import { calculateBuyerFeeBreakdown } from "@/lib/payments/fee-math";
+import { useBuyerFee } from "@/hooks/useBuyerFee";
 
 type LinkData = {
   token: string;
@@ -64,9 +65,15 @@ export default function PaymentLinkPage() {
       .finally(() => setLoading(false));
   }, [token]);
 
+  const { config } = useBuyerFee();
   const subtotal = data?.amountPesos ?? 0;
-  const { totalCommission } = calculateServiceFee(subtotal);
-  const total = subtotal + totalCommission;
+  const fee = calculateBuyerFeeBreakdown(subtotal, {
+    provider: config.provider,
+    rule: null,
+    defaultPlatformFeePct: config.defaultPlatformFeePct,
+  });
+  const totalCommission = fee.serviceFeePesos;
+  const total = fee.totalPesos;
 
   const pay = async () => {
     if (!sessionUser) {
@@ -108,9 +115,9 @@ export default function PaymentLinkPage() {
   };
 
   return (
-    <div className="min-h-screen somnus-events-bg">
+    <div className="min-h-screen nocturna-events-bg">
       <SiteHeader eventsHref="/" />
-      <main className="somnus-page-under-header pb-16 px-4 max-w-lg mx-auto">
+      <main className="nocturna-page-under-header pb-16 px-4 max-w-lg mx-auto">
         {loading ? (
           <p className="text-white/60">Cargando…</p>
         ) : !data ? (

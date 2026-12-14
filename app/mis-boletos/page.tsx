@@ -73,7 +73,7 @@ export default function MisBoletosPage() {
 
         if (!sessionData.user) {
           setAuthRequired(true);
-          toast.error("Sign in required");
+          toast.error("Debes iniciar sesión");
           router.push("/login");
           return;
         }
@@ -124,13 +124,13 @@ export default function MisBoletosPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen somnus-bg-main">
+      <div className="min-h-screen nocturna-bg-main">
         <SiteHeader eventsHref="/" onUserChange={handleUserChange} />
-        <main className="somnus-page-under-header w-full pb-8">
+        <main className="nocturna-page-under-header w-full pb-8">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center py-20">
               <div className="w-16 h-16 border-4 border-white/50 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-              <p className="somnus-text-body text-xl">Loading your tickets...</p>
+              <p className="nocturna-text-body text-xl">Loading your tickets...</p>
             </div>
           </div>
         </main>
@@ -140,23 +140,23 @@ export default function MisBoletosPage() {
 
   if (authRequired) {
     return (
-      <div className="min-h-screen somnus-bg-main">
+      <div className="min-h-screen nocturna-bg-main">
         <SiteHeader eventsHref="/" onUserChange={handleUserChange} />
-        <main className="somnus-page-under-header w-full pb-8">
+        <main className="nocturna-page-under-header w-full pb-8">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center py-20">
-              <h1 className="somnus-display text-2xl sm:text-3xl text-white mb-3 uppercase tracking-wider">
-                Sign in required
+              <h1 className="nocturna-display text-2xl sm:text-3xl text-white mb-3 uppercase tracking-wider">
+                Debes iniciar sesión
               </h1>
-              <p className="somnus-text-body text-white/60 mb-8">
+              <p className="nocturna-text-body text-white/60 mb-8">
                 Redirecting you to sign in…
               </p>
               <button
                 type="button"
                 onClick={() => router.push("/login")}
-                className="somnus-btn px-8 py-3.5"
+                className="nocturna-btn px-8 py-3.5"
               >
-                Sign in
+                Iniciar sesión
               </button>
             </div>
           </div>
@@ -166,16 +166,16 @@ export default function MisBoletosPage() {
   }
 
   return (
-    <div className="min-h-screen somnus-bg-main overflow-x-hidden">
+    <div className="min-h-screen nocturna-bg-main overflow-x-hidden">
       <SiteHeader eventsHref="/" onUserChange={handleUserChange} />
 
-      <main className="somnus-page-under-header w-full pb-8">
+      <main className="nocturna-page-under-header w-full pb-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-8">
             <button
               type="button"
               onClick={() => router.push("/")}
-              className="somnus-nav-link relative z-0 inline-flex items-center gap-2 mb-6"
+              className="nocturna-nav-link relative z-0 inline-flex items-center gap-2 mb-6"
             >
               <ArrowLeft className="w-4 h-4" />
               Back to Events
@@ -183,11 +183,11 @@ export default function MisBoletosPage() {
 
             <div className="flex items-center justify-between">
               <div>
-                <h1 className="somnus-display text-3xl sm:text-4xl mb-2 uppercase tracking-wider">
+                <h1 className="nocturna-display text-3xl sm:text-4xl mb-2 uppercase tracking-wider">
                   My Tickets
                 </h1>
                 {user && (
-                  <p className="somnus-text-body">
+                  <p className="nocturna-text-body">
                     {user.name} • {user.email}
                   </p>
                 )}
@@ -207,23 +207,23 @@ export default function MisBoletosPage() {
           </div>
 
           {tickets.length === 0 ? (
-            <div className="somnus-card p-12 text-center">
+            <div className="nocturna-card p-12 text-center">
               <div className="w-20 h-20 border-2 border-white/30 rounded-full flex items-center justify-center mx-auto mb-6">
                 <Ticket className="w-10 h-10 text-white" />
               </div>
-              <h3 className="somnus-title-secondary text-2xl mb-3 uppercase">
+              <h3 className="nocturna-title-secondary text-2xl mb-3 uppercase">
                 No tickets yet
               </h3>
-              <p className="somnus-text-body mb-6">
+              <p className="nocturna-text-body mb-6">
                 Buy tickets for your favorite events
               </p>
-              <p className="somnus-text-body text-sm text-white/60 mb-6 max-w-md mx-auto">
+              <p className="nocturna-text-body text-sm text-white/60 mb-6 max-w-md mx-auto">
                 Just paid? Sign out and sign back in with the <strong>same email</strong> you used at checkout. Tickets are linked to that address.
               </p>
               <button
                 type="button"
                 onClick={() => router.push("/")}
-                className="somnus-btn px-8 py-3.5"
+                className="nocturna-btn px-8 py-3.5"
               >
                 View Events
               </button>
@@ -233,7 +233,7 @@ export default function MisBoletosPage() {
               {tickets.map((ticket) => (
                 <div
                   key={ticket.id}
-                  className="somnus-card p-6"
+                  className="nocturna-card p-6"
                 >
                   <div className="flex flex-col md:flex-row gap-6">
                     {ticket.event.imageUrl && (
@@ -249,10 +249,10 @@ export default function MisBoletosPage() {
                     <div className="flex-1">
                       <div className="flex items-start justify-between mb-4">
                         <div>
-                          <h3 className="somnus-title-secondary text-2xl mb-2 uppercase">
+                          <h3 className="nocturna-title-secondary text-2xl mb-2 uppercase">
                             {ticket.event.name}
                           </h3>
-                          <p className="somnus-text-body mb-1">
+                          <p className="nocturna-text-body mb-1">
                             {ticket.event.artist}
                           </p>
                         </div>
@@ -270,25 +270,25 @@ export default function MisBoletosPage() {
                       </div>
 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                        <div className="flex items-center gap-2 somnus-text-body">
+                        <div className="flex items-center gap-2 nocturna-text-body">
                           <Calendar className="w-5 h-5 text-white/80" />
                           <span>
                             {formatEventCalendarDate(ticket.event.eventDate)} •{" "}
                             {ticket.event.eventTime}
                           </span>
                         </div>
-                        <div className="flex items-center gap-2 somnus-text-body">
+                        <div className="flex items-center gap-2 nocturna-text-body">
                           <MapPin className="w-5 h-5 text-white/80" />
                           <span>{ticket.event.venue}</span>
                         </div>
-                        <div className="flex items-center gap-2 somnus-text-body">
+                        <div className="flex items-center gap-2 nocturna-text-body">
                           <Ticket className="w-5 h-5 text-white/80" />
                           <span>
                             {ticket.ticketType.name} ({ticket.ticketType.category})
                           </span>
                         </div>
                         {ticket.tableNumber && (
-                          <div className="flex items-center gap-2 somnus-text-body">
+                          <div className="flex items-center gap-2 nocturna-text-body">
                             <User className="w-5 h-5 text-white/80" />
                             <span>
                               {ticket.tableNumber}
@@ -300,7 +300,7 @@ export default function MisBoletosPage() {
 
                       <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/10">
                         <div>
-                          <p className="somnus-text-body text-sm">Ticket number</p>
+                          <p className="nocturna-text-body text-sm">Ticket number</p>
                           <p className="text-white font-bold text-lg">
                             {ticket.ticketNumber}
                           </p>
@@ -322,7 +322,7 @@ export default function MisBoletosPage() {
                             <button
                               type="button"
                               onClick={() => window.open(ticket.pdfUrl!, "_blank")}
-                              className="somnus-btn px-6 py-3 text-sm"
+                              className="nocturna-btn px-6 py-3 text-sm"
                             >
                               <Download className="w-4 h-4 mr-2 inline" />
                               Download PDF
@@ -340,9 +340,9 @@ export default function MisBoletosPage() {
                             <div className="flex-1">
                               <div className="flex items-center gap-2 mb-2">
                                 <QrCode className="w-5 h-5 text-white/80" />
-                                <p className="somnus-title-secondary">Entry QR code</p>
+                                <p className="nocturna-title-secondary">Entry QR code</p>
                               </div>
-                              <p className="somnus-text-body text-sm">
+                              <p className="nocturna-text-body text-sm">
                                 Show this QR code at the event entrance to validate your ticket
                               </p>
                             </div>

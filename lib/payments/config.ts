@@ -26,7 +26,15 @@ export function getAppUrl(): string {
   return process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
 }
 
-/** País de la cuenta plataforma Stripe (MX en producción Somnus). */
+/** País de la cuenta plataforma Stripe (MX en producción Nocturna). */
 export function getStripePlatformCountry(): string {
   return (process.env.STRIPE_PLATFORM_COUNTRY || "MX").toUpperCase();
 }
+
+export {
+  getPaymentsProvider,
+  isCodiPaymentsEnabled,
+  isOnlinePaymentsEnabled,
+  isStripePaymentsActive,
+  providerLabel,
+} from "@/lib/payments/codi-config";

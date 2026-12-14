@@ -1,5 +1,5 @@
 ═══════════════════════════════════════════════════════════════
-  COMANDOS PARA CONFIGURAR SERVIDOR SOMNUS
+  COMANDOS PARA CONFIGURAR SERVIDOR NOCTURNA
 ═══════════════════════════════════════════════════════════════
 
 1. CONECTAR AL SERVIDOR
@@ -8,7 +8,7 @@ ssh root@144.202.72.150
 
 2. IR AL DIRECTORIO
 ───────────────────────────────────────────────────────────────
-cd /var/www/somnus
+cd /var/www/nocturna
 
 3. CONFIGURAR .env
 ───────────────────────────────────────────────────────────────
@@ -21,9 +21,9 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzd
 SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJiY3F4eGJkZHZib213YXJtanZkIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc2OTQ4NDg2OSwiZXhwIjoyMDg1MDYwODY5fQ.Cj2FfgTE6VU_Sshv-hwXQ2xNFTvM52043ew6ucwzHPc
 DATABASE_URL=postgres://postgres.rbcqxxbddvbomwarmjvd:5S73wOjVjiSyRvFV@aws-0-us-east-1.pooler.supabase.com:5432/postgres
 DIRECT_URL=postgres://postgres:5S73wOjVjiSyRvFV@db.rbcqxxbddvbomwarmjvd.supabase.co:6543/postgres
-NEXT_PUBLIC_APP_URL=https://somnus.live
-NEXT_PUBLIC_APP_NAME=Somnus - Boletera
-QR_SECRET_KEY=somnus-qr-secret-2025-cambiar-en-produccion
+NEXT_PUBLIC_APP_URL=https://nocturna.live
+NEXT_PUBLIC_APP_NAME=Nocturna - Boletera
+QR_SECRET_KEY=nocturna-qr-secret-2025-cambiar-en-produccion
 JWT_SECRET=8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f9a8b7c6d5e4f3a2b1c0d9e8f7a
 NODE_ENV=production
 
@@ -47,21 +47,21 @@ npm run build
 
 8. REINICIAR APLICACIÓN
 ───────────────────────────────────────────────────────────────
-pm2 restart somnus
+pm2 restart nocturna
 
 9. VER LOGS (OPCIONAL)
 ───────────────────────────────────────────────────────────────
-pm2 logs somnus
+pm2 logs nocturna
 
 ═══════════════════════════════════════════════════════════════
   COMANDOS DE ACTUALIZACIÓN (CUANDO HAY CAMBIOS EN GIT)
 ═══════════════════════════════════════════════════════════════
 
-cd /var/www/somnus
+cd /var/www/nocturna
 git pull origin main
 rm -rf .next
 npm run build
-pm2 restart somnus
+pm2 restart nocturna
 
 ═══════════════════════════════════════════════════════════════
   NOTAS IMPORTANTES

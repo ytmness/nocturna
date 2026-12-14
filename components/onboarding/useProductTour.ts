@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 
 export function useProductTour(storageKey: string) {
-  const key = `somnus_tour_${storageKey}_seen`;
+  const key = `nocturna_tour_${storageKey}_seen`;
   const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
 

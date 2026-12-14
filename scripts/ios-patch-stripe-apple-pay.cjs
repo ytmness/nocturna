@@ -21,7 +21,7 @@ const SHEET = path.join(
 
 const KEY_WINDOW_HELPER = `
 extension UIApplication {
-    var somnusKeyWindowRootViewController: UIViewController? {
+    var nocturnaKeyWindowRootViewController: UIViewController? {
         let scenes = connectedScenes.compactMap { $0 as? UIWindowScene }
         let active = scenes.first(where: { $0.activationState == .foregroundActive }) ?? scenes.first
         let window = active?.windows.first(where: \\.isKeyWindow) ?? active?.windows.first
@@ -31,7 +31,7 @@ extension UIApplication {
 `;
 
 function ensureHelper(text) {
-  if (text.includes("somnusKeyWindowRootViewController")) return text;
+  if (text.includes("nocturnaKeyWindowRootViewController")) return text;
   const idx = text.search(/\nclass /);
   if (idx < 0) throw new Error("no class found to insert UIApplication helper");
   return text.slice(0, idx) + "\n" + KEY_WINDOW_HELPER + text.slice(idx);
@@ -40,7 +40,7 @@ function ensureHelper(text) {
 function replaceGetRootVc(text) {
   const old = "if let rootViewController = self.plugin?.getRootVC() {";
   const neu =
-    "if let rootViewController = UIApplication.shared.somnusKeyWindowRootViewController ?? self.plugin?.getRootVC() {";
+    "if let rootViewController = UIApplication.shared.nocturnaKeyWindowRootViewController ?? self.plugin?.getRootVC() {";
   return text.includes(old) ? text.split(old).join(neu) : text;
 }
 
@@ -142,7 +142,7 @@ function patchPresentApplePay(text) {
         }
         self.presentedApplePayContext = applePayContext
         DispatchQueue.main.async {
-            var presenter = UIApplication.shared.somnusKeyWindowRootViewController ?? self.plugin?.getRootVC()
+            var presenter = UIApplication.shared.nocturnaKeyWindowRootViewController ?? self.plugin?.getRootVC()
             while let presented = presenter?.presentedViewController {
                 presenter = presented
             }
@@ -160,7 +160,7 @@ function patchPresentApplePay(text) {
 
 function stripKeyWindowHelper(text) {
   const pattern =
-    /\nextension UIApplication \{\n    var somnusKeyWindowRootViewController: UIViewController\? \{[\s\S]*?\n    \}\n\}\n/;
+    /\nextension UIApplication \{\n    var nocturnaKeyWindowRootViewController: UIViewController\? \{[\s\S]*?\n    \}\n\}\n/;
   return pattern.test(text) ? text.replace(pattern, "\n") : text;
 }
 

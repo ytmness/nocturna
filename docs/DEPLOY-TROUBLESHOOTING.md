@@ -1,11 +1,11 @@
-# Diagnóstico general (Somnus vs Boletera)
+# Diagnóstico general (Nocturna vs Boletera)
 
 ## Requisitos del servidor
 
 | Requisito | Detalle |
 |-----------|---------|
 | **Node.js ≥20** | Next.js y @supabase/supabase-js ya no soportan Node 18. Actualizar con `nvm use 20` o `n 20`. |
-| **Variables de entorno** | PM2 **no** recarga `.env` automáticamente al reiniciar. Tras editar `.env` usa: `pm2 restart somnus --update-env` |
+| **Variables de entorno** | PM2 **no** recarga `.env` automáticamente al reiniciar. Tras editar `.env` usa: `pm2 restart nocturna --update-env` |
 
 ## Clip: variables y autenticación
 
@@ -17,13 +17,13 @@ Clip usa **Basic auth**: `Authorization: Base64(ClaveAPI:ClaveSecreta)`.
 
 ## Supabase: getUser vs getSession
 
-Supabase recomienda usar `getUser()` en servidor (valida contra el Auth server) en lugar de `getSession()` (lee solo de cookies). Somnus ya usa `getUser()` en `lib/auth/supabase-auth.ts`.
+Supabase recomienda usar `getUser()` en servidor (valida contra el Auth server) en lugar de `getSession()` (lee solo de cookies). Nocturna ya usa `getUser()` en `lib/auth/supabase-auth.ts`.
 
 ## Flujo de prueba de pagos Clip
 
 1. Probar localmente: `NEXT_PUBLIC_APP_URL=http://localhost:3000`
 2. Verificar en la consola de Clip que el pago se complete
-3. En producción: token correcto en `.env` + `pm2 restart somnus --update-env`
+3. En producción: token correcto en `.env` + `pm2 restart nocturna --update-env`
 
 ---
 
@@ -50,11 +50,11 @@ El servidor no tiene los archivos estáticos del último build.
 
 **En el servidor:**
 ```bash
-cd /var/www/somnus
+cd /var/www/nocturna
 git pull
 npm ci
 npm run build
-pm2 restart somnus  # o tu proceso
+pm2 restart nocturna  # o tu proceso
 ```
 
 Verificar que exista el chunk:
@@ -97,7 +97,7 @@ chmod -R 755 .next
 Si cambiaste el schema de Prisma (ej. agregaste `showQR`), la base de datos en producción debe actualizarse:
 
 ```bash
-cd /var/www/somnus
+cd /var/www/nocturna
 npx prisma db push
 pm2 restart all
 ```
@@ -107,7 +107,7 @@ Verifica que `DATABASE_URL` y `DIRECT_URL` estén en `.env` y apunten a la BD co
 
 ### 3. Ver logs del servidor
 ```bash
-pm2 logs somnus --lines 50
+pm2 logs nocturna --lines 50
 # O si usas otro nombre:
 pm2 logs
 ```
@@ -128,12 +128,12 @@ Error: Failed to find Server Action "x". This request might be from an older or 
 **Solución:**
 1. **Build limpio en el servidor:**
    ```bash
-   cd /var/www/somnus
+   cd /var/www/nocturna
    rm -rf .next
    git pull
    npm install
    npm run build
-   pm2 restart somnus
+   pm2 restart nocturna
    ```
 2. **Un solo proceso PM2** – Si usas `instances: 2` o más, asegúrate de que todos corran el mismo build.
 3. **Hard refresh en el navegador:** `Ctrl+Shift+R` (o `Cmd+Shift+R` en Mac) para limpiar caché.
@@ -150,9 +150,9 @@ La API de Clip rechaza el Bearer token.
 - Token expirado o revocado.
 - URL incorrecta: por defecto usamos `api.payclip.com`. Si Clip te indica otra (ej. `api.clip.mx` o sandbox), añade `CLIP_API_URL=https://...` en `.env`.
 
-1. **CLIP_AUTH_TOKEN en el servidor** – Debe estar en `.env` en `/var/www/somnus`:
+1. **CLIP_AUTH_TOKEN en el servidor** – Debe estar en `.env` en `/var/www/nocturna`:
    ```bash
-   grep CLIP_AUTH_TOKEN /var/www/somnus/.env
+   grep CLIP_AUTH_TOKEN /var/www/nocturna/.env
    ```
    Si no aparece, añade:
    ```
@@ -163,7 +163,7 @@ La API de Clip rechaza el Bearer token.
 
 3. **Reiniciar tras cambiar .env** – PM2 no recarga variables automáticamente; usa `--update-env`:
    ```bash
-   pm2 restart somnus --update-env
+   pm2 restart nocturna --update-env
    ```
 
 4. **Token y ambiente** – Asegura que el token secreto corresponda al ambiente correcto (sandbox vs producción) y que la API URL sea la esperada.

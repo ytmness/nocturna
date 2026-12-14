@@ -280,7 +280,7 @@ export function PendingApprovalsManager() {
                 type="button"
                 onClick={() => void handleAction(sale.id, "approve")}
                 disabled={actingId === sale.id}
-                className="somnus-btn flex-1 sm:flex-none"
+                className="nocturna-btn flex-1 sm:flex-none"
               >
                 <Check className="w-4 h-4 mr-1.5" aria-hidden />
                 Aprobar y cobrar

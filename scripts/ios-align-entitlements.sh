@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # El perfil App Store debe ser un superconjunto de App.entitlements.
-# Si Apple Pay aún no tiene merchant.live.somnus en el perfil, se quita
+# Si Apple Pay aún no tiene merchant.live.nocturna en el perfil, se quita
 # esa clave para que el archive firme. Cuando el merchant esté asociado,
 # este script no toca nada.
 #
@@ -9,7 +9,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ENTITLEMENTS="$ROOT/ios/App/App/App.entitlements"
-MERCHANT="merchant.live.somnus"
+MERCHANT="merchant.live.nocturna"
 PLIST_BUDDY="/usr/libexec/PlistBuddy"
 
 if [ ! -f "$ENTITLEMENTS" ]; then
@@ -42,7 +42,7 @@ done
 if [ "$has_merchant" -eq 0 ]; then
   echo "ERROR: el perfil de firma no incluye $MERCHANT."
   echo "       Apple Pay quedará deshabilitado y el checkout mostrará tarjeta/Link."
-  echo "       En Apple Developer: App ID live.somnus.app → Apple Pay → merchant.live.somnus"
+  echo "       En Apple Developer: App ID live.nocturna.app → Apple Pay → merchant.live.nocturna"
   echo "       Luego refresca el perfil en Codemagic (Fetch profiles) y vuelve a compilar."
   "$PLIST_BUDDY" -c "Delete :com.apple.developer.in-app-payments" "$ENTITLEMENTS" 2>/dev/null || true
   plutil -lint "$ENTITLEMENTS"

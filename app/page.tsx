@@ -30,9 +30,9 @@ import { ProductTour } from "@/components/onboarding/ProductTour";
 import { useClientTour } from "@/components/onboarding/useClientTour";
 import { sanitizeRedirectPath } from "@/lib/auth/redirect-path";
 import { CLIENT_TOUR } from "@/components/onboarding/tours";
-import { SOMNUS_PLACEHOLDER_IMAGE_PATH } from "@/lib/brand";
+import { NOCTURNA_PLACEHOLDER_IMAGE_PATH } from "@/lib/brand";
 
-const HERO_VIDEO = "/assets/Adobe Express 2026-02-17 16.05.01.mp4";
+const HERO_VIDEO = "/assets/nocturna-hero.mp4";
 
 function convertEventToConcert(event: any): Concert {
   const formattedDate = formatEventCalendarDate(event.eventDate);
@@ -40,7 +40,7 @@ function convertEventToConcert(event: any): Concert {
   const heroImage =
     event.imageUrl && !event.imageUrl.includes("unsplash")
       ? event.imageUrl
-      : SOMNUS_PLACEHOLDER_IMAGE_PATH;
+      : NOCTURNA_PLACEHOLDER_IMAGE_PATH;
 
   if (!event.ticketTypes || event.ticketTypes.length === 0) {
     return {
@@ -192,8 +192,8 @@ export default function HomePage() {
   useEffect(() => {
     let pending: string | null = null;
     try {
-      pending = sessionStorage.getItem("somnus-post-login-redirect");
-      if (pending) sessionStorage.removeItem("somnus-post-login-redirect");
+      pending = sessionStorage.getItem("nocturna-post-login-redirect");
+      if (pending) sessionStorage.removeItem("nocturna-post-login-redirect");
     } catch {
       return;
     }
@@ -204,10 +204,10 @@ export default function HomePage() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const seen = sessionStorage.getItem("somnus-loaded");
+    const seen = sessionStorage.getItem("nocturna-loaded");
     if (!seen) {
       setShowLoader(true);
-      sessionStorage.setItem("somnus-loaded", "1");
+      sessionStorage.setItem("nocturna-loaded", "1");
       const t = setTimeout(() => setShowLoader(false), 1200);
       return () => clearTimeout(t);
     }
@@ -319,7 +319,7 @@ export default function HomePage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen somnus-bg-main flex items-center justify-center">
+      <div className="min-h-screen nocturna-bg-main flex items-center justify-center">
         <div className="text-center">
           <div className="w-16 h-16 border-2 border-white/30 border-t-white rounded-full animate-spin mx-auto mb-4" aria-hidden />
           <p className="text-white/70 text-xl">Loading events…</p>
@@ -331,19 +331,19 @@ export default function HomePage() {
   const nextEvent = activeConcerts.length > 0 ? activeConcerts[0] : null;
 
   return (
-    <div className="min-h-screen somnus-bg-main">
+    <div className="min-h-screen nocturna-bg-main">
       {/* Loader entrada - una vez por sesión */}
       {showLoader && (
         <div className="fixed inset-0 z-[100] bg-black flex items-center justify-center" role="status" aria-live="polite">
           <p className="text-white text-lg uppercase tracking-[0.5em]">
-            SOMNUS
+            NOCTURNA
           </p>
         </div>
       )}
       {/* 1. HERO INMERSIVO - Full-height, impacto inmediato */}
       <section
         id="hero"
-        className="relative w-full min-h-screen flex flex-col items-center justify-center overflow-hidden somnus-hero"
+        className="relative w-full min-h-screen flex flex-col items-center justify-center overflow-hidden nocturna-hero"
       >
         <div className="absolute inset-0 z-[1] w-full h-full overflow-hidden">
           <video
@@ -384,14 +384,14 @@ export default function HomePage() {
         {/* Contenido Hero - brand primero + un CTA */}
         <div className="relative z-20 w-full max-w-4xl mx-auto px-4 text-center pb-28 sm:pb-32">
           <Image
-            src="/assets/SOMNUS LOGO BLANCO.png"
-            alt="SOMNUS"
-            width={400}
-            height={120}
+            src="/assets/nocturna-logo.png"
+            alt="NOCTURNA"
+            width={984}
+            height={177}
             className="mx-auto w-64 sm:w-80 md:w-96 h-auto object-contain mb-5"
             priority
           />
-          <p className="somnus-subtitle text-lg md:text-xl tracking-[0.4em] mb-10">
+          <p className="nocturna-subtitle text-lg md:text-xl tracking-[0.4em] mb-10">
             AWAKE IN A DREAM
           </p>
 
@@ -399,7 +399,7 @@ export default function HomePage() {
             <a
               href="#eventos"
               data-tour="client-view-events"
-              className="somnus-btn px-10 py-4 text-base inline-flex items-center gap-2"
+              className="nocturna-btn px-10 py-4 text-base inline-flex items-center gap-2"
             >
               View events
             </a>
@@ -407,7 +407,7 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => router.push("/mis-boletos")}
-                className="somnus-nav-link text-sm uppercase tracking-wider text-white/70 hover:text-white underline-offset-4 hover:underline"
+                className="nocturna-nav-link text-sm uppercase tracking-wider text-white/70 hover:text-white underline-offset-4 hover:underline"
               >
                 My tickets
               </button>
@@ -415,7 +415,7 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => router.push("/register")}
-                className="somnus-nav-link text-sm uppercase tracking-wider text-white/70 hover:text-white underline-offset-4 hover:underline"
+                className="nocturna-nav-link text-sm uppercase tracking-wider text-white/70 hover:text-white underline-offset-4 hover:underline"
               >
                 Create free account
               </button>
@@ -428,7 +428,7 @@ export default function HomePage() {
           <div className="absolute bottom-0 left-0 right-0 z-20 border-t border-white/10 bg-black/55 backdrop-blur-xl">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6 text-white text-center sm:text-left min-w-0">
-                <span className="somnus-eyebrow shrink-0">Next event</span>
+                <span className="nocturna-eyebrow shrink-0">Next event</span>
                 <span className="font-bold text-lg md:text-xl truncate">
                   {nextEvent.artist}
                 </span>
@@ -446,7 +446,7 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => handleSelectConcert(nextEvent)}
-                className="somnus-btn shrink-0 px-6 py-3 text-sm"
+                className="nocturna-btn shrink-0 px-6 py-3 text-sm"
               >
                 Buy tickets
               </button>
@@ -460,13 +460,13 @@ export default function HomePage() {
         <section
           id="eventos"
           data-tour="client-events"
-          className="py-28 sm:py-36 lg:py-44 px-4 sm:px-6 lg:px-8 somnus-events-bg somnus-events-bg--flyer relative overflow-x-hidden scroll-mt-8"
+          className="py-28 sm:py-36 lg:py-44 px-4 sm:px-6 lg:px-8 nocturna-events-bg nocturna-events-bg--flyer relative overflow-x-hidden scroll-mt-8"
         >
           <div className="max-w-7xl mx-auto relative z-10">
-            <h2 className="somnus-display text-center mb-4">
+            <h2 className="nocturna-display text-center mb-4">
               Upcoming Events
             </h2>
-            <p className="somnus-lede text-center mx-auto mb-16">
+            <p className="nocturna-lede text-center mx-auto mb-16">
               Get in the dream with us.
             </p>
 
@@ -517,10 +517,10 @@ export default function HomePage() {
 
               {pastConcerts.length > 0 && (
                 <div className="mt-24">
-                  <h2 className="somnus-display text-center mb-4">
+                  <h2 className="nocturna-display text-center mb-4">
                     Past events
                   </h2>
-                  <p className="somnus-lede text-center mx-auto mb-16">
+                  <p className="nocturna-lede text-center mx-auto mb-16">
                     Events that have already taken place
                   </p>
                   <UpcomingEventsCarousel
@@ -557,26 +557,26 @@ export default function HomePage() {
         <section className="py-20 sm:py-28 lg:py-36 px-4 sm:px-6 lg:px-8 border-t border-white/10">
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div className="text-center lg:text-left">
-              <p className="somnus-eyebrow mb-4">
+              <p className="nocturna-eyebrow mb-4">
                 Exclusive events &amp; promotions
               </p>
-              <h2 className="somnus-display mb-6">
-                Be part of Somnus
+              <h2 className="nocturna-display mb-6">
+                Be part of Nocturna
               </h2>
-              <p className="somnus-lede mx-auto lg:mx-0 mb-8">
+              <p className="nocturna-lede mx-auto lg:mx-0 mb-8">
                 {sessionReady && sessionUser
-                  ? "You are already part of Somnus. Explore events or check your tickets."
+                  ? "You are already part of Nocturna. Explore events or check your tickets."
                   : "Join our community and get updates on the best live events."}
               </p>
               {sessionReady && sessionUser ? (
                 <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                  <a href="#eventos" className="somnus-btn px-8 py-3.5 text-center">
+                  <a href="#eventos" className="nocturna-btn px-8 py-3.5 text-center">
                     View events
                   </a>
                   <button
                     type="button"
                     onClick={() => router.push("/mis-boletos")}
-                    className="somnus-nav-link px-8 py-3.5 rounded-none border border-white/30 text-white/90 hover:bg-white/10 uppercase tracking-wider text-sm font-medium"
+                    className="nocturna-nav-link px-8 py-3.5 rounded-none border border-white/30 text-white/90 hover:bg-white/10 uppercase tracking-wider text-sm font-medium"
                   >
                     My tickets
                   </button>
@@ -586,14 +586,14 @@ export default function HomePage() {
                   <button
                     type="button"
                     onClick={() => router.push("/register")}
-                    className="somnus-btn px-8 py-3.5"
+                    className="nocturna-btn px-8 py-3.5"
                   >
                     Create my account
                   </button>
                   <button
                     type="button"
                     onClick={() => router.push("/login")}
-                    className="somnus-nav-link px-8 py-3.5 rounded-none border border-white/30 text-white/90 hover:bg-white/10 uppercase tracking-wider text-sm font-medium"
+                    className="nocturna-nav-link px-8 py-3.5 rounded-none border border-white/30 text-white/90 hover:bg-white/10 uppercase tracking-wider text-sm font-medium"
                   >
                     I already have an account
                   </button>
@@ -613,28 +613,28 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-10">
           <Link
             href="/"
-            className="somnus-nav-link text-white text-xl font-bold uppercase tracking-[0.3em] hover:text-white/80"
+            className="nocturna-nav-link text-white text-xl font-bold uppercase tracking-[0.3em] hover:text-white/80"
             translate="no"
           >
-            SOMNUS
+            NOCTURNA
           </Link>
 
           <nav className="flex flex-wrap items-center justify-center gap-8 md:gap-12 text-sm" aria-label="Footer">
             <a
               href="#eventos"
-              className="somnus-nav-link text-white/60 hover:text-white uppercase tracking-wider"
+              className="nocturna-nav-link text-white/60 hover:text-white uppercase tracking-wider"
             >
               Events
             </a>
             <Link
               href="/galeria"
-              className="somnus-nav-link text-white/60 hover:text-white uppercase tracking-wider"
+              className="nocturna-nav-link text-white/60 hover:text-white uppercase tracking-wider"
             >
               Gallery
             </Link>
             <Link
               href="/mis-boletos"
-              className="somnus-nav-link text-white/60 hover:text-white uppercase tracking-wider"
+              className="nocturna-nav-link text-white/60 hover:text-white uppercase tracking-wider"
             >
               My Tickets
             </Link>
@@ -643,7 +643,7 @@ export default function HomePage() {
 
         <div className="max-w-7xl mx-auto mt-12 pt-8 border-t border-white/10 text-center">
           <p className="text-white/40 text-xs uppercase tracking-wider">
-            © {new Date().getFullYear()} Somnus
+            © {new Date().getFullYear()} Nocturna
           </p>
         </div>
       </footer>

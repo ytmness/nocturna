@@ -8,7 +8,7 @@ function secret() {
     process.env.TICKET_PASSWORD_TOKEN_SECRET ||
     process.env.NEXTAUTH_SECRET ||
     process.env.AUTH_SECRET ||
-    "somnus-dev-ticket-password"
+    "nocturna-dev-ticket-password"
   );
 }
 

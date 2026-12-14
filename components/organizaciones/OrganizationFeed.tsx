@@ -145,7 +145,7 @@ export function OrganizationFeed({ organizationId, activeTab }: OrganizationFeed
             <Link
               key={event.id}
               href={`/eventos/${event.id}`}
-              className="somnus-card overflow-hidden hover:border-white/30 transition-colors group"
+              className="nocturna-card overflow-hidden hover:border-white/30 transition-colors group"
             >
               <div className="aspect-video relative bg-white/5">
                 {event.imageUrl ? (

@@ -160,7 +160,7 @@ export function ProductTour({ steps, open, onClose }: ProductTourProps) {
       className="fixed inset-0 z-[100]"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="somnus-tour-title"
+      aria-labelledby="nocturna-tour-title"
     >
       {/* Full-screen blocker — prevents taps leaking to the page on mobile */}
       <button
@@ -200,7 +200,7 @@ export function ProductTour({ steps, open, onClose }: ProductTourProps) {
           Step {index + 1} of {steps.length}
         </p>
         <h3
-          id="somnus-tour-title"
+          id="nocturna-tour-title"
           className="text-base sm:text-lg font-semibold text-white mb-2"
         >
           {step.title}
@@ -212,7 +212,7 @@ export function ProductTour({ steps, open, onClose }: ProductTourProps) {
           <button
             type="button"
             onClick={onClose}
-            className="somnus-nav-link text-xs uppercase tracking-wider text-white/50 hover:text-white py-2 px-1"
+            className="nocturna-nav-link text-xs uppercase tracking-wider text-white/50 hover:text-white py-2 px-1"
           >
             Skip
           </button>
@@ -221,7 +221,7 @@ export function ProductTour({ steps, open, onClose }: ProductTourProps) {
               <button
                 type="button"
                 onClick={() => setIndex((i) => i - 1)}
-                className="somnus-nav-link px-3 py-2.5 text-xs uppercase tracking-wider text-white/70 hover:text-white"
+                className="nocturna-nav-link px-3 py-2.5 text-xs uppercase tracking-wider text-white/70 hover:text-white"
               >
                 Back
               </button>
@@ -232,7 +232,7 @@ export function ProductTour({ steps, open, onClose }: ProductTourProps) {
                 if (isLast) onClose();
                 else setIndex((i) => i + 1);
               }}
-              className="somnus-btn px-5 py-2.5 text-xs min-h-[44px]"
+              className="nocturna-btn px-5 py-2.5 text-xs min-h-[44px]"
             >
               {isLast ? "Done" : "Next"}
             </button>

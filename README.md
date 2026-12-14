@@ -1,6 +1,6 @@
-# Somnus — Plataforma de boletos
+# Nocturna — Plataforma de boletos
 
-Sistema completo de venta y gestión de boletos para eventos en vivo, desarrollado para **Somnus**.
+Sistema completo de venta y gestión de boletos para eventos en vivo, desarrollado para **Nocturna**.
 
 ## 📋 Características Principales
 
@@ -242,7 +242,7 @@ boletera-regia-v2/
 - **Impresión láser**
 
 ### Contenido
-- Logo Somnus
+- Logo Nocturna
 - Información del evento (artista, venue, fecha, hora)
 - Zona del boleto
 - QR prominente (55x55mm)
@@ -251,7 +251,7 @@ boletera-regia-v2/
 - Sellos oficiales
 
 ### Colores Brand
-- **Azul Somnus**: #5B8DEF
+- **Azul Nocturna**: #5B8DEF
 - **Negro Regia**: #2a2c30
 - **Gris Regia**: #49484e
 - **Crema**: #f9fbf6
@@ -304,14 +304,14 @@ npm run lint             # Ejecuta ESLint
 
 ## 📄 Licencia
 
-Propietario: **Somnus**  
+Propietario: **Nocturna**  
 Todos los derechos reservados.
 
 ---
 
 ## 👨‍💻 Equipo de Desarrollo
 
-Desarrollado para **Somnus**  
+Desarrollado para **Nocturna**  
 Sistema de boletería premium para eventos en vivo.
 
 ---

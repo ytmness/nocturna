@@ -40,14 +40,14 @@ cd c:\Users\sergi\Desktop\boletera-main\boletera-main
 git add public/assets/cupido-angel-video.mp4
 git commit -m "Optimizar video cupido con faststart para autoplay móvil"
 git push origin main
-git push somnus main
+git push nocturna main
 ```
 
 Luego en el servidor:
 ```bash
-cd /var/www/somnus
+cd /var/www/nocturna
 git pull origin main
-pm2 restart somnus --update-env
+pm2 restart nocturna --update-env
 ```
 
 ## Nota

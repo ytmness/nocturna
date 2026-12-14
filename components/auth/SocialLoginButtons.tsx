@@ -94,7 +94,7 @@ export function SocialLoginButtons({
       const safeRedirect = sanitizeRedirectPath(redirectTo ?? null);
       if (safeRedirect) {
         try {
-          sessionStorage.setItem("somnus-post-login-redirect", safeRedirect);
+          sessionStorage.setItem("nocturna-post-login-redirect", safeRedirect);
         } catch {
           // ignore
         }
@@ -107,7 +107,7 @@ export function SocialLoginButtons({
       await signIn(provider, { callbackUrl });
     } catch (error: unknown) {
       const message =
-        error instanceof Error ? error.message : "Could not sign in";
+        error instanceof Error ? error.message : "No se pudo iniciar sesión";
       toast.error(message);
       setLoadingProvider(null);
     }

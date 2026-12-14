@@ -76,7 +76,7 @@ export default function AccesosPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen somnus-bg-main flex items-center justify-center px-4">
+      <div className="min-h-screen nocturna-bg-main flex items-center justify-center px-4">
         <div className="text-center text-white/70">
           <Loader2 className="h-10 w-10 animate-spin mx-auto mb-4 text-white/50" />
           <p className="text-sm uppercase tracking-wider">Verificando permisos…</p>
@@ -87,7 +87,7 @@ export default function AccesosPage() {
 
   if (error) {
     return (
-      <div className="min-h-screen somnus-bg-main flex items-center justify-center px-4">
+      <div className="min-h-screen nocturna-bg-main flex items-center justify-center px-4">
         <div className="liquid-glass max-w-md w-full p-8 text-center">
           <Shield className="h-12 w-12 mx-auto mb-4 text-red-400/80" aria-hidden />
           <h1 className="text-xl font-semibold text-white mb-2">Acceso denegado</h1>
@@ -98,15 +98,15 @@ export default function AccesosPage() {
   }
 
   return (
-    <div className="min-h-screen somnus-bg-main text-white">
+    <div className="min-h-screen nocturna-bg-main text-white">
       <SiteHeader eventsHref="/" />
 
-      <main className="mx-auto max-w-2xl px-4 sm:px-6 somnus-page-under-header pb-12 somnus-safe-bottom">
+      <main className="mx-auto max-w-2xl px-4 sm:px-6 nocturna-page-under-header pb-12 nocturna-safe-bottom">
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-12 h-12 rounded-full border border-white/15 bg-white/[0.04] mb-4">
             <ScanLine className="w-6 h-6 text-[#7BA3E8]" aria-hidden />
           </div>
-          <h1 className="somnus-display text-2xl sm:text-3xl mb-2">Control de accesos</h1>
+          <h1 className="nocturna-display text-2xl sm:text-3xl mb-2">Control de accesos</h1>
           <p className="text-white/55 text-sm">
             Hola, <span className="text-white/90 font-medium">{user?.name}</span>
           </p>
@@ -125,7 +125,7 @@ export default function AccesosPage() {
                 id="accesos-event-select"
                 value={selectedEventId}
                 onChange={(e) => setSelectedEventId(e.target.value)}
-                className="somnus-input !py-2.5 text-sm"
+                className="nocturna-input !py-2.5 text-sm"
               >
                 {events.map((ev) => (
                   <option key={ev.id} value={ev.id} className="bg-[#0A0A0A]">

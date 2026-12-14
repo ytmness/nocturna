@@ -39,7 +39,7 @@
 - `PRUEBA_CONEXION_DIRECTA.txt` - Pruebas de conexión
 - `SOLUCION_FINAL_PM2_ENV.txt` - Soluciones alternativas
 - `CORREGIR_ENV_SERVIDOR_PASO_A_PASO.txt` - Pasos para corregir .env
-- `COMANDOS_ACTIVAR_NGINX_SOMNUS.txt` - Configuración Nginx
+- `COMANDOS_ACTIVAR_NGINX_NOCTURNA.txt` - Configuración Nginx
 - `VERIFICACION_FINAL_DOMINIO.txt` - Verificación dominio
 
 ## 🎯 Próximos Pasos:
@@ -56,14 +56,14 @@
 pm2 env 0
 
 # Ver contenido del .env
-cat /var/www/somnus/.env | grep DATABASE_URL
+cat /var/www/nocturna/.env | grep DATABASE_URL
 
 # Probar conexión directa
-cd /var/www/somnus
+cd /var/www/nocturna
 npm run db:generate
 
 # Ver logs de PM2
-pm2 logs somnus --lines 50 | grep -i "error\|fatal\|tenant"
+pm2 logs nocturna --lines 50 | grep -i "error\|fatal\|tenant"
 ```
 
 ## 💡 Posible Solución Final:

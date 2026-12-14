@@ -24,20 +24,20 @@ pm2 --version
 ### Paso 2: Ir al Directorio
 
 ```bash
-cd /var/www/somnus
+cd /var/www/nocturna
 ```
 
 ### Paso 3: Iniciar la Aplicación
 
 ```bash
 # Iniciar aplicación Next.js con PM2
-pm2 start npm --name "somnus" -- start
+pm2 start npm --name "nocturna" -- start
 
 # Ver estado
 pm2 status
 
 # Ver logs para verificar que inició correctamente
-pm2 logs somnus --lines 30
+pm2 logs nocturna --lines 30
 ```
 
 ### Paso 4: Verificar que Funciona
@@ -77,14 +77,14 @@ Si PM2 ya está instalado pero la app no está corriendo:
 # Ver todas las apps
 pm2 list
 
-# Si hay una app "somnus" pero está detenida
-pm2 restart somnus
+# Si hay una app "nocturna" pero está detenida
+pm2 restart nocturna
 
 # Si no existe, crear nueva
-pm2 start npm --name "somnus" -- start
+pm2 start npm --name "nocturna" -- start
 
 # Ver logs
-pm2 logs somnus
+pm2 logs nocturna
 ```
 
 ---
@@ -95,7 +95,7 @@ pm2 logs somnus
 
 ```bash
 # Ver logs de errores
-pm2 logs somnus --err
+pm2 logs nocturna --err
 
 # Verificar que .env existe y está configurado
 ls -la .env
@@ -116,7 +116,7 @@ sudo ss -tlnp | grep :3000
 
 # Si hay otro proceso, detenerlo
 pm2 delete all
-pm2 start npm --name "somnus" -- start
+pm2 start npm --name "nocturna" -- start
 ```
 
 ### Si hay errores de base de datos
@@ -141,7 +141,7 @@ nano .env
 npm install -g pm2
 
 # 2. Ir al directorio
-cd /var/www/somnus
+cd /var/www/nocturna
 
 # 3. Verificar que build existe
 ls -la .next
@@ -150,13 +150,13 @@ ls -la .next
 npm run build
 
 # 4. Iniciar con PM2
-pm2 start npm --name "somnus" -- start
+pm2 start npm --name "nocturna" -- start
 
 # 5. Ver estado
 pm2 status
 
 # 6. Ver logs
-pm2 logs somnus --lines 20
+pm2 logs nocturna --lines 20
 
 # 7. Verificar que responde
 curl http://localhost:3000
@@ -174,10 +174,10 @@ pm2 startup
 ## ✅ Checklist Final
 
 - [ ] PM2 instalado (`pm2 --version`)
-- [ ] App iniciada (`pm2 status` muestra somnus)
+- [ ] App iniciada (`pm2 status` muestra nocturna)
 - [ ] App responde en `http://localhost:3000`
 - [ ] Nginx puede conectarse (`curl http://localhost` funciona)
-- [ ] DNS resuelve correctamente (`nslookup somnus.live`)
+- [ ] DNS resuelve correctamente (`nslookup nocturna.live`)
 - [ ] Parking desactivado en GoDaddy
 - [ ] Sitio accesible desde navegador
 
@@ -189,7 +189,7 @@ Después de que todo esté corriendo:
 
 1. **Espera 5-10 minutos** después de desactivar parking en GoDaddy
 2. **Limpia caché del navegador** completamente
-3. **Abre**: `http://somnus.live`
+3. **Abre**: `http://nocturna.live`
 4. **Debería cargar** tu aplicación Next.js directamente
 
 ---

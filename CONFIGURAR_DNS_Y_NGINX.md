@@ -1,9 +1,9 @@
-# 🌐 Configurar DNS y Nginx para Somnus.live
+# 🌐 Configurar DNS y Nginx para Nocturna.live
 
 ## 📋 Información del Servidor
 
 - **IP del Servidor**: `144.202.72.150`
-- **Dominio**: `somnus.live`
+- **Dominio**: `nocturna.live`
 - **Puerto de la App**: `3000` (Next.js con PM2)
 
 ---
@@ -26,7 +26,7 @@ Ve a tu proveedor de dominio (GoDaddy según los registros que mostraste) y conf
    - Inicia sesión con tu cuenta
 
 2. **Accede a la gestión de DNS**
-   - Busca tu dominio `somnus.live`
+   - Busca tu dominio `nocturna.live`
    - Haz clic en **"DNS"** o **"Manage DNS"**
 
 3. **Configura el registro A para el dominio raíz**
@@ -53,7 +53,7 @@ Ve a tu proveedor de dominio (GoDaddy según los registros que mostraste) y conf
 
 Según lo que mostraste antes, tienes:
 - ✅ `a @ Parked` - **CAMBIAR** a `144.202.72.150`
-- ✅ `cname www somnus.live.` - **CAMBIAR** a registro A con `144.202.72.150`
+- ✅ `cname www nocturna.live.` - **CAMBIAR** a registro A con `144.202.72.150`
 - ✅ `ns @ ns47.domaincontrol.com.` - Dejar como está
 - ✅ `ns @ ns48.domaincontrol.com.` - Dejar como está
 
@@ -81,7 +81,7 @@ systemctl status nginx
 
 ```bash
 # Crear archivo de configuración
-nano /etc/nginx/sites-available/somnus
+nano /etc/nginx/sites-available/nocturna
 ```
 
 **Pega esta configuración:**
@@ -89,11 +89,11 @@ nano /etc/nginx/sites-available/somnus
 ```nginx
 server {
     listen 80;
-    server_name somnus.live www.somnus.live;
+    server_name nocturna.live www.nocturna.live;
 
     # Logs
-    access_log /var/log/nginx/somnus-access.log;
-    error_log /var/log/nginx/somnus-error.log;
+    access_log /var/log/nginx/nocturna-access.log;
+    error_log /var/log/nginx/nocturna-error.log;
 
     # Tamaño máximo de archivos subidos
     client_max_body_size 20M;
@@ -138,7 +138,7 @@ server {
 
 ```bash
 # Crear enlace simbólico
-ln -s /etc/nginx/sites-available/somnus /etc/nginx/sites-enabled/
+ln -s /etc/nginx/sites-available/nocturna /etc/nginx/sites-enabled/
 
 # Eliminar sitio por defecto (opcional)
 rm -f /etc/nginx/sites-enabled/default
@@ -185,7 +185,7 @@ ufw status
 
 ```bash
 pm2 status
-pm2 logs somnus --lines 10
+pm2 logs nocturna --lines 10
 ```
 
 ### 4.2 Verificar que la app responde localmente
@@ -205,8 +205,8 @@ curl http://localhost | head -20
 
 ```bash
 # En Windows PowerShell o CMD
-nslookup somnus.live
-nslookup www.somnus.live
+nslookup nocturna.live
+nslookup www.nocturna.live
 
 # Deberían mostrar: 144.202.72.150
 ```
@@ -214,7 +214,7 @@ nslookup www.somnus.live
 ### 4.5 Probar desde el navegador
 
 1. Espera 5-10 minutos después de cambiar DNS (propagación)
-2. Abre: `http://somnus.live`
+2. Abre: `http://nocturna.live`
 3. Debería cargar tu aplicación
 
 ---
@@ -225,8 +225,8 @@ nslookup www.somnus.live
 
 ```bash
 # Verificar desde el servidor
-dig somnus.live
-nslookup somnus.live
+dig nocturna.live
+nslookup nocturna.live
 
 # Si no funciona, espera más tiempo (hasta 24 horas)
 # O verifica que los registros DNS están correctos en GoDaddy
@@ -252,7 +252,7 @@ netstat -tlnp | grep :80
 pm2 status
 
 # Ver logs de la app
-pm2 logs somnus
+pm2 logs nocturna
 
 # Verificar que responde en localhost:3000
 curl http://localhost:3000
@@ -264,10 +264,10 @@ Esto significa que Nginx no puede conectarse a la app:
 
 ```bash
 # Verificar que PM2 está corriendo
-pm2 restart somnus
+pm2 restart nocturna
 
 # Verificar logs
-pm2 logs somnus --err
+pm2 logs nocturna --err
 
 # Verificar que el puerto 3000 está abierto
 netstat -tlnp | grep :3000
@@ -282,11 +282,11 @@ netstat -tlnp | grep :3000
 apt update && apt install -y nginx
 
 # 2. Crear configuración
-nano /etc/nginx/sites-available/somnus
+nano /etc/nginx/sites-available/nocturna
 # (pegar configuración de arriba)
 
 # 3. Activar sitio
-ln -s /etc/nginx/sites-available/somnus /etc/nginx/sites-enabled/
+ln -s /etc/nginx/sites-available/nocturna /etc/nginx/sites-enabled/
 rm -f /etc/nginx/sites-enabled/default
 nginx -t
 systemctl restart nginx
@@ -315,7 +315,7 @@ Después de que todo funcione, puedes configurar SSL/HTTPS con Let's Encrypt:
 apt install -y certbot python3-certbot-nginx
 
 # Obtener certificado SSL
-certbot --nginx -d somnus.live -d www.somnus.live
+certbot --nginx -d nocturna.live -d www.nocturna.live
 
 # Renovar automáticamente
 certbot renew --dry-run
@@ -329,7 +329,7 @@ certbot renew --dry-run
 - [ ] Registro A para `@` apunta a `144.202.72.150`
 - [ ] Registro A para `www` apunta a `144.202.72.150`
 - [ ] Nginx instalado
-- [ ] Configuración de Nginx creada en `/etc/nginx/sites-available/somnus`
+- [ ] Configuración de Nginx creada en `/etc/nginx/sites-available/nocturna`
 - [ ] Sitio activado con enlace simbólico
 - [ ] Nginx reiniciado y funcionando
 - [ ] Firewall configurado (puertos 22, 80, 443)
@@ -342,6 +342,6 @@ certbot renew --dry-run
 ## 📞 Soporte
 
 Si algo no funciona:
-1. Verifica los logs: `pm2 logs somnus` y `tail -f /var/log/nginx/error.log`
-2. Verifica DNS: `nslookup somnus.live`
+1. Verifica los logs: `pm2 logs nocturna` y `tail -f /var/log/nginx/error.log`
+2. Verifica DNS: `nslookup nocturna.live`
 3. Verifica conectividad: `curl http://localhost:3000`

@@ -1,6 +1,6 @@
 #!/bin/bash
 set -e
-cd /var/www/somnus
+cd /var/www/nocturna
 PK="${STRIPE_PK:?Set STRIPE_PK}"
 SK="${STRIPE_SK:?Set STRIPE_SK}"
 

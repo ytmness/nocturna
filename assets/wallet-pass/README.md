@@ -1,6 +1,6 @@
 # Plantilla de pase de Apple Wallet
 
-`Somnus.pass/` es el *model* que consume `passkit-generator` desde
+`Nocturna.pass/` es el *model* que consume `passkit-generator` desde
 [`lib/services/wallet-pass.ts`](../../lib/services/wallet-pass.ts). Contiene la
 maqueta del pase (colores, tipo, assets) pero **ningún dato de boleto**: los
 campos, el código QR y los identificadores se inyectan en tiempo de ejecución.
@@ -10,10 +10,10 @@ campos, el código QR y los identificadores se inyectan en tiempo de ejecución.
 | Archivo | Qué es |
 | --- | --- |
 | `pass.json` | Base del pase. `passTypeIdentifier` y `teamIdentifier` se sobrescriben en runtime con `APPLE_PASS_TYPE_ID` y `APPLE_PASS_TEAM_ID`. |
-| `icon.png` / `icon@2x.png` / `icon@3x.png` | Monograma Somnus, 29 / 58 / 87 px. Obligatorio para Apple. |
+| `icon.png` / `icon@2x.png` / `icon@3x.png` | Monograma Nocturna, 29 / 58 / 87 px. Obligatorio para Apple. |
 | `logo.png` / `logo@2x.png` / `logo@3x.png` | Wordmark en la cabecera del pase, 160 / 320 / 480 px de ancho. |
 
-Todos los PNG se generan desde `public/assets/SOMNUS LOGO BLANCO.png` con:
+Todos los PNG se generan desde `public/assets/nocturna-logo.png` con:
 
 ```bash
 npm run assets:ios

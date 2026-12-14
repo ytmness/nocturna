@@ -2,11 +2,11 @@
 # Migrar schema public de Supabase Postgres → Postgres local en el VPS.
 # Uso (en el VPS, con vars exportadas):
 #   export SUPABASE_DIRECT_URL='postgres://postgres.[ref]:[pass]@db.[ref].supabase.co:5432/postgres'
-#   export LOCAL_DB_URL='postgresql://somnus_app:PASS@localhost:5432/somnus'
+#   export LOCAL_DB_URL='postgresql://nocturna_app:PASS@localhost:5432/nocturna'
 #   bash scripts/migrate-db-to-vps.sh
 set -euo pipefail
 
-DUMP_DIR="${DUMP_DIR:-/tmp/somnus-db-migrate}"
+DUMP_DIR="${DUMP_DIR:-/tmp/nocturna-db-migrate}"
 DUMP_FILE="${DUMP_DIR}/public.dump"
 mkdir -p "$DUMP_DIR"
 

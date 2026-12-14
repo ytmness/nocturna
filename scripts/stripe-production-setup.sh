@@ -9,11 +9,11 @@
 #   bash scripts/stripe-production-setup.sh
 set -euo pipefail
 
-cd /var/www/somnus
+cd /var/www/nocturna
 
 PK="${STRIPE_PK:?Set STRIPE_PK (pk_live_...)}"
 SK="${STRIPE_SK:?Set STRIPE_SK (sk_live_...)}"
-WEBHOOK_URL="${STRIPE_WEBHOOK_URL:-https://somnus.live/api/stripe/webhook}"
+WEBHOOK_URL="${STRIPE_WEBHOOK_URL:-https://nocturna.live/api/stripe/webhook}"
 PLATFORM_COUNTRY="${STRIPE_PLATFORM_COUNTRY:-MX}"
 
 set_kv() {
@@ -27,7 +27,7 @@ set_kv() {
 }
 
 echo "==> 1/5 Actualizando claves Stripe en .env"
-set_kv "NEXT_PUBLIC_APP_URL" "https://somnus.live"
+set_kv "NEXT_PUBLIC_APP_URL" "https://nocturna.live"
 set_kv "NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY" "$PK"
 set_kv "STRIPE_PUBLISHABLE_KEY" "$PK"
 set_kv "STRIPE_SECRET_KEY" "$SK"
@@ -114,8 +114,8 @@ else
 fi
 
 echo "==> 5/5 Reiniciando PM2"
-pm2 restart somnus --update-env
+pm2 restart nocturna --update-env
 sleep 2
-PUBLIC=$(curl -s https://somnus.live/api/payments/stripe/public-config)
+PUBLIC=$(curl -s https://nocturna.live/api/payments/stripe/public-config)
 echo "public-config: $PUBLIC"
 echo "DONE"

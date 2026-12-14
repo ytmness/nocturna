@@ -5,7 +5,7 @@
 Si logras conectar con Prisma, simplemente ejecuta:
 
 ```bash
-cd /var/www/somnus
+cd /var/www/nocturna
 npm run db:push
 ```
 
@@ -25,7 +25,7 @@ Si Prisma no funciona, puedes ejecutar el SQL directamente en Supabase:
 
 ### Paso 2: Copiar y Pegar el SQL
 
-Copia todo el contenido del archivo `scripts/create-schema-somnus.sql` y pégalo en el SQL Editor.
+Copia todo el contenido del archivo `scripts/create-schema-nocturna.sql` y pégalo en el SQL Editor.
 
 ### Paso 3: Ejecutar
 
@@ -40,7 +40,7 @@ Haz clic en **"Run"** o presiona `Ctrl + Enter`.
 psql "postgres://postgres:5S73wOjVjiSyRvFV@aws-0-us-east-1.pooler.supabase.com:5432/postgres"
 
 # O si tienes el archivo SQL en el servidor
-psql "postgres://postgres:5S73wOjVjiSyRvFV@aws-0-us-east-1.pooler.supabase.com:5432/postgres" -f /var/www/somnus/scripts/create-schema-somnus.sql
+psql "postgres://postgres:5S73wOjVjiSyRvFV@aws-0-us-east-1.pooler.supabase.com:5432/postgres" -f /var/www/nocturna/scripts/create-schema-nocturna.sql
 ```
 
 ---
@@ -72,7 +72,7 @@ Después de crear las tablas, crea los usuarios admin y vendedor:
 -- Puedes usar Node.js para esto:
 
 -- En el servidor:
-cd /var/www/somnus
+cd /var/www/nocturna
 node -e "const bcrypt = require('bcrypt'); console.log(bcrypt.hashSync('admin123', 10));"
 node -e "const bcrypt = require('bcrypt'); console.log(bcrypt.hashSync('vendedor123', 10));"
 

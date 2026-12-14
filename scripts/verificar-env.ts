@@ -16,7 +16,7 @@ const optional: Record<string, string> = {
   GOOGLE_CLIENT_SECRET: "OAuth Google secret",
   APPLE_ID: "Sign in with Apple",
   SMTP_HOST: "SMTP / Postfix (OTP, reset, recibos)",
-  EMAIL_FROM: "Remitente (p.ej. Somnus <tickets@somnus.live>)",
+  EMAIL_FROM: "Remitente (p.ej. Nocturna <tickets@nocturna.live>)",
   UPLOAD_DIR: "Carpeta de uploads locales",
   NEXT_PUBLIC_APP_URL: "URL pública de la app",
 };

@@ -7,28 +7,28 @@
 npm install -g dotenv-cli
 
 # Detener PM2
-pm2 stop somnus
-pm2 delete somnus
+pm2 stop nocturna
+pm2 delete nocturna
 
 # Iniciar con dotenv-cli
-cd /var/www/somnus
-pm2 start "dotenv -e .env -- npm start" --name "somnus"
+cd /var/www/nocturna
+pm2 start "dotenv -e .env -- npm start" --name "nocturna"
 
 # Guardar
 pm2 save
 
 # Ver logs
 sleep 5
-pm2 logs somnus --lines 30
+pm2 logs nocturna --lines 30
 
 # ============================================
 # Opción 2: Si dotenv-cli no funciona, usar script mejorado
 # ============================================
 
 # Crear script mejorado
-cat > /var/www/somnus/start.sh << 'EOF'
+cat > /var/www/nocturna/start.sh << 'EOF'
 #!/bin/bash
-cd /var/www/somnus
+cd /var/www/nocturna
 
 # Cargar variables de entorno del .env
 set -a
@@ -39,12 +39,12 @@ set +a
 npm start
 EOF
 
-chmod +x /var/www/somnus/start.sh
+chmod +x /var/www/nocturna/start.sh
 
 # Detener y reiniciar
-pm2 stop somnus
-pm2 delete somnus
-pm2 start /var/www/somnus/start.sh --name "somnus"
+pm2 stop nocturna
+pm2 delete nocturna
+pm2 start /var/www/nocturna/start.sh --name "nocturna"
 pm2 save
 
 # ============================================
@@ -52,11 +52,11 @@ pm2 save
 # ============================================
 
 # Regenerar Prisma Client para asegurar que tiene las variables correctas
-cd /var/www/somnus
+cd /var/www/nocturna
 npm run db:generate
 
 # Reiniciar PM2
-pm2 restart somnus
+pm2 restart nocturna
 
 # ============================================
 # Opción 4: Verificar variables en tiempo de ejecución

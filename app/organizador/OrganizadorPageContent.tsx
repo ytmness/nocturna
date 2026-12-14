@@ -12,6 +12,7 @@ import { PendingApprovalsManager } from "@/components/admin/PendingApprovalsMana
 import { StaffManager } from "@/components/admin/StaffManager";
 import { VenuesManager } from "@/components/admin/VenuesManager";
 import { formatStripeRequirements } from "@/lib/payments/stripe-requirements";
+import { CodiCommissionPanel } from "@/components/organizador/CodiCommissionPanel";
 import { ProductTour } from "@/components/onboarding/ProductTour";
 import { useProductTour } from "@/components/onboarding/useProductTour";
 import { ORGANIZER_TOUR } from "@/components/onboarding/tours";
@@ -67,6 +68,11 @@ export default function OrganizadorPageContent() {
   const [activeTab, setActiveTab] = useState<
     "eventos" | "mensajes" | "aprobaciones"
   >("eventos");
+  const [paymentsProvider, setPaymentsProvider] = useState<"codi" | "stripe">(
+    "codi"
+  );
+  const [codiReady, setCodiReady] = useState(false);
+  const [publishBlocked, setPublishBlocked] = useState(false);
 
   const loadOrganizations = useCallback(async () => {
     try {
@@ -78,19 +84,64 @@ export default function OrganizadorPageContent() {
     }
   }, []);
 
+  const loadCodiStatus = useCallback(async () => {
+    try {
+      const res = await fetch("/api/organizers/codi/status", {
+        credentials: "include",
+        cache: "no-store",
+      });
+      const json = await res.json();
+      if (!res.ok) return;
+      const status = json.account?.peyCodiStatus;
+      setCodiReady(
+        !!(
+          json.account?.peyBankAccountId &&
+          (status === "ACTIVE" || status === "MOCK_ACTIVE")
+        )
+      );
+      setPublishBlocked(!!json.publishBlocked);
+      if (json.provider === "stripe" || json.provider === "codi") {
+        setPaymentsProvider(json.provider);
+      }
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
   const loadStatus = useCallback(async () => {
     try {
-      const res = await fetch("/api/organizers/stripe/onboard", {
-        credentials: "include",
+      const cfgRes = await fetch("/api/payments/public-config", {
+        cache: "no-store",
       });
-      if (res.status === 401) {
-        router.push("/login");
-        return;
-      }
-      const json = await res.json();
-      setData(json);
-      if (json.status?.isReady || json.status?.stripeAccountId) {
-        setShowPayments(true);
+      const cfg = await cfgRes.json().catch(() => ({}));
+      const provider =
+        cfg?.provider === "stripe" ? "stripe" : ("codi" as const);
+      setPaymentsProvider(provider);
+
+      if (provider === "stripe") {
+        const res = await fetch("/api/organizers/stripe/onboard", {
+          credentials: "include",
+        });
+        if (res.status === 401) {
+          router.push("/login");
+          return;
+        }
+        const json = await res.json();
+        setData(json);
+        if (json.status?.isReady || json.status?.stripeAccountId) {
+          setShowPayments(true);
+        }
+      } else {
+        const res = await fetch("/api/organizers/stripe/onboard", {
+          credentials: "include",
+        });
+        if (res.status === 401) {
+          router.push("/login");
+          return;
+        }
+        const json = await res.json();
+        setData(json);
+        await loadCodiStatus();
       }
       await loadOrganizations();
     } catch {
@@ -98,7 +149,7 @@ export default function OrganizadorPageContent() {
     } finally {
       setLoading(false);
     }
-  }, [router, loadOrganizations]);
+  }, [router, loadOrganizations, loadCodiStatus]);
 
   useEffect(() => {
     void loadStatus();
@@ -166,7 +217,7 @@ export default function OrganizadorPageContent() {
 
   if (loading) {
     return (
-      <div className="min-h-screen somnus-bg-main flex items-center justify-center">
+      <div className="min-h-screen nocturna-bg-main flex items-center justify-center">
         <div className="w-12 h-12 border-2 border-white/30 border-t-white rounded-full animate-spin" />
       </div>
     );
@@ -174,17 +225,20 @@ export default function OrganizadorPageContent() {
 
   const hasOrganizer = data?.hasOrganizer ?? false;
   const status = data?.status;
-  const isReady = status?.isReady;
+  const stripeReady = !!status?.isReady;
+  const paymentsReady =
+    paymentsProvider === "codi" ? codiReady : stripeReady;
+  const isReady = stripeReady;
 
   return (
-    <div className="min-h-screen somnus-bg-main text-white">
+    <div className="min-h-screen nocturna-bg-main text-white">
       <header className="border-b border-white/10 py-6 px-4">
         <div className="max-w-4xl mx-auto flex justify-between items-center">
           <Link
             href="/"
             className="text-white/80 hover:text-white text-sm uppercase tracking-wider"
           >
-            ← SOMNUS
+            ← NOCTURNA
           </Link>
           <div className="flex items-center gap-4">
             <Link
@@ -214,13 +268,13 @@ export default function OrganizadorPageContent() {
 
       <main className="max-w-4xl mx-auto px-4 py-10 space-y-8">
         {!hasOrganizer ? (
-          <section className="somnus-card p-8 sm:p-12 text-center space-y-6">
+          <section className="nocturna-card p-8 sm:p-12 text-center space-y-6">
             <div className="w-16 h-16 border-2 border-white/30 rounded-full flex items-center justify-center mx-auto">
               <Sparkles className="w-8 h-8 text-white/80" />
             </div>
             <div>
               <h1 className="text-3xl font-bold uppercase tracking-wider mb-3">
-                Publica tus eventos en Somnus
+                Publica tus eventos en Nocturna
               </h1>
               <p className="text-white/60 max-w-lg mx-auto">
                 Crea tu marca, publica eventos y cobra boletos en línea. Solo configura
@@ -234,14 +288,14 @@ export default function OrganizadorPageContent() {
               </li>
               <li className="flex items-start gap-3">
                 <Calendar className="w-5 h-5 flex-shrink-0 mt-0.5 text-white/50" />
-                Stripe Connect solo cuando quieras recibir pagos
+                Cobra con CoDi (o Stripe si está activado) cuando estés listo
               </li>
             </ul>
             <button
               type="button"
               onClick={handleStartPublishing}
               disabled={starting}
-              className="somnus-btn px-10 py-4 disabled:opacity-50"
+              className="nocturna-btn px-10 py-4 disabled:opacity-50"
             >
               {starting ? "Activando..." : "Comenzar a publicar"}
             </button>
@@ -258,14 +312,14 @@ export default function OrganizadorPageContent() {
               <div>
                 <div className="flex items-center gap-2">
                   <h1 className="text-3xl font-bold uppercase tracking-wider">
-                    Publish events
+                    Publicar eventos
                   </h1>
                   <button
                     type="button"
                     onClick={tour.start}
-                    className="somnus-nav-link p-1.5 text-white/50 hover:text-white"
-                    aria-label="Replay tutorial"
-                    title="Replay tutorial"
+                    className="nocturna-nav-link p-1.5 text-white/50 hover:text-white"
+                    aria-label="Repetir tutorial"
+                    title="Repetir tutorial"
                   >
                     <HelpCircle className="w-5 h-5" aria-hidden />
                   </button>
@@ -283,12 +337,12 @@ export default function OrganizadorPageContent() {
               />
             </div>
 
-            <section className="somnus-card p-6" data-tour="org-venues">
+            <section className="nocturna-card p-6" data-tour="org-venues">
               <VenuesManager />
             </section>
 
-            <section className="somnus-card p-6" data-tour="org-team">
-              <h2 className="text-xl font-semibold mb-4">Team</h2>
+            <section className="nocturna-card p-6" data-tour="org-team">
+              <h2 className="text-xl font-semibold mb-4">Equipo</h2>
               <StaffManager mode="organizer" />
             </section>
 
@@ -305,7 +359,7 @@ export default function OrganizadorPageContent() {
                     : "border-transparent text-white/50 hover:text-white/80"
                 }`}
               >
-                Events
+                Eventos
               </button>
               <button
                 type="button"
@@ -316,7 +370,7 @@ export default function OrganizadorPageContent() {
                     : "border-transparent text-white/50 hover:text-white/80"
                 }`}
               >
-                Messages
+                Mensajes
               </button>
               <button
                 type="button"
@@ -327,13 +381,15 @@ export default function OrganizadorPageContent() {
                     : "border-transparent text-white/50 hover:text-white/80"
                 }`}
               >
-                Approvals
+                Aprobaciones
               </button>
             </div>
 
             {activeTab === "eventos" ? (
               <OrganizerEventsManager
-                stripeReady={!!isReady}
+                paymentsReady={paymentsReady}
+                paymentsProvider={paymentsProvider}
+                publishBlocked={publishBlocked}
                 organizations={organizations}
                 onRefreshOrgs={() => void loadOrganizations()}
               />
@@ -348,18 +404,21 @@ export default function OrganizadorPageContent() {
               <PendingApprovalsManager />
             )}
 
-            <section className="somnus-card overflow-hidden" data-tour="org-stripe">
+            {paymentsProvider === "codi" && <CodiCommissionPanel />}
+
+            {paymentsProvider === "stripe" && (
+            <section className="nocturna-card overflow-hidden" data-tour="org-stripe">
               <button
                 type="button"
                 onClick={() => setShowPayments((v) => !v)}
                 className="w-full flex items-center justify-between p-6 text-left hover:bg-white/5 transition-colors"
               >
                 <div>
-                  <h2 className="text-xl font-semibold">Set up payments (Stripe)</h2>
+                  <h2 className="text-xl font-semibold">Configurar pagos (Stripe)</h2>
                   <p className="text-white/50 text-sm mt-1">
                     {isReady
-                      ? "Account connected and ready"
-                      : "Optional until you want to charge for events"}
+                      ? "Cuenta conectada y lista"
+                      : "Opcional hasta que quieras cobrar eventos"}
                   </p>
                 </div>
                 {showPayments ? (
@@ -390,7 +449,7 @@ export default function OrganizadorPageContent() {
                           </p>
                           <p className="text-amber-100/80 mb-2">
                             Stripe te pedirá estos datos en su formulario seguro
-                            (incluye banco, identificación y dirección). Somnus no
+                            (incluye banco, identificación y dirección). Nocturna no
                             guarda esa información.
                           </p>
                           <ul className="list-disc list-inside space-y-1">
@@ -428,9 +487,10 @@ export default function OrganizadorPageContent() {
                 </div>
               )}
             </section>
+            )}
 
             {data?.recentSales && data.recentSales.length > 0 && (
-              <section className="somnus-card p-6">
+              <section className="nocturna-card p-6">
                 <h2 className="text-xl font-semibold mb-4">Ventas recientes</h2>
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">

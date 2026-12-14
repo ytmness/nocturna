@@ -23,23 +23,23 @@ pm2 --version
 ### Paso 2: Ir al Directorio de la App
 
 ```bash
-cd /var/www/somnus
+cd /var/www/nocturna
 ```
 
 ### Paso 3: Iniciar la Aplicación con PM2
 
 ```bash
 # Iniciar aplicación
-pm2 start npm --name "somnus" -- start
+pm2 start npm --name "nocturna" -- start
 
 # O si ya existe, reiniciarla
-pm2 restart somnus
+pm2 restart nocturna
 
 # Ver estado
 pm2 status
 
 # Ver logs
-pm2 logs somnus --lines 20
+pm2 logs nocturna --lines 20
 ```
 
 ### Paso 4: Configurar PM2 para Iniciar al Arrancar
@@ -75,7 +75,7 @@ curl http://localhost
 
 ```bash
 # Ver logs detallados
-pm2 logs somnus --err
+pm2 logs nocturna --err
 
 # Verificar que el build existe
 ls -la .next
@@ -84,7 +84,7 @@ ls -la .next
 npm run build
 
 # Intentar iniciar de nuevo
-pm2 restart somnus
+pm2 restart nocturna
 ```
 
 ### Si el puerto 3000 está ocupado
@@ -100,13 +100,13 @@ sudo ss -tlnp | grep :3000
 
 ```bash
 # Ver todos los logs
-pm2 logs somnus
+pm2 logs nocturna
 
 # Ver solo errores
-pm2 logs somnus --err
+pm2 logs nocturna --err
 
 # Ver últimas 50 líneas
-pm2 logs somnus --lines 50
+pm2 logs nocturna --lines 50
 ```
 
 ---
@@ -118,7 +118,7 @@ pm2 logs somnus --lines 50
 npm install -g pm2
 
 # 2. Ir al directorio
-cd /var/www/somnus
+cd /var/www/nocturna
 
 # 3. Verificar que existe .next (build)
 ls -la .next
@@ -127,13 +127,13 @@ ls -la .next
 npm run build
 
 # 4. Iniciar con PM2
-pm2 start npm --name "somnus" -- start
+pm2 start npm --name "nocturna" -- start
 
 # 5. Ver estado
 pm2 status
 
 # 6. Ver logs
-pm2 logs somnus --lines 20
+pm2 logs nocturna --lines 20
 
 # 7. Verificar que responde
 curl http://localhost:3000
@@ -152,7 +152,7 @@ pm2 startup
 
 - [ ] PM2 instalado (`pm2 --version`)
 - [ ] Build existe (`.next` folder)
-- [ ] App iniciada con PM2 (`pm2 status` muestra somnus)
+- [ ] App iniciada con PM2 (`pm2 status` muestra nocturna)
 - [ ] App responde en `http://localhost:3000`
 - [ ] Nginx puede conectarse (`curl http://localhost` funciona)
 - [ ] PM2 configurado para iniciar al arrancar (`pm2 startup`)
@@ -167,4 +167,4 @@ Si necesitas Apache para otros sitios, puedes:
 2. **Configurar Apache en otro puerto** (8080) y usar Nginx en 80
 3. **Usar Nginx como proxy principal** y configurar Apache para dominios específicos
 
-Por ahora, deja Apache detenido hasta que somnus.live funcione correctamente.
+Por ahora, deja Apache detenido hasta que nocturna.live funcione correctamente.

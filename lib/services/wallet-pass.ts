@@ -20,7 +20,7 @@ const PASS_MODEL_DIR = path.join(
   process.cwd(),
   "assets",
   "wallet-pass",
-  "Somnus.pass"
+  "Nocturna.pass"
 );
 
 export class WalletPassUnavailableError extends Error {
@@ -165,7 +165,7 @@ export async function buildTicketPass(
       teamIdentifier: config.teamIdentifier,
       serialNumber: ticket.id,
       description: `Boleto ${event.name}`,
-      organizationName: "Somnus",
+      organizationName: "Nocturna",
     }
   );
 
@@ -250,6 +250,6 @@ export async function buildTicketPass(
 
   return {
     buffer: pass.getAsBuffer(),
-    fileName: `somnus-${ticket.ticketNumber}.pkpass`,
+    fileName: `nocturna-${ticket.ticketNumber}.pkpass`,
   };
 }

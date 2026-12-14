@@ -68,16 +68,16 @@ export default function EventGalleryPage() {
   }, [lightbox, images.length, closeLightbox]);
 
   return (
-    <div className="min-h-screen somnus-bg-main text-white">
+    <div className="min-h-screen nocturna-bg-main text-white">
       <div className="relative">
         <SiteHeader eventsHref="/" />
       </div>
 
-      <main className="somnus-page-under-header max-w-5xl mx-auto px-4 pb-16">
+      <main className="nocturna-page-under-header max-w-5xl mx-auto px-4 pb-16">
         <button
           type="button"
           onClick={() => router.push(`/eventos/${eventId}`)}
-          className="somnus-nav-link relative z-0 inline-flex items-center gap-2 text-white/70 hover:text-white text-sm mb-6"
+          className="nocturna-nav-link relative z-0 inline-flex items-center gap-2 text-white/70 hover:text-white text-sm mb-6"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden />
           Back to event

@@ -3,7 +3,8 @@ import { prisma } from "@/lib/db/prisma";
 import { getSession } from "@/lib/auth/session";
 import { generateQRHash } from "@/lib/services/qr-generator";
 import { calculateSaleAmounts } from "@/lib/payments/commissions";
-import { isStripeEnabled } from "@/lib/payments/config";
+import { isOnlinePaymentsEnabled, getPaymentsProvider } from "@/lib/payments/config";
+import { providerLabel } from "@/lib/payments/codi-config";
 import {
   effectiveTicketPriceAt,
   priceForGuestCount,
@@ -341,11 +342,11 @@ export async function POST(request: NextRequest) {
       ? Math.max(0, Math.round((fullSubtotal - chargeSubtotal) * 100))
       : null;
 
-    if (!isStripeEnabled()) {
+    if (!isOnlinePaymentsEnabled()) {
       return NextResponse.json(
         {
           error:
-            "El pago con tarjeta no está disponible. Contacta al administrador.",
+            "El pago en línea no está disponible. Contacta al administrador.",
         },
         { status: 503 }
       );
@@ -419,7 +420,7 @@ export async function POST(request: NextRequest) {
         total,
         platformFeeAmount: useOnlinePayment ? amounts.platformFeePesos : null,
         organizerNetAmount: useOnlinePayment ? amounts.organizerNetPesos : null,
-        paymentProvider: useOnlinePayment ? "stripe" : null,
+        paymentProvider: useOnlinePayment ? providerLabel(getPaymentsProvider()) : null,
         buyerName,
         buyerEmail,
         buyerPhone: buyerPhone || null,
