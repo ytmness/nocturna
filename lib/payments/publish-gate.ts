@@ -92,7 +92,7 @@ export async function assertOrganizerCodiReady(organizerId: string): Promise<
       ok: false,
       code: "CODI_REQUIRED",
       message:
-        "Registra tu CLABE de CoDi en el panel (y espera a que Banxico la active) antes de crear o publicar eventos.",
+        "Registra tu CLABE de CoDi en el panel (y espera a que Banxico la active) antes de publicar eventos. Mientras tanto puedes guardar borradores.",
     };
   }
   return { ok: true };

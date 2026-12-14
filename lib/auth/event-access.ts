@@ -34,66 +34,98 @@ export async function ensureOrganizerProfile(user: SessionUser) {
   return organizer;
 }
 
-export async function assertOrganizerCanCreateEvents(userId: string): Promise<
+type GateFail = {
+  ok: false;
+  code: "ORG_REQUIRED" | "STRIPE_REQUIRED" | "CODI_REQUIRED" | "COMMISSION_UNPAID";
+  message: string;
+};
+
+async function requireOrganizerWithOrg(
+  userId: string
+): Promise<
   | { ok: true; organizer: NonNullable<Awaited<ReturnType<typeof getOrganizerForUser>>> }
-  | { ok: false; code: "ORG_REQUIRED" | "STRIPE_REQUIRED" | "CODI_REQUIRED" | "COMMISSION_UNPAID"; message: string }
+  | GateFail
 > {
   const organizer = await getOrganizerForUser(userId);
 
-  if (!organizer) {
+  if (!organizer || !organizer.organizations.length) {
     return {
       ok: false,
       code: "ORG_REQUIRED",
-      message: "Debes crear al menos una organización antes de publicar eventos.",
+      message:
+        "Debes crear al menos una organización antes de crear o publicar eventos.",
     };
-  }
-
-  if (!organizer.organizations.length) {
-    return {
-      ok: false,
-      code: "ORG_REQUIRED",
-      message: "Debes crear al menos una organización antes de publicar eventos.",
-    };
-  }
-
-  if (getPaymentsProvider() === "codi") {
-    const codi = await assertOrganizerCodiReady(organizer.id);
-    if (!codi.ok) {
-      return codi;
-    }
-  } else {
-    if (!organizer.stripeAccountId) {
-      return {
-        ok: false,
-        code: "STRIPE_REQUIRED",
-        message: "Conecta tu cuenta de Stripe antes de crear eventos.",
-      };
-    }
-
-    const status = await syncOrganizerStripeStatus(organizer.id);
-    if (!status.isReady) {
-      return {
-        ok: false,
-        code: "STRIPE_REQUIRED",
-        message: "Completa la configuración de Stripe antes de crear eventos.",
-      };
-    }
   }
 
   return { ok: true, organizer };
 }
 
+async function assertStripeReadyForOrganizer(
+  organizer: NonNullable<Awaited<ReturnType<typeof getOrganizerForUser>>>
+): Promise<{ ok: true } | GateFail> {
+  if (!organizer.stripeAccountId) {
+    return {
+      ok: false,
+      code: "STRIPE_REQUIRED",
+      message: "Conecta tu cuenta de Stripe antes de crear eventos.",
+    };
+  }
+
+  const status = await syncOrganizerStripeStatus(organizer.id);
+  if (!status.isReady) {
+    return {
+      ok: false,
+      code: "STRIPE_REQUIRED",
+      message: "Completa la configuración de Stripe antes de crear eventos.",
+    };
+  }
+  return { ok: true };
+}
+
+/**
+ * Crear eventos (incluye borradores).
+ * En CoDi: solo exige organización — la CLABE puede tardar hasta 5 días hábiles
+ * en Banxico, así que se pueden armar borradores mientras tanto.
+ * En Stripe: sigue exigiendo onboarding listo (flujo histórico).
+ */
+export async function assertOrganizerCanCreateEvents(userId: string): Promise<
+  | { ok: true; organizer: NonNullable<Awaited<ReturnType<typeof getOrganizerForUser>>> }
+  | GateFail
+> {
+  const base = await requireOrganizerWithOrg(userId);
+  if (!base.ok) return base;
+
+  if (getPaymentsProvider() === "codi") {
+    return base;
+  }
+
+  const stripe = await assertStripeReadyForOrganizer(base.organizer);
+  if (!stripe.ok) return stripe;
+  return base;
+}
+
+/**
+ * Publicar eventos: pagos listos + sin comisión CoDi pendiente.
+ */
 export async function assertOrganizerCanPublishEvents(userId: string): Promise<
   | { ok: true; organizer: NonNullable<Awaited<ReturnType<typeof getOrganizerForUser>>> }
-  | { ok: false; code: "ORG_REQUIRED" | "STRIPE_REQUIRED" | "CODI_REQUIRED" | "COMMISSION_UNPAID"; message: string }
+  | GateFail
 > {
-  const created = await assertOrganizerCanCreateEvents(userId);
-  if (!created.ok) return created;
-  const unpaid = await assertOrganizerHasNoUnpaidCommission(created.organizer.id);
-  if (!unpaid.ok) {
-    return unpaid;
+  const base = await requireOrganizerWithOrg(userId);
+  if (!base.ok) return base;
+
+  if (getPaymentsProvider() === "codi") {
+    const codi = await assertOrganizerCodiReady(base.organizer.id);
+    if (!codi.ok) return codi;
+  } else {
+    const stripe = await assertStripeReadyForOrganizer(base.organizer);
+    if (!stripe.ok) return stripe;
   }
-  return created;
+
+  const unpaid = await assertOrganizerHasNoUnpaidCommission(base.organizer.id);
+  if (!unpaid.ok) return unpaid;
+
+  return base;
 }
 
 export async function userOwnsEvent(
