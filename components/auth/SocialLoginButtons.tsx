@@ -107,7 +107,7 @@ export function SocialLoginButtons({
       await signIn(provider, { callbackUrl });
     } catch (error: unknown) {
       const message =
-        error instanceof Error ? error.message : "Could not sign in";
+        error instanceof Error ? error.message : "No se pudo iniciar sesión";
       toast.error(message);
       setLoadingProvider(null);
     }

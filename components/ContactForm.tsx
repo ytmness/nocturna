@@ -40,7 +40,7 @@ export function ContactForm() {
       const data = await res.json();
 
       if (!res.ok) {
-        throw new Error(data.error || "Could not send message");
+        throw new Error(data.error || "No se pudo enviar el mensaje");
       }
 
       toast.success(data.message || "Thanks! We will be in touch soon.");
@@ -55,7 +55,7 @@ export function ContactForm() {
       });
     } catch (err: unknown) {
       const message =
-        err instanceof Error ? err.message : "Could not send message";
+        err instanceof Error ? err.message : "No se pudo enviar el mensaje";
       toast.error(message);
     } finally {
       setIsSubmitting(false);
