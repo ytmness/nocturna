@@ -1,11 +1,16 @@
 import { prisma } from "@/lib/db/prisma";
 import type { CommissionRule, CommissionType } from "@prisma/client";
-import { calculateServiceFee } from "@/lib/utils";
 import {
   getDefaultPlatformFeePct,
   getPaymentsProvider,
   type PaymentsProvider,
 } from "@/lib/payments/codi-config";
+import {
+  calculateBuyerFeeBreakdown,
+  calculatePlatformFeePesosFromRule,
+  calculateStripeServiceFeePesos,
+  type FeeRuleInput,
+} from "@/lib/payments/fee-math";
 
 export interface CommissionSplit {
   subtotalCents: number;
@@ -71,6 +76,40 @@ export async function resolveCommission(
   return { rule: null, scope: "none" };
 }
 
+/** Serializa la regla para la UI (sin IDs internos sensibles de más). */
+export function toFeeRuleInput(rule: CommissionRule | null): FeeRuleInput {
+  if (!rule || !rule.isActive) return null;
+  return {
+    commissionType: rule.commissionType as CommissionType,
+    commissionPercentage:
+      rule.commissionPercentage != null
+        ? Number(rule.commissionPercentage)
+        : null,
+    commissionFixedAmount:
+      rule.commissionFixedAmount != null
+        ? Number(rule.commissionFixedAmount)
+        : null,
+  };
+}
+
+/**
+ * Payload público para que la UI calcule el mismo total que el servidor.
+ */
+export async function getEventBuyerFeeConfig(eventId: string): Promise<{
+  provider: PaymentsProvider;
+  defaultPlatformFeePct: number;
+  rule: FeeRuleInput;
+  scope: ResolvedCommission["scope"];
+}> {
+  const { rule, scope } = await resolveCommission(eventId);
+  return {
+    provider: getPaymentsProvider(),
+    defaultPlatformFeePct: getDefaultPlatformFeePct(),
+    rule: toFeeRuleInput(rule),
+    scope,
+  };
+}
+
 /**
  * Calcula la comisión de plataforma en centavos a partir de una regla.
  */
@@ -78,35 +117,19 @@ export function calculatePlatformFeeCents(
   subtotalCents: number,
   rule: CommissionRule | null
 ): number {
-  if (!rule || subtotalCents <= 0) return 0;
-
-  const type = rule.commissionType as CommissionType;
-  let feeCents = 0;
-
-  if (type === "PERCENTAGE" || type === "PERCENTAGE_PLUS_FIXED") {
-    const pct = Number(rule.commissionPercentage || 0);
-    feeCents += Math.round(subtotalCents * (pct / 100));
-  }
-
-  if (type === "FIXED" || type === "PERCENTAGE_PLUS_FIXED") {
-    const fixedPesos = Number(rule.commissionFixedAmount || 0);
-    feeCents += Math.round(fixedPesos * 100);
-  }
-
-  if (feeCents >= subtotalCents) {
-    feeCents = Math.max(0, subtotalCents - 1);
-  }
-
-  return feeCents;
+  const pesos = calculatePlatformFeePesosFromRule(
+    subtotalCents / 100,
+    toFeeRuleInput(rule)
+  );
+  return Math.round(pesos * 100);
 }
 
 /**
- * Calcula el cargo de servicio de pasarela (lo que paga el cliente además del subtotal).
- * Cubre Stripe estimado + colchón; ver calculateServiceFee.
+ * Calcula el cargo de servicio de pasarela Stripe (centavos).
  */
 export function calculateServiceFeeCents(subtotalCents: number): number {
   const subtotalPesos = subtotalCents / 100;
-  const { totalCommission } = calculateServiceFee(subtotalPesos);
+  const { totalCommission } = calculateStripeServiceFeePesos(subtotalPesos);
   return Math.round(totalCommission * 100);
 }
 
@@ -120,21 +143,18 @@ export function calculateSplit(
 ): CommissionSplit {
   const includeServiceFee = options?.includeServiceFee ?? true;
   const provider = options?.provider ?? getPaymentsProvider();
-  const subtotalCents = Math.round(subtotalPesos * 100);
-  let platformFeeCents = calculatePlatformFeeCents(subtotalCents, rule);
-  if (provider === "codi" && !rule) {
-    platformFeeCents = Math.round(subtotalCents * getDefaultPlatformFeePct());
-  }
-  // En CoDi no hay comisión de tarjeta: el cliente solo paga la comisión de plataforma.
-  // El organizador recibe el total en su CLABE y después le paga esa comisión a Nocturna.
-  const serviceFeeCents = includeServiceFee
-    ? provider === "codi"
-      ? platformFeeCents
-      : calculateServiceFeeCents(subtotalCents)
-    : 0;
-  const organizerNetCents =
-    provider === "codi" ? subtotalCents : subtotalCents - platformFeeCents;
-  const totalCents = subtotalCents + serviceFeeCents;
+  const breakdown = calculateBuyerFeeBreakdown(subtotalPesos, {
+    provider,
+    rule: toFeeRuleInput(rule),
+    defaultPlatformFeePct: getDefaultPlatformFeePct(),
+    includeServiceFee,
+  });
+
+  const subtotalCents = Math.round(breakdown.subtotalPesos * 100);
+  const platformFeeCents = Math.round(breakdown.platformFeePesos * 100);
+  const organizerNetCents = Math.round(breakdown.organizerNetPesos * 100);
+  const serviceFeeCents = Math.round(breakdown.serviceFeePesos * 100);
+  const totalCents = Math.round(breakdown.totalPesos * 100);
 
   return {
     subtotalCents,
@@ -142,11 +162,11 @@ export function calculateSplit(
     organizerNetCents,
     serviceFeeCents,
     totalCents,
-    subtotalPesos,
-    platformFeePesos: platformFeeCents / 100,
-    organizerNetPesos: organizerNetCents / 100,
-    serviceFeePesos: serviceFeeCents / 100,
-    totalPesos: totalCents / 100,
+    subtotalPesos: breakdown.subtotalPesos,
+    platformFeePesos: breakdown.platformFeePesos,
+    organizerNetPesos: breakdown.organizerNetPesos,
+    serviceFeePesos: breakdown.serviceFeePesos,
+    totalPesos: breakdown.totalPesos,
   };
 }
 
