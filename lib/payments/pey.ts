@@ -276,6 +276,32 @@ export async function getTransaction(id: string): Promise<PeyTransaction> {
   return peyFetch<PeyTransaction>(`/transaction/${encodeURIComponent(id)}`);
 }
 
+export interface PeyQrTransactionsPage {
+  items: PeyTransaction[];
+  nextToken?: string | null;
+  mock?: boolean;
+}
+
+/**
+ * Lista transacciones de un QR CoDi (GET /transaction/codi/qr/{id}).
+ * Un QR puede pagarse más de una vez antes de caducar; tomamos la más reciente PAID.
+ */
+export async function getCodiQrTransactions(
+  qrId: string,
+  nextToken?: string | null
+): Promise<PeyQrTransactionsPage> {
+  if (isPeyMock() || qrId.startsWith("mock-qr-")) {
+    return { items: [], nextToken: null, mock: true };
+  }
+  const qs =
+    nextToken != null && nextToken !== ""
+      ? `?nextToken=${encodeURIComponent(nextToken)}`
+      : "";
+  return peyFetch<PeyQrTransactionsPage>(
+    `/transaction/codi/qr/${encodeURIComponent(qrId)}${qs}`
+  );
+}
+
 /**
  * PNG 1x1 casi vacío + el payload en un comentario no es un QR real.
  * En mock devolvemos un PNG mínimo válido para que <img> no se rompa;

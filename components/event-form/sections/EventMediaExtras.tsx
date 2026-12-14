@@ -195,7 +195,7 @@ export function EventMediaExtras({ data, onChange }: EventMediaExtrasProps) {
                 <p className="text-xs text-white/50 pt-1">Artist {index + 1}</p>
                 <button
                   type="button"
-                  aria-label="Remove artist"
+                  aria-label="Quitar artista"
                   onClick={() =>
                     onChange({
                       artists: artists

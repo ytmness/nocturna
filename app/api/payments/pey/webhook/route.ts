@@ -50,21 +50,40 @@ export async function POST(request: NextRequest) {
     parsed.transactionId ||
     `${parsed.type}-${Date.now()}`;
 
-  try {
-    await prisma.paymentWebhookEvent.create({
-      data: {
-        provider: "pey",
-        providerEventId,
-        type: parsed.type || "pey.unknown",
-        payload: payload as object,
-      },
-    });
-  } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err);
-    if (msg.includes("Unique") || msg.includes("unique")) {
-      return NextResponse.json({ received: true, duplicate: true });
+  // Idempotencia: si ya se procesó con éxito, no rehacer.
+  // Si el insert previo quedó sin processedAt (falló a mitad), reintentamos.
+  const existing = await prisma.paymentWebhookEvent.findUnique({
+    where: { providerEventId },
+  });
+  if (existing?.processedAt) {
+    return NextResponse.json({ received: true, duplicate: true });
+  }
+
+  let eventRow = existing;
+  if (!eventRow) {
+    try {
+      eventRow = await prisma.paymentWebhookEvent.create({
+        data: {
+          provider: "pey",
+          providerEventId,
+          type: parsed.type || "pey.unknown",
+          payload: payload as object,
+        },
+      });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (msg.includes("Unique") || msg.includes("unique")) {
+        const raced = await prisma.paymentWebhookEvent.findUnique({
+          where: { providerEventId },
+        });
+        if (raced?.processedAt) {
+          return NextResponse.json({ received: true, duplicate: true });
+        }
+        eventRow = raced;
+      } else {
+        throw err;
+      }
     }
-    throw err;
   }
 
   try {
@@ -73,8 +92,16 @@ export async function POST(request: NextRequest) {
     } else if (isPaymentEvent(parsed.type, parsed.status)) {
       await settlePaymentFromWebhook(parsed);
     }
+
+    if (eventRow) {
+      await prisma.paymentWebhookEvent.update({
+        where: { id: eventRow.id },
+        data: { processedAt: new Date() },
+      });
+    }
   } catch (err) {
     console.error("[pey/webhook] handler error:", err);
+    // No marcamos processedAt: Pey puede reintentar y aún cumplir la venta.
     return NextResponse.json(
       { error: err instanceof Error ? err.message : "Error al procesar webhook" },
       { status: 500 }
@@ -154,6 +181,25 @@ async function settlePaymentFromWebhook(
     return;
   }
 
+  // Un QR de Pey puede pagarse más de una vez antes de caducar.
+  // Para ventas: solo la primera cumple; pagos extra se ignoran.
+  if (charge.kind === "SALE" && charge.saleId) {
+    const sale = await prisma.sale.findUnique({
+      where: { id: charge.saleId },
+      select: { status: true },
+    });
+    if (sale?.status === "COMPLETED" || charge.status === "PAID") {
+      // Aun así enlazamos el transactionId si llega uno nuevo (auditoría).
+      if (parsed.transactionId && !charge.peyTransactionId) {
+        await prisma.codiCharge.update({
+          where: { id: charge.id },
+          data: { peyTransactionId: parsed.transactionId },
+        });
+      }
+      return;
+    }
+  }
+
   if (parsed.amount != null) {
     const expected = Number(charge.amountPesos);
     if (Math.abs(expected - Number(parsed.amount)) > 0.05) {
@@ -203,6 +249,9 @@ async function settlePaymentFromWebhook(
   }
 
   if (charge.kind === "SETTLEMENT" && charge.settlementId) {
+    if (charge.status === "PAID") {
+      // settlement ya pagado: idempotente
+    }
     await recordSettlementPaid({
       settlementId: charge.settlementId,
       peyTransactionId: txnId || undefined,

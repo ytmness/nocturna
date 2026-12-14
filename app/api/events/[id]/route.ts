@@ -3,7 +3,10 @@ import { randomUUID } from "crypto";
 import { prisma } from "@/lib/db/prisma";
 import { getSession, hasRole } from "@/lib/auth/session";
 import { updateEventSchema } from "@/lib/validations/schemas";
-import { userOwnsEvent, assertOrganizerHasNoUnpaidCommission } from "@/lib/auth/event-access";
+import {
+  userOwnsEvent,
+  assertOrganizerCanPublishEvents,
+} from "@/lib/auth/event-access";
 import { hashTicketPassword, optionalDate } from "@/lib/ticket-access";
 import {
   mapTicketTypeCreateData,
@@ -69,6 +72,11 @@ export async function GET(
       return NextResponse.json({ error: "Evento no encontrado" }, { status: 404 });
     }
 
+    const { getEventBuyerFeeConfig } = await import(
+      "@/lib/payments/commissions"
+    );
+    const buyerFee = await getEventBuyerFeeConfig(params.id);
+
     const sanitized = {
       ...event,
       ticketTypes: event.ticketTypes.map((tt) => {
@@ -81,6 +89,7 @@ export async function GET(
           passwordHash: undefined,
         };
       }),
+      buyerFee,
     };
 
     return NextResponse.json({ success: true, data: sanitized });
@@ -244,18 +253,12 @@ export async function PATCH(
         statusActive.status === "PUBLISHED" &&
         existingMeta?.status !== "PUBLISHED"
       ) {
-        const ev = await prisma.event.findUnique({
-          where: { id: params.id },
-          select: { organizerId: true },
-        });
-        if (ev?.organizerId) {
-          const unpaid = await assertOrganizerHasNoUnpaidCommission(ev.organizerId);
-          if (!unpaid.ok) {
-            return NextResponse.json(
-              { error: unpaid.message, code: unpaid.code },
-              { status: 403 }
-            );
-          }
+        const publishGate = await assertOrganizerCanPublishEvents(user!.id);
+        if (!publishGate.ok) {
+          return NextResponse.json(
+            { error: publishGate.message, code: publishGate.code },
+            { status: 403 }
+          );
         }
       }
       if (eventData.status !== undefined) updateData.status = statusActive.status;

@@ -48,7 +48,7 @@ function VerificarEmailContent() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || "Could not verify code");
+        throw new Error(data.error || "No se pudo verificar el código");
       }
 
       toast.success("Email verified!");
@@ -63,7 +63,7 @@ function VerificarEmailContent() {
       window.location.href = redirectPath;
     } catch (error: unknown) {
       toast.error(
-        error instanceof Error ? error.message : "Could not verify code"
+        error instanceof Error ? error.message : "No se pudo verificar el código"
       );
     } finally {
       setIsLoading(false);
@@ -87,13 +87,13 @@ function VerificarEmailContent() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || "Could not resend code");
+        throw new Error(data.error || "No se pudo reenviar el código");
       }
 
       toast.success("Code resent. Check your email.");
     } catch (error: unknown) {
       toast.error(
-        error instanceof Error ? error.message : "Could not resend code"
+        error instanceof Error ? error.message : "No se pudo reenviar el código"
       );
     } finally {
       setIsResending(false);
@@ -303,7 +303,7 @@ function VerificarEmailContent() {
                         href="/login"
                         className="nocturna-nav-link text-white hover:underline transition-colors font-medium"
                       >
-                        Sign in
+                        Iniciar sesión
                       </Link>
                     </p>
                   </div>

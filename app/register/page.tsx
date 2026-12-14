@@ -96,7 +96,7 @@ function RegisterContent() {
         if (data.requiresVerification || data.code === "OTP_SEND_FAILED") {
           toast.error(
             data.error ||
-              "We could not send the code. You can resend it on the next screen."
+              "No pudimos enviar el código. Puedes reenviarlo en la siguiente pantalla."
           );
           const verifyQs = new URLSearchParams({
             email: formData.email.trim().toLowerCase(),
@@ -106,11 +106,11 @@ function RegisterContent() {
           window.location.href = `/verificar-email?${verifyQs.toString()}`;
           return;
         }
-        throw new Error(data.error || "Could not create account");
+        throw new Error(data.error || "No se pudo crear la cuenta");
       }
 
       if (data.requiresVerification) {
-        toast.success("Account created. Check your email and enter the code.");
+        toast.success("Cuenta creada. Revisa tu correo e ingresa el código.");
         const verifyQs = new URLSearchParams({
           email: formData.email.trim().toLowerCase(),
         });
@@ -120,7 +120,7 @@ function RegisterContent() {
         return;
       }
 
-      toast.success("Account created! Welcome to Nocturna");
+      toast.success("¡Cuenta creada! Bienvenido a Nocturna");
       const redirectPath = resolveAuthRedirectPath(
         data.user?.role || "CLIENTE",
         redirectParam,
@@ -129,7 +129,7 @@ function RegisterContent() {
       );
       window.location.href = redirectPath;
     } catch (error: unknown) {
-      toast.error(error instanceof Error ? error.message : "Could not create account");
+      toast.error(error instanceof Error ? error.message : "No se pudo crear la cuenta");
     } finally {
       setIsLoading(false);
     }
@@ -159,8 +159,8 @@ function RegisterContent() {
                   />
                 </div>
                 <p className="nocturna-lede mb-8">
-                  Create your account to buy tickets, save your entries, and
-                  never miss the best live events.
+                  Crea tu cuenta para comprar boletos, guardar tus entradas y
+                  no te pierdas los mejores eventos en vivo.
                 </p>
               </div>
 
@@ -171,10 +171,10 @@ function RegisterContent() {
                   </div>
                   <div>
                     <h3 className="nocturna-title-secondary text-lg mb-2 uppercase">
-                      Fast signup
+                      Registro rápido
                     </h3>
                     <p className="nocturna-text-body text-sm">
-                      With Google, Apple, or email and password
+                      Con Google, Apple, o correo y contraseña
                     </p>
                   </div>
                 </div>
@@ -184,10 +184,10 @@ function RegisterContent() {
                   </div>
                   <div>
                     <h3 className="nocturna-title-secondary text-lg mb-2 uppercase">
-                      Your tickets
+                      Tus boletos
                     </h3>
                     <p className="nocturna-text-body text-sm">
-                      Open My Tickets with the same email you used at checkout
+                      Abre Mis boletos con el mismo correo que usaste al comprar
                     </p>
                   </div>
                 </div>
@@ -197,10 +197,10 @@ function RegisterContent() {
                   </div>
                   <div>
                     <h3 className="nocturna-title-secondary text-lg mb-2 uppercase">
-                      Secure account
+                      Cuenta segura
                     </h3>
                     <p className="nocturna-text-body text-sm">
-                      Your data protected with high security standards
+                      Tus datos protegidos con altos estándares de seguridad
                     </p>
                   </div>
                 </div>
@@ -215,10 +215,10 @@ function RegisterContent() {
                       <User className="w-8 h-8 text-[#7BA3E8]" />
                     </div>
                     <h1 className="nocturna-title-secondary text-3xl mb-2 uppercase">
-                      Create account
+                      Crear cuenta
                     </h1>
                     <p className="nocturna-text-body text-sm">
-                      Fill in your details to start buying tickets
+                      Completa tus datos para empezar a comprar boletos
                     </p>
                   </div>
 
@@ -233,7 +233,7 @@ function RegisterContent() {
                     </div>
                     <div className="relative flex justify-center text-sm">
                       <span className="px-3 nocturna-text-body bg-transparent text-white/60">
-                        or sign up with email
+                        o regístrate con correo
                       </span>
                     </div>
                   </div>
@@ -244,7 +244,7 @@ function RegisterContent() {
                         htmlFor="register-name"
                         className="block nocturna-title-secondary text-sm mb-2 uppercase"
                       >
-                        Full name
+                        Nombre completo
                       </label>
                       <div className="relative">
                         <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-white/60 pointer-events-none" />
@@ -269,7 +269,7 @@ function RegisterContent() {
                         htmlFor="register-email"
                         className="block nocturna-title-secondary text-sm mb-2 uppercase"
                       >
-                        Email
+                        Correo electrónico
                       </label>
                       <div className="relative">
                         <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-white/60 pointer-events-none" />
@@ -318,7 +318,7 @@ function RegisterContent() {
                         htmlFor="register-password"
                         className="block nocturna-title-secondary text-sm mb-2 uppercase"
                       >
-                        Password
+                        Contraseña
                       </label>
                       <div className="relative">
                         <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-white/60 pointer-events-none" />
@@ -331,7 +331,7 @@ function RegisterContent() {
                             if (confirmError) setConfirmError(null);
                           }}
                           className="nocturna-input pl-10 pr-12"
-                          placeholder="At least 8 characters"
+                          placeholder="Mínimo 8 caracteres"
                           required
                           minLength={8}
                           autoComplete="new-password"
@@ -340,7 +340,7 @@ function RegisterContent() {
                           type="button"
                           onClick={() => setShowPassword(!showPassword)}
                           className="nocturna-nav-link absolute right-3 top-1/2 -translate-y-1/2 text-white/60 hover:text-white"
-                          aria-label={showPassword ? "Hide password" : "Show password"}
+                          aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
                         >
                           {showPassword ? (
                             <EyeOff className="w-5 h-5" />
@@ -356,7 +356,7 @@ function RegisterContent() {
                         htmlFor="register-confirm-password"
                         className="block nocturna-title-secondary text-sm mb-2 uppercase"
                       >
-                        Confirm password
+                        Confirmar contraseña
                       </label>
                       <div className="relative">
                         <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-white/60 pointer-events-none" />
@@ -372,7 +372,7 @@ function RegisterContent() {
                             if (confirmError) setConfirmError(null);
                           }}
                           className="nocturna-input pl-10"
-                          placeholder="Repeat your password"
+                          placeholder="Repite tu contraseña"
                           required
                           minLength={8}
                           autoComplete="new-password"
@@ -401,17 +401,17 @@ function RegisterContent() {
                       {isLoading ? (
                         <span className="flex items-center gap-2 justify-center">
                           <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
-                          Creating account…
+                          Creando cuenta…
                         </span>
                       ) : (
-                        "Create account"
+                        "Crear cuenta"
                       )}
                     </button>
                   </form>
 
                   <div className="mt-6 pt-6 border-t border-white/10 space-y-3">
                     <p className="nocturna-text-body text-center text-sm">
-                      Already have an account?{" "}
+                      ¿Ya tienes cuenta?{" "}
                       <Link
                         href={`/login${
                           redirectParam
@@ -424,7 +424,7 @@ function RegisterContent() {
                         }`}
                         className="nocturna-nav-link text-white hover:underline font-medium"
                       >
-                        Sign in
+                        Iniciar sesión
                       </Link>
                     </p>
                   </div>

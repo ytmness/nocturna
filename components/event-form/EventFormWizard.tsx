@@ -92,7 +92,7 @@ export function EventFormWizard({
         });
         const json = await res.json();
         if (!res.ok || !json.success) {
-          throw new Error(json.error || "Could not load event");
+          throw new Error(json.error || "No se pudo cargar el evento");
         }
         if (cancelled) return;
         const mapped = mapApiEventToFormData(json.data);
@@ -100,7 +100,7 @@ export function EventFormWizard({
         setInitialSnapshot(JSON.stringify(mapped));
       } catch (e: unknown) {
         const message =
-          e instanceof Error ? e.message : "Could not load event";
+          e instanceof Error ? e.message : "No se pudo cargar el evento";
         toast.error(message);
         onClose();
       } finally {
@@ -127,8 +127,8 @@ export function EventFormWizard({
       isDirty &&
       !window.confirm(
         isEdit
-          ? "Discard changes? Unsaved edits will be lost."
-          : "Discard this event? Unsaved changes will be lost."
+          ? "¿Descartar cambios? Se perderán las ediciones sin guardar."
+          : "¿Descartar este evento? Se perderán los cambios sin guardar."
       )
     ) {
       return;
@@ -167,9 +167,9 @@ export function EventFormWizard({
                 .filter(Boolean)
                 .join(" · ")
             : "";
-          throw new Error(detailMsg || json.error || "Could not update event");
+          throw new Error(detailMsg || json.error || "No se pudo actualizar el evento");
         }
-        toast.success("Event updated");
+        toast.success("Evento actualizado");
         onSuccess();
         return;
       }
@@ -183,8 +183,21 @@ export function EventFormWizard({
 
       const json = await response.json();
       if (!response.ok) {
-        if (json.code === "STRIPE_REQUIRED" || json.code === "ORG_REQUIRED") {
-          toast.error(json.error);
+        if (
+          json.code === "STRIPE_REQUIRED" ||
+          json.code === "ORG_REQUIRED" ||
+          json.code === "CODI_REQUIRED" ||
+          json.code === "COMMISSION_UNPAID"
+        ) {
+          const hint =
+            json.code === "CODI_REQUIRED"
+              ? " Registra tu CLABE CoDi en el panel y espera a que quede activa. Mientras tanto guarda el evento como borrador."
+              : json.code === "COMMISSION_UNPAID"
+                ? " Liquida la comisión pendiente con CoDi en tu panel antes de publicar."
+                : json.code === "STRIPE_REQUIRED"
+                  ? " Completa la conexión de Stripe en tu panel."
+                  : " Crea una organización en tu panel.";
+          toast.error((json.error || "No se pudo crear el evento") + hint);
           onClose();
           return;
         }
@@ -194,18 +207,18 @@ export function EventFormWizard({
               .filter(Boolean)
               .join(" · ")
           : "";
-        throw new Error(detailMsg || json.error || "Could not create event");
+        throw new Error(detailMsg || json.error || "No se pudo crear el evento");
       }
 
-      toast.success("Event created");
+      toast.success("Evento creado");
       onSuccess();
     } catch (e: unknown) {
       const message =
         e instanceof Error
           ? e.message
           : isEdit
-            ? "Could not update event"
-            : "Could not create event";
+            ? "No se pudo actualizar el evento"
+            : "No se pudo crear el evento";
       setError(message);
       toast.error(message);
     } finally {

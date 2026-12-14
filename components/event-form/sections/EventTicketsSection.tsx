@@ -179,7 +179,7 @@ export function EventTicketsSection({
                 </div>
                 <div className="w-24">
                   <label className="block text-[10px] uppercase tracking-wider text-white/40 mb-1">
-                    {isTable ? "Precio mesa" : "Price"}
+                    {isTable ? "Precio mesa" : "Precio"}
                   </label>
                   <input
                     type="number"
@@ -377,8 +377,8 @@ export function EventTicketsSection({
                       className="nocturna-input !py-2 text-sm"
                       placeholder={
                         isTable
-                          ? "Includes bottle service…"
-                          : "Standing room, near the booth…"
+                          ? "Incluye servicio de botella…"
+                          : "Zona de pie, cerca de la cabina…"
                       }
                     />
                   </div>
@@ -464,7 +464,7 @@ export function EventTicketsSection({
                       )}
 
                       <ToggleRow
-                        label="Variable prices by group size"
+                        label="Precios variables por tamaño de grupo"
                         checked={tt.variablePricingEnabled}
                         onChange={(variablePricingEnabled) =>
                           updateTicket(index, { variablePricingEnabled })
@@ -568,7 +568,7 @@ export function EventTicketsSection({
                   )}
 
                   <ToggleRow
-                    label="Requires approval"
+                    label="Requiere aprobación"
                     checked={tt.requiresApproval}
                     onChange={(requiresApproval) =>
                       updateTicket(index, { requiresApproval })
@@ -582,7 +582,7 @@ export function EventTicketsSection({
                   )}
 
                   <ToggleRow
-                    label="Password protected"
+                    label="Protegido con contraseña"
                     checked={tt.passwordEnabled}
                     onChange={(passwordEnabled) =>
                       updateTicket(index, {
@@ -597,7 +597,7 @@ export function EventTicketsSection({
                     <div>
                       <label className="block text-[10px] uppercase tracking-wider text-white/40 mb-1">
                         {tt.hasPassword
-                          ? "New password (leave blank to keep)"
+                          ? "Nueva contraseña (déjalo vacío para mantenerla)"
                           : "Password"}
                       </label>
                       <input

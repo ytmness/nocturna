@@ -95,7 +95,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${archivo.variable} ${anton.variable} ${cinzel.variable}`} suppressHydrationWarning>
+    <html lang="es-MX" className={`${archivo.variable} ${anton.variable} ${cinzel.variable}`} suppressHydrationWarning>
       <body className={`${archivo.className} antialiased`}>
         <Providers>
           <NativeShell />
