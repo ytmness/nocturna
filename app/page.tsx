@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -31,8 +31,7 @@ import { useClientTour } from "@/components/onboarding/useClientTour";
 import { sanitizeRedirectPath } from "@/lib/auth/redirect-path";
 import { CLIENT_TOUR } from "@/components/onboarding/tours";
 import { NOCTURNA_PLACEHOLDER_IMAGE_PATH } from "@/lib/brand";
-
-const HERO_VIDEO = "/assets/nocturna-hero.mp4";
+import { HeroCollage } from "@/components/landing/HeroCollage";
 
 function convertEventToConcert(event: any): Concert {
   const formattedDate = formatEventCalendarDate(event.eventDate);
@@ -217,21 +216,6 @@ export default function HomePage() {
   const [sessionUser, setSessionUser] = useState<SessionUser | null>(null);
   const [sessionReady, setSessionReady] = useState(false);
   const clientTour = useClientTour(sessionUser, sessionReady);
-  const heroVideoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const v = heroVideoRef.current;
-    if (!v) return;
-    const tryPlay = () => {
-      v.muted = true;
-      v.playsInline = true;
-      v.play().catch(() => {});
-    };
-    v.addEventListener("loadeddata", tryPlay, { once: true });
-    tryPlay();
-    return () => v.removeEventListener("loadeddata", tryPlay);
-  }, []);
-
   useEffect(() => {
     const loadEvents = async () => {
       try {
@@ -345,33 +329,8 @@ export default function HomePage() {
         id="hero"
         className="relative w-full min-h-screen flex flex-col items-center justify-center overflow-hidden nocturna-hero"
       >
-        <div className="absolute inset-0 z-[1] w-full h-full overflow-hidden">
-          <video
-            ref={heroVideoRef}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 min-w-full min-h-full w-auto h-auto object-cover hero-video-no-controls video-cupido-mobile"
-            style={{
-              objectPosition: "center 45%",
-              opacity: 0.9,
-              width: "100vw",
-              height: "100vh",
-              minWidth: "100vw",
-              minHeight: "100vh",
-              pointerEvents: "none",
-            }}
-            webkit-playsinline="true"
-            x5-playsinline="true"
-            disablePictureInPicture
-            controlsList="nodownload"
-          >
-            <source src={HERO_VIDEO} type="video/mp4" />
-          </video>
-          <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/55" />
-        </div>
+        <HeroCollage />
+        <div className="absolute inset-0 z-[2] bg-gradient-to-b from-black/20 via-transparent to-black/40 pointer-events-none" />
 
         <SiteHeader
           eventsHref="#eventos"
