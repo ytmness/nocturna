@@ -28,6 +28,8 @@ const STAFF_PREFIXES = [
   "/vendedor",
   "/supervisor",
   "/accesos",
+  "/staff",
+  "/barra",
 ];
 
 function makeId() {

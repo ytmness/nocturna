@@ -2,7 +2,8 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
-import { Ticket, Calendar, MapPin, User, ArrowLeft, Download, QrCode } from "lucide-react";
+import { Ticket, Calendar, MapPin, User, ArrowLeft, Download, QrCode, Wine, Lock } from "lucide-react";
+import { BARRA_COPY } from "@/lib/copy/barra";
 import { toast } from "sonner";
 import { QRCodeSVG } from "qrcode.react";
 import { formatEventCalendarDate } from "@/lib/utils";
@@ -42,6 +43,9 @@ interface TicketData {
     buyerEmail: string;
     createdAt: string;
   };
+  barEnabled?: boolean;
+  barUnlocked?: boolean;
+  barReason?: string | null;
 }
 
 export default function MisBoletosPage() {
@@ -297,6 +301,37 @@ export default function MisBoletosPage() {
                           </div>
                         )}
                       </div>
+
+                      {(ticket.barEnabled != null ||
+                        ticket.barUnlocked != null) && (
+                        <div className="mb-4 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3">
+                          {ticket.barEnabled === false ? (
+                            <p className="text-white/50 text-sm">
+                              {BARRA_COPY.barEnabledOff}
+                            </p>
+                          ) : ticket.barUnlocked ? (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                router.push(
+                                  `/barra/${ticket.event.id}?ticket=${encodeURIComponent(ticket.id)}`
+                                )
+                              }
+                              className="nocturna-btn w-full sm:w-auto px-6 py-3 text-sm inline-flex items-center justify-center gap-2"
+                            >
+                              <Wine className="w-4 h-4" />
+                              {BARRA_COPY.openBar}
+                            </button>
+                          ) : (
+                            <div className="flex items-start gap-3 text-sm text-white/60">
+                              <Lock className="w-4 h-4 shrink-0 mt-0.5 text-white/40" />
+                              <p className="leading-relaxed">
+                                {ticket.barReason || BARRA_COPY.unlockHint}
+                              </p>
+                            </div>
+                          )}
+                        </div>
+                      )}
 
                       <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/10">
                         <div>

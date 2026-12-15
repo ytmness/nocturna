@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Pencil, Trash2, Eye, Star } from "lucide-react";
+import { Pencil, Trash2, Eye, Star, Martini, LayoutGrid } from "lucide-react";
 import { toast } from "sonner";
 import { formatEventCalendarDate } from "@/lib/utils";
 import { EventFormWizard } from "@/components/event-form/EventFormWizard";
@@ -146,6 +146,30 @@ export function EventsTable({
           <Eye className="w-4 h-4" aria-hidden />
         </Button>
       </Link>
+      {event.organizer && (
+        <>
+          <Link href={`/organizador/evento/${event.id}/menu`}>
+            <Button
+              size="sm"
+              variant="ghost"
+              className="text-white/70 hover:text-white"
+              aria-label="Menú de barra"
+            >
+              <Martini className="w-4 h-4" aria-hidden />
+            </Button>
+          </Link>
+          <Link href={`/organizador/evento/${event.id}/mesas-barra`}>
+            <Button
+              size="sm"
+              variant="ghost"
+              className="text-white/70 hover:text-white"
+              aria-label="Mesas y barra"
+            >
+              <LayoutGrid className="w-4 h-4" aria-hidden />
+            </Button>
+          </Link>
+        </>
+      )}
       <Button
         size="sm"
         variant="ghost"

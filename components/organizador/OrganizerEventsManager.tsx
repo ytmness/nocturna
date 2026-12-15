@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Plus, Eye, Pencil } from "lucide-react";
+import { Plus, Eye, Pencil, Martini, LayoutGrid } from "lucide-react";
 import { toast } from "sonner";
 import { formatEventCalendarDate } from "@/lib/utils";
 import { EventFormWizard } from "@/components/event-form/EventFormWizard";
@@ -184,6 +184,26 @@ export function OrganizerEventsManager({
                     title="Ver página de boletos"
                   >
                     <Eye className="w-4 h-4" />
+                  </button>
+                </Link>
+                <Link href={`/organizador/evento/${ev.id}/menu`}>
+                  <button
+                    type="button"
+                    className="p-2 text-white/60 hover:text-white"
+                    title="Menú de barra"
+                    aria-label={`Menú de barra ${ev.name}`}
+                  >
+                    <Martini className="w-4 h-4" aria-hidden />
+                  </button>
+                </Link>
+                <Link href={`/organizador/evento/${ev.id}/mesas-barra`}>
+                  <button
+                    type="button"
+                    className="p-2 text-white/60 hover:text-white"
+                    title="Mesas y barra"
+                    aria-label={`Mesas y barra ${ev.name}`}
+                  >
+                    <LayoutGrid className="w-4 h-4" aria-hidden />
                   </button>
                 </Link>
                 <button
