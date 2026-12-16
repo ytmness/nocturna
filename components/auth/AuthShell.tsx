@@ -20,6 +20,11 @@ type AuthShellProps = {
   /** Optional card heading (one clear title; no icon). */
   cardTitle?: string;
   cardSubtitle?: string;
+  /**
+   * En móvil pone la tarjeta (formulario) antes del bloque de marca y
+   * beneficios, para que el campo principal quede visible sin hacer scroll.
+   */
+  mobileCardFirst?: boolean;
 };
 
 function BrandBlock({
@@ -123,6 +128,7 @@ export function AuthShell({
   children,
   cardTitle,
   cardSubtitle,
+  mobileCardFirst = false,
 }: AuthShellProps) {
   return (
     <div className="relative min-h-screen overflow-x-hidden text-[#F3EDE0]">
@@ -142,7 +148,11 @@ export function AuthShell({
 
           <div className="mx-auto flex w-full max-w-md flex-col gap-6 lg:mx-0 lg:max-w-none">
             {/* Mobile compact brand */}
-            <div className="lg:hidden">
+            <div
+              className={
+                mobileCardFirst ? "order-2 lg:hidden" : "lg:hidden"
+              }
+            >
               <BrandBlock
                 headline={headline}
                 subtitle={subtitle}
@@ -151,7 +161,12 @@ export function AuthShell({
               />
             </div>
 
-            <div className="w-full rounded-2xl border border-[#C9A96E]/30 bg-[#0A0810]/72 p-5 shadow-[0_24px_80px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:p-7 lg:p-8">
+            <div
+              className={
+                "w-full rounded-2xl border border-[#C9A96E]/30 bg-[#0A0810]/72 p-5 shadow-[0_24px_80px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:p-7 lg:p-8" +
+                (mobileCardFirst ? " order-1 lg:order-none" : "")
+              }
+            >
               {(cardTitle || cardSubtitle) && (
                 <div className="mb-6 text-center sm:mb-7">
                   {cardTitle ? (

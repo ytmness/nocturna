@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, Suspense, useEffect } from "react";
+import { useState, Suspense, useEffect, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { toast } from "sonner";
@@ -10,6 +10,13 @@ import { AuthBackground } from "@/components/auth/AuthBackground";
 import { resolveAuthRedirectPath } from "@/lib/auth/redirect-path";
 import { isNativePlatform } from "@/lib/native/platform";
 import { useNativeAuthSurface } from "@/lib/native/use-auth-surface";
+
+const OTP_LENGTH = 8;
+
+/** Se queda solo con los dígitos (máx. 8). Tolera espacios, guiones, saltos de línea, etc. */
+function normalizeOtp(raw: string): string {
+  return raw.replace(/\D/g, "").slice(0, OTP_LENGTH);
+}
 
 const VERIFY_BENEFITS = [
   {
@@ -42,6 +49,24 @@ function VerificarEmailContent() {
   const [isLoading, setIsLoading] = useState(false);
   const [isResending, setIsResending] = useState(false);
   const [emailError, setEmailError] = useState<string | null>(null);
+  const codeInputRef = useRef<HTMLInputElement>(null);
+
+  // Al llegar desde el login/registro con el correo ya puesto, deja el cursor
+  // en el código (sin abrir el teclado) y asegúrate de que el campo se vea.
+  useEffect(() => {
+    if (!email) return;
+    const el = codeInputRef.current;
+    if (!el) return;
+    try {
+      el.focus({ preventScroll: true });
+    } catch {
+      el.focus();
+    }
+    const rect = el.getBoundingClientRect();
+    if (rect.top < 0 || rect.bottom > window.innerHeight) {
+      el.scrollIntoView({ block: "center" });
+    }
+  }, [email]);
 
   useEffect(() => {
     if (email) {
@@ -125,6 +150,7 @@ function VerificarEmailContent() {
       benefits={VERIFY_BENEFITS}
       cardTitle="Verificar correo"
       cardSubtitle="Un paso más para activar tu cuenta"
+      mobileCardFirst
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
@@ -173,31 +199,55 @@ function VerificarEmailContent() {
             Código de verificación
           </label>
           <input
+            ref={codeInputRef}
             id="verify-code"
+            name="one-time-code"
             type="text"
             value={formData.code}
             onChange={(e) =>
               setFormData({
                 ...formData,
-                code: e.target.value.replace(/\D/g, "").slice(0, 8),
+                code: normalizeOtp(e.target.value),
               })
             }
+            onPaste={(e) => {
+              // Sin maxLength: si se pega "3445 3762" o " 34453762 ", el
+              // navegador recortaba a 8 caracteres ANTES de quitar espacios.
+              const pasted = e.clipboardData.getData("text");
+              if (!pasted) return;
+              e.preventDefault();
+              const el = e.currentTarget;
+              const start = el.selectionStart ?? el.value.length;
+              const end = el.selectionEnd ?? el.value.length;
+              const merged =
+                el.value.slice(0, start) + pasted + el.value.slice(end);
+              setFormData((prev) => ({ ...prev, code: normalizeOtp(merged) }));
+            }}
             className="nocturna-input border-[#C9A96E]/25 text-center font-mono text-2xl tracking-widest focus-visible:!border-[#C9A96E]/70 focus-visible:!shadow-[0_0_0_2px_rgba(201,169,110,0.25)]"
             placeholder="00000000"
             required
-            maxLength={8}
             pattern="[0-9]{8}"
             inputMode="numeric"
             autoComplete="one-time-code"
+            autoCorrect="off"
+            autoCapitalize="off"
+            spellCheck={false}
+            enterKeyHint="done"
+            aria-describedby="verify-code-hint"
           />
-          <p className="mt-2 text-center text-sm text-[#F3EDE0]/55">
-            Escribe el código de 8 dígitos
+          <p
+            id="verify-code-hint"
+            className="mt-2 text-center text-sm text-[#F3EDE0]/55"
+          >
+            {formData.code.length > 0 && formData.code.length < OTP_LENGTH
+              ? "Llevas " + formData.code.length + " de 8 dígitos"
+              : "Escribe o pega el código de 8 dígitos"}
           </p>
         </div>
 
         <button
           type="submit"
-          disabled={isLoading || formData.code.length !== 8}
+          disabled={isLoading || formData.code.length !== OTP_LENGTH}
           className="nocturna-btn mt-2 w-full rounded-xl py-3.5 text-sm disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isLoading ? (

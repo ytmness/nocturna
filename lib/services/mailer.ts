@@ -5,6 +5,7 @@ export interface MailOptions {
   subject: string;
   html: string;
   text?: string;
+  replyTo?: string;
 }
 
 function isLocalSmtpHost(host: string): boolean {
@@ -27,7 +28,7 @@ export function resolveFromAddress(): string {
     extractEmailAddress(emailFrom) ||
     process.env.SMTP_FROM_EMAIL?.trim() ||
     process.env.SMTP_USER?.trim() ||
-    "tickets@nocturna.live";
+    "sergioresendez@archstacksoftware.com";
   return `Nocturna <${email}>`;
 }
 
@@ -82,12 +83,20 @@ export async function sendMailOrThrow(options: MailOptions): Promise<void> {
         : undefined,
   });
 
+  const from = resolveFromAddress();
   await transporter.sendMail({
-    from: resolveFromAddress(),
+    from,
+    // Reply-To alineado con el remitente: mejora la confianza de los filtros.
+    replyTo: options.replyTo || from,
     to: options.to,
     subject: options.subject,
     html: options.html,
     text: options.text,
+    headers: {
+      // Marca el correo como transaccional (código pedido por el usuario).
+      "Auto-Submitted": "auto-generated",
+      "X-Auto-Response-Suppress": "All",
+    },
   });
 }
 

@@ -2,7 +2,9 @@ import { nocturnaAssetUrl, NOCTURNA_LOGO_PATH } from "@/lib/brand";
 import { getAppUrl } from "@/lib/payments/config";
 
 export const NOCTURNA_FROM_NAME = "Nocturna";
-export const NOCTURNA_SUPPORT_EMAIL = "tickets@nocturna.live";
+// nocturna.live no existe (NXDOMAIN); un remitente/enlace a un dominio muerto
+// es señal de spam. Se usa el mismo buzón desde el que salen los correos.
+export const NOCTURNA_SUPPORT_EMAIL = "sergioresendez@archstacksoftware.com";
 
 const BG = "#0A0A0A";
 const SURFACE = "#121212";
@@ -102,7 +104,7 @@ export function wrapNocturnaEmail(params: {
                   © ${year} NOCTURNA
                 </div>
                 <div style="margin-top:6px;font-family:Arial,Helvetica,sans-serif;font-size:12px;">
-                  <a href="${appUrl}" style="color:${ACCENT};text-decoration:none;">nocturna.live</a>
+                  <a href="${appUrl}" style="color:${ACCENT};text-decoration:none;">${appUrl.replace(/^https?:\/\//, "")}</a>
                 </div>
               </td>
             </tr>
