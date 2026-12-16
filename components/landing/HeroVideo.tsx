@@ -1,16 +1,66 @@
 "use client";
 
+import { useCallback, useEffect, useRef, useState } from "react";
+
 const HERO_POSTER = "/landing/hero-poster.jpg";
+const CROWD_POSTER = "/landing/hero-crowd-poster.jpg";
+const CROWD_WEBM = "/landing/hero-crowd-loop.webm";
+const CROWD_MP4 = "/landing/hero-crowd-loop.mp4";
+const PLAYBACK_RATE = 0.75;
 
 /**
- * Fondo del hero: el mismo fondo del register/login viejo (AuthBackground en
- * dc07247 … 48595be, antes de los fondos v4 en 11b6c87): poster
- * /landing/hero-poster.jpg desenfocado y oscurecido, grade violeta + dorado,
- * oscurecido general, viñeta y grano de película. Imagen fija, sin lluvia.
+ * Fondo del hero: el fondo del register/login viejo (AuthBackground en
+ * dc07247 … 48595be), ahora con el loop de la gente bailando
+ * (/landing/hero-crowd-loop.*, ya desenfocado) como capa base. Mantiene el
+ * grade violeta + dorado, oscurecido general, viñeta y grano de película.
+ * prefers-reduced-motion (o si el video falla) → foto fija
+ * /landing/hero-poster.jpg desenfocada como antes. Sin lluvia.
  */
 export function HeroVideo() {
-  const mediaClass =
-    "absolute inset-0 h-full w-full scale-[1.12] object-cover pointer-events-none " +
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [videoFailed, setVideoFailed] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReducedMotion(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  const showVideo = !reducedMotion && !videoFailed;
+
+  const applyRate = useCallback(() => {
+    const v = videoRef.current;
+    if (v) v.playbackRate = PLAYBACK_RATE;
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !showVideo) return;
+    applyRate();
+    video.addEventListener("loadedmetadata", applyRate);
+    video.addEventListener("play", applyRate);
+    void video
+      .play()
+      .then(applyRate)
+      .catch(() => setVideoFailed(true));
+    return () => {
+      video.removeEventListener("loadedmetadata", applyRate);
+      video.removeEventListener("play", applyRate);
+    };
+  }, [showVideo, applyRate]);
+
+  const baseClass =
+    "absolute inset-0 h-full w-full scale-[1.12] object-cover pointer-events-none ";
+  // El video ya viene desenfocado: solo un blur mínimo.
+  const videoClass =
+    baseClass +
+    "[filter:blur(2px)_saturate(1.2)_brightness(0.55)_contrast(1.05)]";
+  // La foto fija no está desenfocada: mismo blur que el register viejo.
+  const posterClass =
+    baseClass +
     "[filter:blur(18px)_saturate(1.2)_brightness(0.55)_contrast(1.05)]";
 
   return (
@@ -18,8 +68,27 @@ export function HeroVideo() {
       className="pointer-events-none absolute inset-0 z-[1] h-full w-full overflow-hidden bg-[#05040A]"
       aria-hidden
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={HERO_POSTER} alt="" className={mediaClass} decoding="async" />
+      {showVideo ? (
+        <video
+          ref={videoRef}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster={CROWD_POSTER}
+          className={videoClass}
+          disablePictureInPicture
+          controlsList="nodownload"
+          onError={() => setVideoFailed(true)}
+        >
+          <source src={CROWD_WEBM} type="video/webm" />
+          <source src={CROWD_MP4} type="video/mp4" />
+        </video>
+      ) : (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={HERO_POSTER} alt="" className={posterClass} decoding="async" />
+      )}
 
       {/* Violet + gold atmospheric grade */}
       <div
