@@ -205,13 +205,19 @@ export default function HomePage() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const seen = sessionStorage.getItem("nocturna-loaded");
-    if (!seen) {
-      setShowLoader(true);
-      sessionStorage.setItem("nocturna-loaded", "1");
-      const t = setTimeout(() => setShowLoader(false), 1200);
-      return () => clearTimeout(t);
+    // Marcar solo al completar el timeout: en Strict Mode el cleanup
+    // cancela el timer; si el flag se setea antes, el remount se salta
+    // el loader y queda showLoader=true para siempre.
+    if (sessionStorage.getItem("nocturna-loaded")) {
+      setShowLoader(false);
+      return;
     }
+    setShowLoader(true);
+    const t = setTimeout(() => {
+      sessionStorage.setItem("nocturna-loaded", "1");
+      setShowLoader(false);
+    }, 1200);
+    return () => clearTimeout(t);
   }, []);
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [showCart, setShowCart] = useState(false);
