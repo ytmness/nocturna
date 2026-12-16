@@ -31,7 +31,7 @@ import { useClientTour } from "@/components/onboarding/useClientTour";
 import { sanitizeRedirectPath } from "@/lib/auth/redirect-path";
 import { CLIENT_TOUR } from "@/components/onboarding/tours";
 import { NOCTURNA_PLACEHOLDER_IMAGE_PATH } from "@/lib/brand";
-import { HeroCollage } from "@/components/landing/HeroCollage";
+import { HeroVideo } from "@/components/landing/HeroVideo";
 
 function convertEventToConcert(event: any): Concert {
   const formattedDate = formatEventCalendarDate(event.eventDate);
@@ -329,7 +329,7 @@ export default function HomePage() {
         id="hero"
         className="relative w-full min-h-screen flex flex-col items-center justify-center overflow-hidden nocturna-hero"
       >
-        <HeroCollage />
+        <HeroVideo />
         <div className="absolute inset-0 z-[2] bg-gradient-to-b from-black/20 via-transparent to-black/40 pointer-events-none" />
 
         <SiteHeader
