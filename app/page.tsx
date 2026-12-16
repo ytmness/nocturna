@@ -350,7 +350,7 @@ export default function HomePage() {
           <HeroWordmark />
 
           <div className="mt-8 sm:mt-10 flex flex-col items-center gap-4">
-            <div className="flex flex-wrap items-center justify-center gap-3">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <a
                 href="#eventos"
                 data-tour="client-view-events"
