@@ -23,14 +23,14 @@ function getEventStatus(
   concert: Concert & { eventDate?: string }
 ): string | null {
   if (concert.eventDate && isEventPastByCalendar(concert.eventDate)) {
-    return "Past event";
+    return "Evento pasado";
   }
   const totalAvailable = concert.sections?.reduce(
     (sum, s) => sum + (s.available || 0),
     0
   );
-  if (!totalAvailable) return "Sold out";
-  if (totalAvailable <= 20) return "Last tickets";
+  if (!totalAvailable) return "Agotado";
+  if (totalAvailable <= 20) return "Últimos boletos";
   return null;
 }
 
@@ -133,13 +133,13 @@ export function EventCardZamna({
         )}
         {isFeatured && !isPast && (
           <span className="absolute top-4 right-4 z-[2] bg-[#7B4BB5] text-white text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
-            Featured
+            Destacado
           </span>
         )}
         {status && !isFeatured && !pastCarouselMatch && (
           <span
             className={`absolute top-4 right-4 z-[2] text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${
-              status === "Past event" || status === "Sold out"
+              status === "Evento pasado" || status === "Agotado"
                 ? "bg-white/20 text-white"
                 : "bg-white/90 text-black"
             }`}
@@ -160,7 +160,7 @@ export function EventCardZamna({
           {concert.venue}
         </span>
         <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-white mb-2 md:mb-3 line-clamp-2">
-          {isMystery ? "Coming soon" : concert.artist}
+          {isMystery ? "Próximamente" : concert.artist}
         </h3>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-white/80 mb-3 md:mb-4">
           <span className="flex items-center gap-1.5">
@@ -174,7 +174,7 @@ export function EventCardZamna({
         </div>
         {!isMystery && concert.minPrice > 0 && (
           <p className="text-white font-semibold mb-3 md:mb-4 tabular-nums">
-            From ${concert.minPrice.toLocaleString("en-US")} MXN
+            Desde ${concert.minPrice.toLocaleString("es-MX")} MXN
           </p>
         )}
         <div>
@@ -187,7 +187,11 @@ export function EventCardZamna({
                   : "bg-white/20 text-white/60 cursor-default"
             }`}
           >
-            {isPast ? "Past event" : isMystery ? "Coming soon" : "Get Tickets"}
+            {isPast
+              ? "Evento pasado"
+              : isMystery
+                ? "Próximamente"
+                : "Comprar boletos"}
           </span>
         </div>
       </div>

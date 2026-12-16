@@ -450,9 +450,9 @@
     "semantic_hash": ""
   },
   "app/eventos/[id]/boletos/page.tsx": {
-    "mtime": 1797358523.1818645,
-    "seen": 1797380615.2480917,
-    "ast_hash": "6bc7184d42529deb0c4e1d33a27f81c8",
+    "mtime": 1797382848.6578324,
+    "seen": 1797382897.6591425,
+    "ast_hash": "4c0f011194dbc877f20e7df6ab7b4e2c",
     "semantic_hash": ""
   },
   "app/eventos/[id]/mesa/[tableNumber]/invitar/page.tsx": {
@@ -522,9 +522,9 @@
     "semantic_hash": ""
   },
   "app/mis-boletos/page.tsx": {
-    "mtime": 1797380211.4487123,
-    "seen": 1797380615.248111,
-    "ast_hash": "262351bebe45d523f44750d57c16f294",
+    "mtime": 1797382835.0898757,
+    "seen": 1797382897.6595352,
+    "ast_hash": "afa33abb9adfaa288c3035a6c4b59eb9",
     "semantic_hash": ""
   },
   "app/notificaciones/page.tsx": {
@@ -660,9 +660,9 @@
     "semantic_hash": ""
   },
   "components/NavbarFooter.tsx": {
-    "mtime": 1797358523.185865,
-    "seen": 1797380615.2481515,
-    "ast_hash": "67b248713f3889c26a928fec38803d2c",
+    "mtime": 1797382825.1779056,
+    "seen": 1797382897.6604724,
+    "ast_hash": "040a85179019b8f2ce0ce0edc32ef233",
     "semantic_hash": ""
   },
   "components/RevealSection.tsx": {
@@ -810,9 +810,9 @@
     "semantic_hash": ""
   },
   "components/eventos/EventCardZamna.tsx": {
-    "mtime": 1797358523.193866,
-    "seen": 1797380615.2482111,
-    "ast_hash": "b99b2a8f044225b7eb56b9b07a2ee62e",
+    "mtime": 1797382824.9099064,
+    "seen": 1797382897.6618896,
+    "ast_hash": "8e6f3f301278d6ce73a5218e939eb258",
     "semantic_hash": ""
   },
   "components/eventos/EventMap.tsx": {
@@ -858,9 +858,9 @@
     "semantic_hash": ""
   },
   "components/eventos/UpcomingEventsCarousel.tsx": {
-    "mtime": 1797358523.193866,
-    "seen": 1797380615.2482204,
-    "ast_hash": "5c8a664be37425b74b1caecb28e6c735",
+    "mtime": 1797382825.5699046,
+    "seen": 1797382897.6620831,
+    "ast_hash": "05dee0b920d0c92532ecc412a0c65b17",
     "semantic_hash": ""
   },
   "components/eventos/carousel-poster-settings.tsx": {
@@ -1200,9 +1200,9 @@
     "semantic_hash": ""
   },
   "lib/storage/local.ts": {
-    "mtime": 1797358523.1778638,
-    "seen": 1797380615.2483473,
-    "ast_hash": "9c13b1c8e31ee124618ed5e82ade42ea",
+    "mtime": 1797382805.3099616,
+    "seen": 1797382897.6650157,
+    "ast_hash": "63a2f7c2299cc91a8b9c819c8fc832f5",
     "semantic_hash": ""
   },
   "lib/table-invite.ts": {
@@ -2135,9 +2135,9 @@
     "semantic_hash": ""
   },
   "app/eventos/[id]/page.tsx": {
-    "mtime": 1797358523.1818645,
-    "seen": 1797380615.2480972,
-    "ast_hash": "0b091af81122dce5876426e228d8feb3",
+    "mtime": 1797382841.385856,
+    "seen": 1797382897.6592534,
+    "ast_hash": "4a9f9f22a35234ae70f2c33e70393a47",
     "semantic_hash": ""
   },
   "lib/imageLoader.js": {
@@ -2453,9 +2453,9 @@
     "semantic_hash": ""
   },
   "lib/ticket-sales-window.ts": {
-    "mtime": 1797358523.1778638,
-    "seen": 1797380615.248353,
-    "ast_hash": "c44242c625842c4960860d88b6b06fba",
+    "mtime": 1797382819.3819225,
+    "seen": 1797382897.6651118,
+    "ast_hash": "b64651740c26713b66b24997d070956a",
     "semantic_hash": ""
   },
   "scripts/wipe-operational-data.ts": {
@@ -2627,15 +2627,15 @@
     "semantic_hash": ""
   },
   "app/eventos/[id]/galeria/page.tsx": {
-    "mtime": 1797358523.1818645,
-    "seen": 1797380615.2480927,
-    "ast_hash": "cfa3aa6c227486aef4ee5e3ae196a68f",
+    "mtime": 1797382835.0898757,
+    "seen": 1797382897.6591446,
+    "ast_hash": "80aa71207f50a61666bdbe08b4fc5ca0",
     "semantic_hash": ""
   },
   "app/explorar/page.tsx": {
-    "mtime": 1797358523.1818645,
-    "seen": 1797380615.2480981,
-    "ast_hash": "aff2eeccc16d0323b337b90c5986893f",
+    "mtime": 1797382835.0898757,
+    "seen": 1797382897.659255,
+    "ast_hash": "be3ed912962415aeb4e92d40d9d983b4",
     "semantic_hash": ""
   },
   "app/guestlist/[token]/page.tsx": {
@@ -3510,6 +3510,78 @@
     "mtime": 1797382694.4861612,
     "seen": 1797382716.2633634,
     "ast_hash": "1a20d191b90f5a7734ca66fad36537ee",
+    "semantic_hash": ""
+  },
+  "public/assets/eventos/cumbia.webp": {
+    "mtime": 1797382799.0579782,
+    "seen": 1797382897.6683185,
+    "ast_hash": "6ee8f5834a436a49f9fe2225e520902b",
+    "semantic_hash": ""
+  },
+  "public/assets/eventos/demo.webp": {
+    "mtime": 1797382799.0579782,
+    "seen": 1797382897.6683204,
+    "ast_hash": "006d38e117a55a77f5118e3ad09380d7",
+    "semantic_hash": ""
+  },
+  "public/assets/eventos/eclipse-brunch.webp": {
+    "mtime": 1797382799.061978,
+    "seen": 1797382897.6683218,
+    "ast_hash": "c27516b014a6382da3ba293a86e45abf",
+    "semantic_hash": ""
+  },
+  "public/assets/eventos/el-grito.webp": {
+    "mtime": 1797382799.061978,
+    "seen": 1797382897.6683228,
+    "ast_hash": "c88b93483dcf482043a338aa7afeecdd",
+    "semantic_hash": ""
+  },
+  "public/assets/eventos/grito.webp": {
+    "mtime": 1797382799.061978,
+    "seen": 1797382897.668324,
+    "ast_hash": "c88b93483dcf482043a338aa7afeecdd",
+    "semantic_hash": ""
+  },
+  "public/assets/eventos/ivory-brunch.webp": {
+    "mtime": 1797382799.061978,
+    "seen": 1797382897.6683254,
+    "ast_hash": "7e25fdcecf09e9f043b35ce5cec1adb7",
+    "semantic_hash": ""
+  },
+  "public/assets/eventos/ladies.webp": {
+    "mtime": 1797382799.061978,
+    "seen": 1797382897.6683264,
+    "ast_hash": "98dc53cf4bad1ccf75476e182760b8c9",
+    "semantic_hash": ""
+  },
+  "public/assets/eventos/nye.webp": {
+    "mtime": 1797382799.065978,
+    "seen": 1797382897.6683276,
+    "ast_hash": "88901c6246c17c8c5162029d7e3536b6",
+    "semantic_hash": ""
+  },
+  "public/assets/eventos/perreo.webp": {
+    "mtime": 1797382799.065978,
+    "seen": 1797382897.6683288,
+    "ast_hash": "b20d9fc583feb560a9ea92a1d99ef431",
+    "semantic_hash": ""
+  },
+  "public/assets/eventos/rooftop.webp": {
+    "mtime": 1797382799.065978,
+    "seen": 1797382897.6683297,
+    "ast_hash": "bd381977a1d94a077cccd3128de7c6a9",
+    "semantic_hash": ""
+  },
+  "public/assets/eventos/techno.webp": {
+    "mtime": 1797382799.065978,
+    "seen": 1797382897.6683307,
+    "ast_hash": "e3bc6fc9bbae32bd4d3e7a5566504a24",
+    "semantic_hash": ""
+  },
+  "public/assets/eventos/viva-brunch.webp": {
+    "mtime": 1797382799.069978,
+    "seen": 1797382897.668332,
+    "ast_hash": "15eb1f93891bde77ed6c6de341d26c88",
     "semantic_hash": ""
   },
   "package-lock.json": {
