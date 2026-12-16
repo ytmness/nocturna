@@ -197,7 +197,7 @@ export function ProductTour({ steps, open, onClose }: ProductTourProps) {
         onClick={(e) => e.stopPropagation()}
       >
         <p className="text-[10px] uppercase tracking-[0.2em] text-white/45 mb-2">
-          Step {index + 1} of {steps.length}
+          Paso {index + 1} de {steps.length}
         </p>
         <h3
           id="nocturna-tour-title"
