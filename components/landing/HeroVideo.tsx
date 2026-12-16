@@ -40,15 +40,17 @@ export function HeroVideo() {
     const video = videoRef.current;
     if (!video || !showVideo) return;
     applyRate();
-    video.addEventListener("loadedmetadata", applyRate);
-    video.addEventListener("play", applyRate);
+    // Solo una vez al cargar metadata: reaplicar la velocidad en cada play
+    // puede provocar parpadeos en iOS al reiniciar el loop.
+    video.addEventListener("loadedmetadata", applyRate, { once: true });
     void video
       .play()
-      .then(applyRate)
+      .then(() => {
+        if (video.playbackRate !== PLAYBACK_RATE) applyRate();
+      })
       .catch(() => setVideoFailed(true));
     return () => {
       video.removeEventListener("loadedmetadata", applyRate);
-      video.removeEventListener("play", applyRate);
     };
   }, [showVideo, applyRate]);
 
@@ -68,6 +70,11 @@ export function HeroVideo() {
       className="pointer-events-none absolute inset-0 z-[1] h-full w-full overflow-hidden bg-[#05040A]"
       aria-hidden
     >
+      {/* Poster debajo del video: primer pintado y, si iOS parpadea al
+          reiniciar el loop, se ve el mismo frame en vez de negro. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={CROWD_POSTER} alt="" className={videoClass} decoding="async" />
+
       {showVideo ? (
         <video
           ref={videoRef}
@@ -75,8 +82,7 @@ export function HeroVideo() {
           muted
           loop
           playsInline
-          preload="metadata"
-          poster={CROWD_POSTER}
+          preload="auto"
           className={videoClass}
           disablePictureInPicture
           controlsList="nodownload"
