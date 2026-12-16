@@ -242,7 +242,7 @@ body::-webkit-scrollbar {
     opacity: 0.6;
   }
 
-  /* Upcoming events: flyer de fondo (public/assets/fondoupcomingevents.jpg) */
+  /* Upcoming events: v4 section plate */
   .nocturna-events-bg--flyer {
     background-color: #06040c;
     background-image:
@@ -254,7 +254,7 @@ body::-webkit-scrollbar {
         rgba(4, 3, 10, 0.92) 100%
       ),
       radial-gradient(ellipse 100% 80% at 50% 0%, rgba(40, 20, 60, 0.35) 0%, transparent 55%),
-      url("/assets/fondoupcomingevents.jpg");
+      url("/landing/v4/section-carousel-bg.webp");
     background-size: cover, cover, cover;
     background-position: center, center, center top;
     background-repeat: no-repeat;

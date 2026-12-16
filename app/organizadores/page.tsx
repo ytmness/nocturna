@@ -40,7 +40,7 @@ const STEPS = [
 
 export default function OrganizadoresPage() {
   return (
-    <MarketingShell>
+    <MarketingShell atmosphereSrc="/landing/v4/section-organizadores-bg.webp">
       <section className="px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20">
         <div className="max-w-4xl mx-auto text-center">
           <p className="nocturna-eyebrow mb-4">Para bares y organizadores</p>

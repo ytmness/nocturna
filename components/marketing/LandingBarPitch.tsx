@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SectionAtmosphere } from "@/components/landing/SectionAtmosphere";
 
 const STEPS = [
   {
@@ -21,9 +22,11 @@ const STEPS = [
 /** Resumen de 3 pasos debajo del hero; CTA hacia afiliación de bares. */
 export function LandingBarPitch() {
   return (
-    <section
+    <SectionAtmosphere
       id="como-empezar"
+      imageSrc="/landing/v4/section-organizadores-bg.webp"
       className="py-24 sm:py-32 lg:py-36 px-4 sm:px-6 lg:px-8 border-t border-[#C9A96E]/15"
+      overlayOpacity={0.82}
     >
       <div className="max-w-6xl mx-auto">
         <p className="nocturna-eyebrow text-center mb-4">La noche en tu celular</p>
@@ -60,6 +63,6 @@ export function LandingBarPitch() {
           </Link>
         </div>
       </div>
-    </section>
+    </SectionAtmosphere>
   );
 }

@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { EventsHeaderMedia } from "@/components/landing/EventsHeaderMedia";
 import { DigitalTicketsNote } from "@/components/tickets/DigitalTicketsNote";
 import { EventMap } from "@/components/eventos/EventMap";
 import {
@@ -215,7 +216,12 @@ export default function EventDetailPage() {
 
   return (
     <div className="min-h-screen nocturna-events-bg overflow-x-hidden">
-      <SiteHeader eventsHref="/" />
+      <div className="relative isolate">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[min(38vh,20rem)] -z-10">
+          <EventsHeaderMedia />
+        </div>
+        <SiteHeader eventsHref="/" />
+      </div>
 
       <main className="nocturna-page-under-header pb-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">

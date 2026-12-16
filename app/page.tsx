@@ -34,6 +34,7 @@ import { RainGlassOverlay } from "@/components/landing/RainGlassOverlay";
 import { HeroWordmark } from "@/components/landing/HeroWordmark";
 import { LandingBarPitch } from "@/components/marketing/LandingBarPitch";
 import { SiteFooter } from "@/components/marketing/SiteFooter";
+import { SectionAtmosphere } from "@/components/landing/SectionAtmosphere";
 
 function convertEventToConcert(event: any): Concert {
   const formattedDate = formatEventCalendarDate(event.eventDate);
@@ -415,12 +416,13 @@ export default function HomePage() {
 
       {/* 2. UPCOMING EVENTS */}
       <RevealSection>
-        <section
+        <SectionAtmosphere
           id="eventos"
-          data-tour="client-events"
-          className="py-28 sm:py-36 lg:py-44 px-4 sm:px-6 lg:px-8 nocturna-events-bg nocturna-events-bg--flyer relative overflow-x-hidden scroll-mt-8"
+          imageSrc="/landing/v4/section-carousel-bg.webp"
+          className="py-28 sm:py-36 lg:py-44 px-4 sm:px-6 lg:px-8 overflow-x-hidden scroll-mt-8"
+          overlayOpacity={0.8}
         >
-          <div className="max-w-7xl mx-auto relative z-10">
+          <div className="max-w-7xl mx-auto" data-tour="client-events">
             <h2 className="nocturna-display text-center mb-4">
               Próximos eventos
             </h2>
@@ -504,7 +506,7 @@ export default function HomePage() {
               )}
             </CarouselPosterSettingsProvider>
           </div>
-        </section>
+        </SectionAtmosphere>
       </RevealSection>
 
       {/* 3. BRAND PRESENCE */}

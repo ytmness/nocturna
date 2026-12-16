@@ -15,8 +15,8 @@ import { useNativeAuthSurface } from "@/lib/native/use-auth-surface";
 const LOGIN_BENEFITS = [
   {
     icon: Ticket,
-    title: "Tus boletos",
-    body: "Consulta y descarga tus entradas cuando quieras",
+    title: "Acceso simple",
+    body: "Con tu correo, en segundos",
   },
   {
     icon: Calendar,

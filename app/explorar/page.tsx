@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Calendar, MapPin, Search, BadgeCheck } from "lucide-react";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { EventsHeaderMedia } from "@/components/landing/EventsHeaderMedia";
 import { formatEventCalendarDate } from "@/lib/utils";
 
 type Tab = "events" | "artists" | "organizations";
@@ -87,7 +88,10 @@ export default function ExplorarPage() {
 
   return (
     <div className="min-h-screen nocturna-bg-main text-white">
-      <div className="relative">
+      <div className="relative isolate">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[min(42vh,22rem)] -z-10">
+          <EventsHeaderMedia />
+        </div>
         <SiteHeader eventsHref="/" />
       </div>
 

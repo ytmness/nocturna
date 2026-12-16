@@ -1,17 +1,17 @@
 # Graph Report - nocturna  (2026-12-16)
 
 ## Corpus Check
-- 522 files · ~240,397 words
+- 529 files · ~242,789 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 8 file(s) not represented in the graph (top: (none) 2, .example 1, .conf 1)
 
 ## Summary
-- 3408 nodes · 7009 edges · 219 communities (171 shown, 48 thin omitted)
+- 3440 nodes · 7092 edges · 226 communities (176 shown, 50 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 20 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `be2a5a8e`
+- Built from commit: `e13c6019`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -19,7 +19,7 @@
 - cn
 - EventTicketsSection.tsx
 - getSession
-- mis-boletos/page.tsx
+- messages/route.ts
 - permissions.ts
 - formatEventCalendarDate
 - carousel-poster-settings.tsx
@@ -27,20 +27,20 @@
 - 🚧 FASE 2: SISTEMA DE VENTA - **EN DESARROLLO**
 - checkout/route.ts
 - prisma.ts
+- getAppUrl
 - next
-- saveUploadBuffer
 - MensajesPageClient.tsx
 - app/barra/[eventId]/page.tsx
-- getSession
-- bar/orders/route.ts
+- event-access.ts
+- register/page.tsx
 - SiteHeader.tsx
 - index.ts
 - Concert
 - OrganizadorPageContent.tsx
 - page.tsx
 - getStripe
-- userOwnsOrganization
-- EventFormWizard.tsx
+- create-intent/route.ts
+- EventFormData
 - wallet-pass.ts
 - 📋 Checklist de Personalización
 - EventCardZamna.tsx
@@ -50,8 +50,8 @@
 - E) Sistema de Componentes
 - app/page.tsx
 - button.tsx
-- admin/page.tsx
-- EventFormWizard
+- sonner
+- mapApiEventToFormData
 - 🚀 Guía de Despliegue - Servidor Somnus
 - auth/permissions.ts
 - userOwnsOrganization
@@ -59,29 +59,29 @@
 - EditEventModal.tsx
 - HeroExample.tsx
 - 🚀 Guía de Despliegue en Vultr Ubuntu
-- organizations/[id]/route.ts
+- MenuAdminView
 - route.ts
-- formatEventCalendarDate
-- boletos/page.tsx
+- lucide-react
+- invite-tickets.ts
 - pkpass-link/route.ts
 - NavbarFooter.tsx
 - ios-release
 - package.json
-- isNativePlatform
+- login/page.tsx
 - guestlist/[token]/route.ts
-- [...path]/route.ts
-- bcryptjs
+- EventBoletosPage
+- stripe/webhook/route.ts
 - event-form/types.ts
 - react
 - EventsTable
 - test-bar-logic.ts
 - layout.tsx
 - @prisma/client
-- EventFormWizard
-- commissions.ts
+- cn
+- config.ts
 - extends
 - EventMediaExtras.tsx
-- getStripe
+- register/route.ts
 - create-stripe-webhook.sh
 - my-tickets/route.ts
 - set-stripe-env.sh
@@ -90,54 +90,56 @@
 - dotenv
 - vps-push-deploy.sh
 - schemas.ts
-- MenuAdminView.tsx
+- generate-og-image.mjs
 - datetime.ts
 - page.tsx
-- SettingsPageClient.tsx
+- OrganizationsManager.tsx
 - devDependencies
 - app_store_connect
 - dependencies
 - IOS_APP_SETUP.md
-- accesos/page.tsx
+- QRScanner
 - Servicios a Crear
-- organizers/codi/status/route.ts
-- calculateBuyerFeeBreakdown
-- ios-patch-stripe-apple-pay.cjs
-- generate-og-image.mjs
+- HelpChat.tsx
+- profile.ts
+- local.ts
+- sales/route.ts
 - @capacitor/app@^8.1.1
-- utils/index.ts
+- redirect-path.ts
 - 🌐 Configurar DNS y Nginx para Somnus.live
 - next.config.mjs
-- @capacitor-community/stripe@^8.2.1
+- revenue.ts
 - @capacitor/core
 - Solución: ChunkLoadError / 400 en _next/static/chunks
-- API Endpoints a Crear
+- EventFormWizard.tsx
 - @capacitor/browser
-- staff/barra/[eventId]/page.tsx
+- MenuAdminView.tsx
 - nodemailer
-- Button
-- login/route.ts
-- HelpChat.tsx
+- discounts/route.ts
+- UpcomingEventsCarousel.tsx
+- ticket-access.ts
 - bcryptjs
-- MenuAdminView
+- eventos/[id]/page.tsx
 - @radix-ui/react-dialog
-- getSession
+- session.ts
 - route.ts
 - 🔒 Configurar HTTPS/SSL para Acceso a Cámara en Móviles
 - ImageUploadField.tsx
-- @radix-ui/react-toast@^1.2.4
+- NocturnaAvatar.tsx
 - layout.tsx
 - @stripe/react-stripe-js
-- api/bar/orders/[id]/route.ts
-- sonner
+- GalleryEventCardZamna.tsx
+- vendedor/page.tsx
 - @stripe/stripe-js
-- swiper
+- sql/route.ts
 - zod
 - prisma
-- @tanstack/react-query
+- SettingsPageClient
+- verificar-email/page.tsx
 - email.ts
-- reconcile-payments-cleanup.ts
-- jose
+- NocturnaMoonMark
+- ios_env
+- NativeStripePlugin
 - postcss.config.mjs
 - backup-postgres.sh
 - check-stripe-country.sh
@@ -148,6 +150,7 @@
 - fix-server.sh
 - git-commit-push.sh
 - git-push-check.sh
+- Componentes a Crear
 - migrate-db-to-vps.sh
 - setup-local-postgres.sh
 - setup-local-uploads.sh
@@ -158,10 +161,10 @@
 - VERIFICAR_CAMBIOS_SERVIDOR.sh
 - { GET, POST }
 - auth.ts
-- mis-boletos/page.tsx
-- ios_env
-- BarPayment.tsx
-- gallery-image/route.ts
+- environment
+- next-auth.d.ts
+- triggering
+- backfill-org-slugs.ts
 - Propuesta: Mesas VIP con URL Personalizado y Pago por Asiento
 - Pasos para clonar y configurar en un nuevo servidor
 - 🌐 Configurar Múltiples Sitios en el Mismo Servidor
@@ -169,7 +172,7 @@
 - 🚀 Metodología de Desarrollo con Servidor Remoto
 - 🚀 Iniciar Aplicación con PM2 - Pasos Finales
 - SiteHeader
-- vars
+- wipe-operational-data.ts
 - 🗄️ Crear Base de Datos en Supabase
 - 🚀 Iniciar Aplicación con PM2
 - Migrar la base de datos a Postgres propio (sin Supabase)
@@ -178,19 +181,21 @@
 - 🚀 Inicio Rápido - Reutilización para Nuevo Cliente
 - Guía de Queries para Supabase
 - ✅ Verificación Final - Todo Está Funcionando
+- NocturnaHeader.tsx
 - 🔍 Comparación de Schemas: Boletera-Regia vs Somnus
 - 🔧 Corregir Error de Sintaxis en Nginx
+- passkit-generator
 - 🗄️ Comandos para Crear Schema en Supabase
 - Stripe Connect — somnus.live
 - Videos (ffmpeg)
 - 🔧 Eliminar Línea Problemática del Archivo Nginx
 - 🔴 Problema: Base de Datos no Conecta con PM2
 - 📋 ESTRUCTURA DEL PROYECTO Y ROADMAP
-- TicketSelector
+- @radix-ui/react-select@^2.1.6
 - 📋 Características Principales
 - Solución
 - Aplicar schema a la base de datos
-- @capacitor/status-bar
+- styleStatusBar
 - Flujo Correcto de Despliegue
 - Optimizar Video Cupido para Autoplay en Móvil
 - 📅 FASE 3: PANEL DE ADMINISTRACIÓN
@@ -199,6 +204,7 @@
 - Instalar FFmpeg y Optimizar Video Cupido
 - PROMPT_CURSOR.md
 - Configurar plantilla OTP en Supabase (solo código, sin magic link)
+- @radix-ui/react-tabs@^1.1.3
 - Button
 - Prisma y SQL en Supabase
 - 📱 FASE 4: SISTEMA DE ACCESOS (PWA)
@@ -208,38 +214,39 @@
 - Configurar envío de emails (Resend)
 - README.md
 - 🔐 Sistema de Roles
-- @radix-ui/react-popover@^1.1.6
-- @radix-ui/react-select@^2.1.6
+- sharp
+- tailwind-merge
+- zustand@^5.0.1
+- class-variance-authority
+- jspdf
 - ios-patch-stripe-apple-pay.sh script
 - sonner
 - @types/node
-- EventBoletosPage
+- utils/index.ts
 - StripeCheckoutForm.tsx
-- zustand@^5.0.1
+- resend@^6.9.2
 - route.ts
 - Plantilla de pase de Apple Wallet
 - reset-organizers-stripe-migration.ts
 - @capacitor/cli
-- stats/route.ts
 - gallery-images.ts
 - App Android Somnus — Capacitor
 - @types/bcryptjs
 - route.ts
 - Stripe Terminal — Tap to Pay (iOS)
-- AddToWalletButton.tsx
 - sw.js
 - fulfill-sale.ts
 - middleware.ts
 
 ## God Nodes (most connected - your core abstractions)
 1. `getSession()` - 240 edges
-2. `next` - 209 edges
+2. `next` - 210 edges
 3. `prisma` - 143 edges
-4. `react` - 139 edges
-5. `lucide-react` - 95 edges
+4. `react` - 143 edges
+5. `lucide-react` - 96 edges
 6. `hasRole()` - 87 edges
-7. `SiteHeader()` - 64 edges
-8. `sonner` - 60 edges
+7. `sonner` - 60 edges
+8. `SiteHeader()` - 59 edges
 9. `cn()` - 55 edges
 10. `@prisma/client` - 49 edges
 
@@ -258,7 +265,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (219 total, 48 thin omitted)
+## Communities (226 total, 50 thin omitted)
 
 ### Community 0 - "cn"
 Cohesion: 0.17
@@ -266,103 +273,103 @@ Nodes (13): Carousel(), CarouselApi, CarouselContent(), CarouselContext, Carouse
 
 ### Community 1 - "EventTicketsSection.tsx"
 Cohesion: 0.13
-Nodes (6): TableGroupPriceFields(), TicketPricePhasesFields(), addRow(), toDateTimeLocalValue(), EventTicketsSection(), ToggleRow()
+Nodes (11): TableGroupPriceFields(), TableGroupPriceFieldsProps, TableGroupPriceFormRow, PricePhaseFormRow, TicketPricePhasesFields(), addRow(), TicketPricePhasesFieldsProps, toDateTimeLocalValue() (+3 more)
 
 ### Community 2 - "getSession"
-Cohesion: 0.05
-Nodes (38): dynamic, GET(), PATCH(), POST(), dynamic, GET(), dynamic, GET() (+30 more)
+Cohesion: 0.06
+Nodes (37): dynamic, GET(), PATCH(), POST(), DELETE(), dynamic, GET(), PATCH() (+29 more)
 
-### Community 3 - "mis-boletos/page.tsx"
-Cohesion: 0.13
-Nodes (14): MisBoletosPage(), TicketData, NativeGooglePayCheckout(), NativeGooglePayCheckoutProps, AddToGoogleWalletButton(), AddToGoogleWalletButtonProps, AddToWalletButton(), AddToWalletButtonProps (+6 more)
+### Community 3 - "messages/route.ts"
+Cohesion: 0.14
+Nodes (18): dynamic, GET(), POST(), dynamic, PATCH(), DELETE(), dynamic, POST() (+10 more)
 
 ### Community 4 - "permissions.ts"
 Cohesion: 0.11
-Nodes (32): dynamic, eventInclude, GET(), PATCH(), resolveStatusAndActive(), TicketSyncError, buildTicketTypesCreate(), dynamic (+24 more)
+Nodes (31): dynamic, eventInclude, GET(), PATCH(), resolveStatusAndActive(), TicketSyncError, buildTicketTypesCreate(), dynamic (+23 more)
 
 ### Community 5 - "formatEventCalendarDate"
-Cohesion: 0.08
-Nodes (24): persistTicketPdfs(), generateQRCode(), createQRPayload(), generateTicketPDF(), ApiResponse, CreateEventDTO, CreateSaleDTO, CreateTicketTypeDTO (+16 more)
+Cohesion: 0.10
+Nodes (19): ApiResponse, CreateEventDTO, CreateSaleDTO, CreateTicketTypeDTO, DashboardStats, EventFilters, EventReport, EventWithTicketTypes (+11 more)
 
 ### Community 6 - "carousel-poster-settings.tsx"
-Cohesion: 0.07
-Nodes (36): CAROUSEL_POSTER_DEFAULTS, CarouselFramingSettings, CarouselLayoutSettings, CarouselPosterSettings, CarouselPosterSettingsProvider(), DispatchCtx, FRAMING_KEYS, FramingContext (+28 more)
+Cohesion: 0.14
+Nodes (17): CAROUSEL_POSTER_DEFAULTS, CarouselFramingSettings, CarouselLayoutSettings, CarouselPosterSettingsProvider(), DispatchCtx, FRAMING_KEYS, FramingContext, LAYOUT_KEYS (+9 more)
 
 ### Community 7 - "compilerOptions"
 Cohesion: 0.11
 Nodes (17): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+9 more)
 
 ### Community 8 - "🚧 FASE 2: SISTEMA DE VENTA - **EN DESARROLLO**"
-Cohesion: 0.22
-Nodes (9): Autenticación, Boletos, Carrito de Compra, Componentes a Crear, Eventos, 🚧 FASE 2: SISTEMA DE VENTA - **EN DESARROLLO**, Páginas a Crear, Público (+1 more)
+Cohesion: 0.20
+Nodes (10): API Endpoints a Crear, `/api/events`, `/api/inventory`, `/api/sales`, `/api/tickets`, Autenticación, 🚧 FASE 2: SISTEMA DE VENTA - **EN DESARROLLO**, Páginas a Crear (+2 more)
 
 ### Community 9 - "checkout/route.ts"
-Cohesion: 0.11
-Nodes (26): AddOnLineItem, CheckoutLineItem, dynamic, isTicketTypeVisible(), POST(), resolveTicketTypeId(), TicketDetail, unitPriceForTicketType() (+18 more)
+Cohesion: 0.12
+Nodes (24): AddOnLineItem, CheckoutLineItem, dynamic, isTicketTypeVisible(), POST(), resolveTicketTypeId(), TicketDetail, unitPriceForTicketType() (+16 more)
 
 ### Community 10 - "prisma.ts"
-Cohesion: 0.07
-Nodes (30): dynamic, dynamic, parseCsv(), POST(), dynamic, GET(), POST(), dynamic (+22 more)
+Cohesion: 0.06
+Nodes (23): dynamic, GET(), dynamic, POST(), dynamic, dynamic, parseCsv(), POST() (+15 more)
 
-### Community 11 - "next"
-Cohesion: 0.12
-Nodes (15): dynamic, dynamic, ExploreType, dynamic, POST(), dynamic, GET(), RouteCtx (+7 more)
+### Community 11 - "getAppUrl"
+Cohesion: 0.27
+Nodes (7): dynamic, GET(), RouteCtx, robots(), sitemap(), getAppUrl(), attemptSendReceiptEmail()
 
-### Community 12 - "saveUploadBuffer"
-Cohesion: 0.12
-Nodes (29): dynamic, POST(), dynamic, POST(), dynamic, GET(), POST(), dynamic (+21 more)
+### Community 12 - "next"
+Cohesion: 0.05
+Nodes (59): dynamic, GET(), dynamic, GET(), dynamic, POST(), dynamic, GET() (+51 more)
 
 ### Community 13 - "MensajesPageClient.tsx"
 Cohesion: 0.17
 Nodes (12): MensajesPageClient(), ChatPanel(), ChatPanelProps, Message, ConversationItem, ConversationList(), ConversationListProps, MessageBubble() (+4 more)
 
 ### Community 14 - "app/barra/[eventId]/page.tsx"
-Cohesion: 0.09
-Nodes (23): BarraEventPage(), MyOrderRow, Phase, MesasBarraPage(), TicketRow, TicketTypeRow, LockedState(), LockedStateProps (+15 more)
+Cohesion: 0.06
+Nodes (36): BarraEventPage(), MyOrderRow, Phase, MesasBarraPage(), TicketRow, TicketTypeRow, beep(), COLUMNS (+28 more)
 
-### Community 15 - "getSession"
-Cohesion: 0.12
-Nodes (24): DELETE(), dynamic, GET(), POST(), dynamic, POST(), DELETE(), dynamic (+16 more)
+### Community 15 - "event-access.ts"
+Cohesion: 0.08
+Nodes (38): dynamic, POST(), dynamic, GET(), DELETE(), dynamic, GET(), PATCH() (+30 more)
 
-### Community 16 - "bar/orders/route.ts"
-Cohesion: 0.23
-Nodes (10): dynamic, POST(), serializeOrder(), loadUnlockedTicket(), generatePickupCode(), buildOrderLines(), BuildOrderResult, BuiltLine (+2 more)
+### Community 16 - "register/page.tsx"
+Cohesion: 0.18
+Nodes (15): AuthFallback(), REGISTER_BENEFITS, RegisterPage(), AuthFallback(), RESET_BENEFITS, ResetPasswordForm(), ResetPasswordPage(), AuthBackground() (+7 more)
 
 ### Community 17 - "SiteHeader.tsx"
 Cohesion: 0.14
 Nodes (23): dynamic, POST(), DELETE(), dynamic, getOwnedItem(), PATCH(), dynamic, POST() (+15 more)
 
 ### Community 18 - "index.ts"
-Cohesion: 0.10
-Nodes (35): dynamic, GET(), isValidClabe(), POST(), canAccessSale(), dynamic, POST(), serializeCharge() (+27 more)
+Cohesion: 0.08
+Nodes (44): dynamic, GET(), dynamic, GET(), isValidClabe(), POST(), dynamic, POST() (+36 more)
 
 ### Community 19 - "Concert"
-Cohesion: 0.16
-Nodes (13): ConcertCard(), ConcertCardProps, ConcertCarousel(), ConcertCarouselProps, EventCardZamnaProps, HeroCarouselProps, TicketSelector(), TicketSelectorProps (+5 more)
+Cohesion: 0.23
+Nodes (10): ConcertCard(), ConcertCardProps, ConcertCarousel(), ConcertCarouselProps, EventCardZamnaProps, HeroCarouselProps, Concert, TicketSection (+2 more)
 
 ### Community 20 - "OrganizadorPageContent.tsx"
-Cohesion: 0.06
-Nodes (24): OrganizadorPageContent(), Organization, OrganizerStatus, OrganizadorPage(), initials(), PendingApprovalsManager(), PendingSaleItem, Membership (+16 more)
+Cohesion: 0.05
+Nodes (34): OrganizadorPageContent(), Organization, OrganizerStatus, OrganizadorPage(), Membership, PendingInvite, ROLE_LABELS, ROLES (+26 more)
 
 ### Community 21 - "page.tsx"
 Cohesion: 0.05
 Nodes (36): 1. Hero inmersivo (full-width), 1. Objetivo del Sitio, 2. Barra destacada de próximo evento, 3. Reglas Estrictas (Checklist), 3. Sección de eventos destacados, 4. Filtros rápidos, 5. Sección editorial/manifiesto + estadísticas, 6. Eventos por ciudad (+28 more)
 
 ### Community 22 - "getStripe"
-Cohesion: 0.07
-Nodes (42): dynamic, GET(), parseDateParam(), dynamic, GET(), parseDateParam(), dynamic, GET() (+34 more)
+Cohesion: 0.22
+Nodes (14): dynamic, GET(), POST(), dynamic, POST(), assertOrganizerCanReceivePayments(), createAccountLink(), createConnectedAccount() (+6 more)
 
-### Community 23 - "userOwnsOrganization"
-Cohesion: 0.20
-Nodes (14): dynamic, POST(), dynamic, GET(), getStripePlatformCountry(), getStripePublishableKey(), isStripeEnabled(), cancelPaymentIntentForSale() (+6 more)
+### Community 23 - "create-intent/route.ts"
+Cohesion: 0.23
+Nodes (12): dynamic, POST(), dynamic, POST(), dynamic, POST(), cancelPaymentIntentForSale(), canReusePaymentIntent() (+4 more)
 
-### Community 24 - "EventFormWizard.tsx"
-Cohesion: 0.14
-Nodes (19): EventCreatorShell(), EventCreatorShellProps, EventFormWizardProps, EventDescription(), applyTag(), EventDescriptionProps, TOOLBAR, wrapSelection() (+11 more)
+### Community 24 - "EventFormData"
+Cohesion: 0.16
+Nodes (13): EventDescription(), applyTag(), EventDescriptionProps, TOOLBAR, wrapSelection(), WrapTag, EventPublishToggle(), EventPublishToggleProps (+5 more)
 
 ### Community 25 - "wallet-pass.ts"
-Cohesion: 0.15
-Nodes (15): dynamic, GET(), runtime, eventWindowEnd(), userOwnsTicket(), buildTicketPass(), PASS_MODEL_DIR, readPem() (+7 more)
+Cohesion: 0.24
+Nodes (9): buildTicketPass(), PASS_MODEL_DIR, readPem(), resolveConfig(), TicketPassResult, WalletPassConfig, WalletPassNotFoundError, WalletPassUnavailableError (+1 more)
 
 ### Community 26 - "📋 Checklist de Personalización"
 Cohesion: 0.05
@@ -389,40 +396,40 @@ Cohesion: 0.15
 Nodes (24): activityTime(), cell(), Customer, CustomersManager(), downloadExcel(), eventNamesOf(), FilterId, FILTERS (+16 more)
 
 ### Community 32 - "app/page.tsx"
-Cohesion: 0.07
-Nodes (29): convertEventToConcert(), HomePage(), BRAND_LOGOS, BrandPresenceCarousel(), ContactForm(), Cart(), HeroVideo(), HeroWordmark() (+21 more)
+Cohesion: 0.06
+Nodes (33): ComoFuncionaPage(), FEE_PCT, metadata, STEPS, FaqPage(), FAQS, FEE_PCT, metadata (+25 more)
 
 ### Community 33 - "button.tsx"
 Cohesion: 0.11
 Nodes (14): IndividualTablesMap(), IndividualTablesMapProps, Section, getTableByNumber(), getTableStats(), IndividualTable, markTableAsSold(), NON_VIP_SECTIONS (+6 more)
 
-### Community 34 - "admin/page.tsx"
+### Community 34 - "sonner"
 Cohesion: 0.04
-Nodes (71): AdminPage(), fetchStats(), handleEventCreated(), OrganizationOption, SessionUser, LinkData, PaymentLinkPage(), ReferidosPage() (+63 more)
+Nodes (74): AdminPage(), fetchStats(), handleEventCreated(), OrganizationOption, SessionUser, ReferidosPage(), ReferralData, AdminEventSold (+66 more)
 
-### Community 35 - "EventFormWizard"
-Cohesion: 0.22
-Nodes (8): EventFormWizard(), addTicket(), createEmptyTicketType(), createInitialFormData(), mapApiEventToFormData(), optionalDateTime(), toDateInputValue(), toDateTimeLocalValue()
+### Community 35 - "mapApiEventToFormData"
+Cohesion: 0.29
+Nodes (7): addTicket(), createEmptyTicketType(), createInitialFormData(), mapApiEventToFormData(), optionalDateTime(), toDateInputValue(), toDateTimeLocalValue()
 
 ### Community 36 - "🚀 Guía de Despliegue - Servidor Somnus"
 Cohesion: 0.10
 Nodes (22): ReceiptFeedMotion, ReceiptPrinterContext, ReceiptPrinterContextValue, ReceiptPrinterHeader(), ReceiptPrinterHeaderProps, ReceiptPrinterMachine(), ReceiptPrinterMachineProps, ReceiptPrinterOutput() (+14 more)
 
 ### Community 37 - "auth/permissions.ts"
-Cohesion: 0.10
-Nodes (29): dynamic, GET(), dynamic, GET(), dynamic, GET(), dynamic, GET() (+21 more)
+Cohesion: 0.08
+Nodes (33): dynamic, GET(), dynamic, GET(), dynamic, GET(), dynamic, PATCH() (+25 more)
 
 ### Community 38 - "userOwnsOrganization"
-Cohesion: 0.13
-Nodes (15): dynamic, GET(), dynamic, POST(), RouteCtx, DELETE(), dynamic, PATCH() (+7 more)
+Cohesion: 0.10
+Nodes (20): dynamic, GET(), dynamic, POST(), RouteCtx, DELETE(), dynamic, PATCH() (+12 more)
 
 ### Community 39 - "PatriotasTablesMap.tsx"
 Cohesion: 0.16
 Nodes (8): PatriotasTablesMap(), PatriotasTablesMapProps, Section, IndividualTable, NON_VIP_SECTIONS_162, SVG_VIEWPORT_162, TABLE_ZONES_162, VIP_TABLES_162
 
 ### Community 40 - "EditEventModal.tsx"
-Cohesion: 0.07
-Nodes (36): dynamic, GET(), PATCH(), POST(), resolveId(), dynamic, GET(), PATCH() (+28 more)
+Cohesion: 0.08
+Nodes (33): dynamic, GET(), PATCH(), POST(), resolveId(), dynamic, GET(), PATCH() (+25 more)
 
 ### Community 41 - "HeroExample.tsx"
 Cohesion: 0.23
@@ -432,21 +439,21 @@ Nodes (9): AboutArtistProps, AboutArtistSection(), EventPageExample(), HeroExamp
 Cohesion: 0.06
 Nodes (30): 📞 Acceso Posterior al Servidor, Activar el sitio, Cambios no se reflejan, 🔧 Comandos Útiles de PM2, Configurar el sitio, Error de base de datos, 🚀 Guía de Despliegue en Vultr Ubuntu, 📋 Información del Servidor (+22 more)
 
-### Community 43 - "organizations/[id]/route.ts"
-Cohesion: 0.12
-Nodes (9): OrganizadorMenuPage(), CopyMenuSheet(), CopyMenuSheetProps, EventOption, emptyDraft(), ItemActionsMenu(), MenuAdminView(), openCreate() (+1 more)
+### Community 43 - "MenuAdminView"
+Cohesion: 0.19
+Nodes (5): OrganizadorMenuPage(), emptyDraft(), MenuAdminView(), openCreate(), saveProduct()
 
 ### Community 44 - "route.ts"
 Cohesion: 0.19
 Nodes (12): appendTrackingToBody(), dynamic, GET(), POST(), resolvePastBuyers(), RouteCtx, sendPush(), SendPushParams (+4 more)
 
-### Community 45 - "formatEventCalendarDate"
-Cohesion: 0.10
-Nodes (24): ArtistProfilePage(), dynamic, PageProps, ExplorarPage(), ExploreArtist, ExploreEvent, ExploreOrg, Tab (+16 more)
+### Community 45 - "lucide-react"
+Cohesion: 0.07
+Nodes (31): ArtistProfilePage(), dynamic, PageProps, FeedItem, FeedPage(), MisBoletosPage(), TicketData, OrganizationProfileClient() (+23 more)
 
-### Community 46 - "boletos/page.tsx"
-Cohesion: 0.13
-Nodes (23): AddOnRow, CartItem, tierSalesStatus(), eventFlyerSrc(), formatPaidAt(), InviteData, mxn, PagarInvitePage() (+15 more)
+### Community 46 - "invite-tickets.ts"
+Cohesion: 0.14
+Nodes (22): tierSalesStatus(), eventFlyerSrc(), formatPaidAt(), InviteData, mxn, PagarInvitePage(), bumpQty(), PaymentTimelineEntry (+14 more)
 
 ### Community 47 - "pkpass-link/route.ts"
 Cohesion: 0.39
@@ -462,63 +469,67 @@ Nodes (12): cache_paths, app_store_connect, artifacts, cache, instance_type, int
 
 ### Community 50 - "package.json"
 Cohesion: 0.07
-Nodes (27): @capacitor/splash-screen@^8.0.2, gsap@^3.14.2, qrcode.react@^4.2.0, @radix-ui/react-accordion@^1.2.3, @radix-ui/react-checkbox@^1.1.4, @radix-ui/react-dropdown-menu@^2.1.6, @radix-ui/react-label@^2.1.2, @radix-ui/react-select@^2.1.6 (+19 more)
+Nodes (26): hideSplash(), @capacitor/splash-screen@^8.0.2, gsap@^3.14.2, @hookform/resolvers@^3.9.1, qrcode.react@^4.2.0, @radix-ui/react-avatar@^1.1.3, @radix-ui/react-checkbox@^1.1.4, @radix-ui/react-dropdown-menu@^2.1.6 (+18 more)
 
-### Community 51 - "isNativePlatform"
-Cohesion: 0.13
-Nodes (27): dynamic, GET(), PostLoginContent(), finishLogin(), PostLoginPage(), LoginContent(), handleLogin(), redirectIfLoggedIn() (+19 more)
+### Community 51 - "login/page.tsx"
+Cohesion: 0.24
+Nodes (15): PostLoginContent(), finishLogin(), PostLoginPage(), AuthFallback(), LOGIN_BENEFITS, LoginContent(), handleLogin(), redirectIfLoggedIn() (+7 more)
 
 ### Community 52 - "guestlist/[token]/route.ts"
 Cohesion: 0.32
 Nodes (9): dynamic, GET(), POST(), resolveToken(), ticketsForSale(), emailsMatch(), GUESTLIST_STATUS_LABELS, guestListErrorMessage() (+1 more)
 
-### Community 53 - "[...path]/route.ts"
-Cohesion: 0.15
-Nodes (21): EventBoletosPage(), applyDiscountCode(), clearEventCart(), feeOpts(), getAddOnsSubtotal(), getAvailable(), getCommission(), getDiscountAmount() (+13 more)
+### Community 53 - "EventBoletosPage"
+Cohesion: 0.16
+Nodes (20): EventBoletosPage(), applyDiscountCode(), clearEventCart(), feeOpts(), getAddOnsSubtotal(), getAvailable(), getCommission(), getDiscountAmount() (+12 more)
+
+### Community 54 - "stripe/webhook/route.ts"
+Cohesion: 0.16
+Nodes (14): dynamic, extractSaleId(), POST(), recalculateSoldQuantities(), reverseSale(), stripe@^22.3.0, stripe, APPLY (+6 more)
 
 ### Community 55 - "event-form/types.ts"
-Cohesion: 0.19
-Nodes (18): TableGroupPriceFieldsProps, TableGroupPriceFormRow, PricePhaseFormRow, TicketPricePhasesFieldsProps, handleSubmit(), artistsPayload(), buildCreateEventPayload(), buildUpdateEventPayload() (+10 more)
+Cohesion: 0.20
+Nodes (17): handleSubmit(), OpenPill, artistsPayload(), buildCreateEventPayload(), buildUpdateEventPayload(), EVENT_FORM_CURRENCIES, EVENT_FORM_TIMEZONES, eventExtrasPayload() (+9 more)
 
 ### Community 56 - "react"
-Cohesion: 0.08
-Nodes (9): PagoEstadoPage(), PagoEstadoContent(), SupervisorPage(), Particle, EventGuestlistProps, GuestPerson, NocturnaHeaderProps, DEFAULT_OPTIONS (+1 more)
+Cohesion: 0.05
+Nodes (20): AccesosPage(), AssignedEvent, SessionUser, MesaHostPage(), SlotInvite, PagoEstadoPage(), PagoEstadoContent(), SupervisorPage() (+12 more)
 
 ### Community 57 - "EventsTable"
 Cohesion: 0.57
 Nodes (7): EventsTable(), EventActions(), handleDelete(), loadEvents(), patchEvent(), toggleActive(), toggleFeatured()
 
 ### Community 58 - "test-bar-logic.ts"
-Cohesion: 0.22
-Nodes (7): baseEvent, menu, ok, pieces, sold, tooMany, usedTicket
+Cohesion: 0.14
+Nodes (11): BuildOrderResult, BuiltLine, MenuItemForOrder, RequestedLine, baseEvent, menu, ok, pieces (+3 more)
 
 ### Community 59 - "layout.tsx"
-Cohesion: 0.06
-Nodes (44): anton, archivo, cinzel, cormorant, metadata, RootLayout(), viewport, Providers() (+36 more)
+Cohesion: 0.11
+Nodes (22): anton, archivo, cinzel, cormorant, metadata, RootLayout(), viewport, Providers() (+14 more)
 
 ### Community 60 - "@prisma/client"
 Cohesion: 0.10
-Nodes (14): AdminMenuItem, MenuAdminViewProps, MenuProductDraft, MenuProductSheet(), MenuProductSheetProps, MENU_CATEGORY_CHIPS, MENU_CATEGORY_ORDER, MENU_QUICK_SUGGESTIONS (+6 more)
+Nodes (9): dynamic, ExploreType, SOLD_TICKET_WHERE, @prisma/client, prisma, prisma, p, { PrismaClient } (+1 more)
 
-### Community 61 - "EventFormWizard"
-Cohesion: 0.14
-Nodes (22): ScanResponse, Row(), ScanFeedbackProps, ScannerFeedback(), ScanResult, Card(), CardAction(), CardContent() (+14 more)
+### Community 61 - "cn"
+Cohesion: 0.16
+Nodes (19): Row(), ScanFeedbackProps, ScannerFeedback(), Card(), CardAction(), CardContent(), CardDescription(), CardFooter() (+11 more)
 
-### Community 62 - "commissions.ts"
-Cohesion: 0.15
-Nodes (25): dynamic, GET(), POST(), dynamic, GET(), breakdownFor(), getDefaultPlatformFeePct(), getPaymentsProvider() (+17 more)
+### Community 62 - "config.ts"
+Cohesion: 0.13
+Nodes (26): POST(), dynamic, GET(), dynamic, GET(), getDefaultPlatformFeePct(), getPaymentsProvider(), isCodiPaymentsEnabled() (+18 more)
 
 ### Community 64 - "EventMediaExtras.tsx"
-Cohesion: 0.14
-Nodes (15): ExpandablePill(), ExpandablePillProps, EventMediaExtras(), EventMediaExtrasProps, OpenExtra, updateArtist(), EventWhenWhere(), EventWhenWhereProps (+7 more)
+Cohesion: 0.25
+Nodes (8): ExpandablePill(), ExpandablePillProps, EventMediaExtras(), EventMediaExtrasProps, OpenExtra, updateArtist(), ArtistForm, createEmptyArtist()
 
-### Community 65 - "getStripe"
-Cohesion: 0.12
-Nodes (17): dynamic, POST(), dynamic, POST(), AuthSurface, resolvePublicRegistrationRole(), TICKET_VIEWER_ROLES, ensurePrismaUserFromAuth (+9 more)
+### Community 65 - "register/route.ts"
+Cohesion: 0.14
+Nodes (14): dynamic, POST(), AuthSurface, resolvePublicRegistrationRole(), TICKET_VIEWER_ROLES, ensurePrismaUserFromAuth, ensurePrismaUserFromOAuth(), SyncedPrismaUser (+6 more)
 
 ### Community 67 - "my-tickets/route.ts"
-Cohesion: 0.27
-Nodes (8): dynamic, GET(), canViewOwnTickets(), isBarUnlocked(), GoogleWalletObjectStub, GoogleWalletTicketInput, isGoogleWalletConfigured(), isWalletPassEnabled()
+Cohesion: 0.24
+Nodes (9): dynamic, GET(), canViewOwnTickets(), eventWindowEnd(), isBarUnlocked(), GoogleWalletObjectStub, GoogleWalletTicketInput, isGoogleWalletConfigured() (+1 more)
 
 ### Community 70 - "GalleryManager"
 Cohesion: 0.36
@@ -529,10 +540,10 @@ Cohesion: 0.29
 Nodes (5): dotenv@^17.2.3, dotenv, stripe, optional, required
 
 ### Community 73 - "schemas.ts"
-Cohesion: 0.08
-Nodes (26): dynamic, POST(), getPrimaryStaffRedirect(), resolveAuthRedirectForUser(), parseAuthSurface(), CreateEventInput, EVENT_CURRENCIES, eventArtistInputSchema (+18 more)
+Cohesion: 0.10
+Nodes (19): CreateEventInput, EVENT_CURRENCIES, eventArtistInputSchema, LoginInput, optionalTicketId, optionalUrlOrEmpty, OrganizationInput, organizationProfileSchema (+11 more)
 
-### Community 74 - "MenuAdminView.tsx"
+### Community 74 - "generate-og-image.mjs"
 Cohesion: 0.19
 Nodes (10): BG, crescentSvg(), main(), OUT_FAVICON, OUT_ICON, OUT_OG, ROOT, WORDMARK (+2 more)
 
@@ -544,9 +555,9 @@ Nodes (4): startOfCurrentMonth(), timeZoneOffsetMs(), tzParts(), zonedCivilToUtc
 Cohesion: 0.22
 Nodes (11): PagoExitosoContent(), PagoExitosoPage(), CheckoutReceipt(), lineLabel(), money(), NocturnaMark(), SaleLine, SaleReceipt (+3 more)
 
-### Community 77 - "SettingsPageClient.tsx"
-Cohesion: 0.11
-Nodes (16): ConfiguracionPage(), dynamic, OrganizationPostComposer(), OrganizationPostComposerProps, OrganizationProfile, OrganizationProfileEditor(), uploadImage(), OrganizationProfileEditorProps (+8 more)
+### Community 77 - "OrganizationsManager.tsx"
+Cohesion: 0.16
+Nodes (8): OrganizationPostComposer(), OrganizationPostComposerProps, OrganizationProfile, OrganizationProfileEditor(), OrganizationProfileEditorProps, Organization, OrganizationsManager(), OrganizationsManagerProps
 
 ### Community 78 - "devDependencies"
 Cohesion: 0.06
@@ -558,83 +569,87 @@ Nodes (4): auth, submit_to_testflight, publishing, app_store_connect
 
 ### Community 80 - "dependencies"
 Cohesion: 0.05
-Nodes (38): dependencies, bcryptjs@^2.4.3, @capacitor/ios@^8.5.0, clsx@^2.1.1, date-fns@^3.6.0, @hookform/resolvers@^3.9.1, html5-qrcode@^2.3.8, jose@^5.9.6 (+30 more)
+Nodes (38): onClick(), dependencies, @capacitor/browser@^8.0.4, @capacitor-community/stripe@^8.2.1, @capacitor/ios@^8.5.0, clsx@^2.1.1, date-fns@^3.6.0, html5-qrcode@^2.3.8 (+30 more)
 
 ### Community 81 - "IOS_APP_SETUP.md"
 Cohesion: 0.25
 Nodes (5): Certificados, Contenido, Plantilla de pase de Apple Wallet, definitions, workflows
 
-### Community 82 - "accesos/page.tsx"
-Cohesion: 0.19
-Nodes (12): AccesosPage(), AssignedEvent, SessionUser, QRScanner(), handleCloseFeedback(), handleRetry(), onScanSuccess(), startScanner() (+4 more)
+### Community 82 - "QRScanner"
+Cohesion: 0.48
+Nodes (6): QRScanner(), handleCloseFeedback(), handleRetry(), onScanSuccess(), startScanner(), stopScanner()
 
 ### Community 83 - "Servicios a Crear"
 Cohesion: 0.50
 Nodes (4): Email Service, Payment Service (Futuro - después de FASE 2), Sales Service, Servicios a Crear
 
-### Community 84 - "organizers/codi/status/route.ts"
-Cohesion: 0.28
-Nodes (13): dynamic, POST(), serialize(), dynamic, GET(), getCommissionSettlementThresholdPesos(), combineDateAndTime(), getEventEndAt() (+5 more)
+### Community 84 - "HelpChat.tsx"
+Cohesion: 0.21
+Nodes (14): AUTH_PREFIXES, ChatMessage, HelpChat(), onSubmit(), reply(), makeId(), STAFF_PREFIXES, CHAT_INTRO (+6 more)
 
-### Community 85 - "calculateBuyerFeeBreakdown"
-Cohesion: 0.17
-Nodes (15): dynamic, GET(), dynamic, GET(), PATCH(), patchSchema, PendingSale, buildProfileForUserId() (+7 more)
+### Community 85 - "profile.ts"
+Cohesion: 0.23
+Nodes (10): dynamic, GET(), PendingSale, buildProfileForUserId(), buyerCard(), lookupBuyerProfilesByEmails(), publicSelect, BuyerProfileCard (+2 more)
 
-### Community 86 - "ios-patch-stripe-apple-pay.cjs"
+### Community 86 - "local.ts"
 Cohesion: 0.06
-Nodes (43): dynamic, GET(), MIME, ensureUploadDirs(), getUploadRoot(), resolveSafeUploadPath(), ASSETS_DIR, compressFile() (+35 more)
+Nodes (46): dynamic, GET(), MIME, buildPublicUrl(), DEFAULT_UPLOAD_DIR, ensureUploadDirs(), getUploadPublicBase(), getUploadRoot() (+38 more)
 
-### Community 87 - "generate-og-image.mjs"
-Cohesion: 0.17
-Nodes (17): NOCTURNA_LOGO_PATH, nocturnaAssetUrl(), NOCTURNA_FROM_NAME, NOCTURNA_SUPPORT_EMAIL, nocturnaLogoUrl(), wrapNocturnaEmail(), extractEmailAddress(), isLocalSmtpHost() (+9 more)
+### Community 87 - "sales/route.ts"
+Cohesion: 0.16
+Nodes (17): dynamic, POST(), canSellTickets(), extractEmailAddress(), isLocalSmtpHost(), logSimulated(), MailOptions, resolveFromAddress() (+9 more)
 
-### Community 89 - "utils/index.ts"
-Cohesion: 0.20
-Nodes (8): BUYER_PLATFORM_FEE_PCT, calculateClipCommission, calculateTax(), calculateTotal(), calculateTotalWithBuyerFee(), calculateTotalWithClipCommission, calculateTotalWithServiceFee(), EVENT_DISPLAY_TZ
+### Community 89 - "redirect-path.ts"
+Cohesion: 0.19
+Nodes (11): dynamic, GET(), AppleIcon(), GoogleIcon(), Provider, SocialLoginButtons(), handleOAuth(), SocialLoginButtonsProps (+3 more)
 
 ### Community 90 - "🌐 Configurar DNS y Nginx para Somnus.live"
 Cohesion: 0.07
 Nodes (26): 2.1 Instalar Nginx, 2.2 Crear Configuración del Sitio, 2.3 Activar el Sitio, 4.1 Verificar que PM2 está corriendo, 4.2 Verificar que la app responde localmente, 4.3 Verificar que Nginx está corriendo, 4.4 Verificar DNS (desde tu computadora), 4.5 Probar desde el navegador (+18 more)
 
+### Community 92 - "revenue.ts"
+Cohesion: 0.24
+Nodes (11): dynamic, GET(), parseDateParam(), buildCompletedSaleWhere(), buildRefundedSaleWhere(), getPlatformTotalFromDb(), getRevenueReport(), RevenueFilters (+3 more)
+
 ### Community 94 - "Solución: ChunkLoadError / 400 en _next/static/chunks"
 Cohesion: 0.08
 Nodes (23): 1. Build desactualizado o caché, 1. Esquema de base de datos desactualizado, 2. Deploy incompleto, 2. Variables de entorno, 3. Nginx mal configurado, 3. Ver logs del servidor, 4. Cloudflare / CDN, 5. Permisos (+15 more)
 
-### Community 95 - "API Endpoints a Crear"
-Cohesion: 0.40
-Nodes (5): API Endpoints a Crear, `/api/events`, `/api/inventory`, `/api/sales`, `/api/tickets`
+### Community 95 - "EventFormWizard.tsx"
+Cohesion: 0.25
+Nodes (9): EventCreatorShell(), EventFormWizard(), EventFormWizardProps, EventHeaderFields(), EventHeaderFieldsProps, EventWhenWhere(), formatDateTime(), EventFormMode (+1 more)
 
 ### Community 96 - "@capacitor/browser"
 Cohesion: 0.15
 Nodes (8): EventOption, EventTicketOption, InviteRow, InvitesManager(), mapEventTickets(), TableStaff, TableStaffManager(), TableStaffManagerProps
 
-### Community 97 - "staff/barra/[eventId]/page.tsx"
-Cohesion: 0.29
-Nodes (5): beep(), COLUMNS, NEXT_STATUS, StaffBarraPage(), StaffOrder
+### Community 97 - "MenuAdminView.tsx"
+Cohesion: 0.24
+Nodes (9): AdminMenuItem, ItemActionsMenu(), MenuAdminViewProps, MenuProductDraft, MenuProductSheet(), MenuProductSheetProps, MENU_CATEGORY_CHIPS, MENU_CATEGORY_ORDER (+1 more)
 
-### Community 99 - "Button"
+### Community 99 - "discounts/route.ts"
 Cohesion: 0.50
 Nodes (7): DELETE(), dynamic, GET(), PATCH(), POST(), requireOrganizer(), resolveId()
 
-### Community 100 - "login/route.ts"
-Cohesion: 0.29
-Nodes (8): dynamic, GET(), dynamic, PATCH(), canManageBar(), canTransition(), NEXT, timestampFor()
+### Community 100 - "UpcomingEventsCarousel.tsx"
+Cohesion: 0.27
+Nodes (10): useCarouselFraming(), useCarouselLayout(), useCarouselPosterSettings(), usePosterDispatch(), CarouselPosterTuner(), Row(), StandaloneCarouselProps, UpcomingEventsCarousel() (+2 more)
 
-### Community 101 - "HelpChat.tsx"
-Cohesion: 0.52
-Nodes (5): dynamic, POST(), secret(), signTicketPasswordToken(), verifyTicketPassword()
+### Community 101 - "ticket-access.ts"
+Cohesion: 0.20
+Nodes (11): dynamic, POST(), secret(), signTicketPasswordToken(), verifyTicketPassword(), verifyTicketPasswordToken(), bcryptjs@^2.4.3, main() (+3 more)
 
 ### Community 102 - "bcryptjs"
-Cohesion: 0.17
+Cohesion: 0.16
 Nodes (14): BLACK, GLYPH_CROP, IOS_ASSETS, IOS_ICONS, main(), PASS_DIR, passLogo(), RESOURCES (+6 more)
 
-### Community 103 - "MenuAdminView"
-Cohesion: 0.23
-Nodes (9): EventDetailPage(), sanitizeEventHtml(), youtubeEmbedUrl(), EventMap(), EventMapProps, eventTicketPurchaseState(), status(), formatEventTimeLabel() (+1 more)
+### Community 103 - "eventos/[id]/page.tsx"
+Cohesion: 0.19
+Nodes (11): EventDetailPage(), sanitizeEventHtml(), youtubeEmbedUrl(), EventMap(), EventMapProps, EventsHeaderMedia(), EventsHeaderMediaProps, eventTicketPurchaseState() (+3 more)
 
-### Community 105 - "getSession"
-Cohesion: 0.06
-Nodes (41): dynamic, GET(), dynamic, GET(), dynamic, POST(), dynamic, GET() (+33 more)
+### Community 105 - "session.ts"
+Cohesion: 0.12
+Nodes (22): dynamic, GET(), dynamic, POST(), dynamic, POST(), serializeOrder(), dynamic (+14 more)
 
 ### Community 106 - "route.ts"
 Cohesion: 0.12
@@ -645,58 +660,78 @@ Cohesion: 0.09
 Nodes (21): a) **Freenom** (Gratis por 1 año), b) **DuckDNS** (Subdominio gratis permanente), Certificado expirado, 🔧 Configuración de Nginx para HTTPS, 🔒 Configurar HTTPS/SSL para Acceso a Cámara en Móviles, 💰 Costos, 📱 Después de Configurar HTTPS, El celular no puede acceder al sitio (+13 more)
 
 ### Community 108 - "ImageUploadField.tsx"
-Cohesion: 0.20
-Nodes (14): ImageUploadField(), ImageUploadFieldProps, EventCardZamna(), getEventStatus(), clamp(), DEFAULT_IMAGE_FRAMING, IMAGE_ZOOM_MAX, IMAGE_ZOOM_MIN (+6 more)
+Cohesion: 0.21
+Nodes (14): ImageUploadField(), ImageUploadFieldProps, useCarouselPosterOptional(), EventCardZamna(), getEventStatus(), uploadImage(), uploadHttpErrorMessage(), clamp() (+6 more)
+
+### Community 109 - "NocturnaAvatar.tsx"
+Cohesion: 0.27
+Nodes (9): Arm(), AvatarMood, Eye(), lerp(), mixHex(), MOTION, NocturnaAvatar(), PARTY (+1 more)
 
 ### Community 110 - "layout.tsx"
 Cohesion: 0.23
 Nodes (13): dynamic, isBankAccountEvent(), isPaymentEvent(), POST(), runtime, syncBankAccountFromWebhook(), decodeWebhookSecret(), firstNumber() (+5 more)
 
-### Community 112 - "api/bar/orders/[id]/route.ts"
-Cohesion: 0.36
-Nodes (6): dynamic, POST(), dynamic, GET(), markOrderPaid(), getCodiQrTransactions()
+### Community 112 - "GalleryEventCardZamna.tsx"
+Cohesion: 0.25
+Nodes (7): CarouselPosterSettings, CarouselPosterImage(), clamp(), Props, GalleryEventCardZamnaProps, GALLERY_EVENTS, GalleryEvent
 
-### Community 113 - "sonner"
-Cohesion: 0.09
-Nodes (16): MesaHostPage(), SlotInvite, OrganizationProfileClient(), OrganizationProfileClientProps, OrganizationProfilePage(), EventOption, TicketType, VendedorPage() (+8 more)
+### Community 113 - "vendedor/page.tsx"
+Cohesion: 0.33
+Nodes (3): EventOption, TicketType, VendedorPage()
+
+### Community 115 - "sql/route.ts"
+Cohesion: 0.39
+Nodes (7): dynamic, GET(), hasMultipleStatements(), isSelectLike(), POST(), serializeRows(), stripTrailingSemicolons()
 
 ### Community 117 - "zod"
-Cohesion: 0.14
-Nodes (14): AppleMark(), formatApplePayError(), NativeApplePayCheckout(), payWithApplePay(), NativeApplePayCheckoutProps, routeAfterNativePayment(), withTimeout(), APP_URL_SCHEME (+6 more)
+Cohesion: 0.10
+Nodes (21): AppleMark(), formatApplePayError(), NativeApplePayCheckout(), payWithApplePay(), NativeApplePayCheckoutProps, routeAfterNativePayment(), withTimeout(), NativeGooglePayCheckout() (+13 more)
+
+### Community 120 - "SettingsPageClient"
+Cohesion: 0.38
+Nodes (6): ConfiguracionPage(), dynamic, SettingsPageClient(), patch(), uploadImage(), SettingsRow()
+
+### Community 121 - "verificar-email/page.tsx"
+Cohesion: 0.38
+Nodes (5): AuthFallback(), VerificarEmailContent(), handleSubmit(), VerificarEmailPage(), VERIFY_BENEFITS
 
 ### Community 122 - "email.ts"
 Cohesion: 0.12
 Nodes (24): dynamic, POST(), schema, dynamic, POST(), sendOtpSchema, dynamic, POST() (+16 more)
 
-### Community 124 - "reconcile-payments-cleanup.ts"
+### Community 123 - "NocturnaMoonMark"
+Cohesion: 0.53
+Nodes (3): AuthWordmarkProps, NocturnaMoonMark(), HeroWordmark()
+
+### Community 124 - "ios_env"
 Cohesion: 0.25
 Nodes (9): ios_env, ios_signing, cocoapods, groups, ios_signing, node, xcode, bundle_identifier (+1 more)
 
-### Community 125 - "jose"
-Cohesion: 0.29
-Nodes (6): BarPayment(), BarPaymentProps, ChargePayload, formatCountdown(), OrderPoll, UiPhase
+### Community 136 - "Componentes a Crear"
+Cohesion: 0.50
+Nodes (4): Boletos, Carrito de Compra, Componentes a Crear, Eventos
 
 ### Community 143 - "tailwindcss"
 Cohesion: 0.33
 Nodes (5): tailwindcss-animate@^1.0.7, tailwindcss@^3.4.15, tailwindcss, tailwindcss-animate, config
 
 ### Community 146 - "auth.ts"
-Cohesion: 0.16
-Nodes (12): dynamic, POST(), dynamic, POST(), dynamic, appleSecretPromise, buildProviders(), handlers (+4 more)
+Cohesion: 0.12
+Nodes (18): dynamic, POST(), dynamic, POST(), dynamic, POST(), dynamic, appleSecretPromise (+10 more)
 
-### Community 147 - "mis-boletos/page.tsx"
+### Community 147 - "environment"
 Cohesion: 0.24
 Nodes (11): cocoapods, groups, node, vars, xcode, vars, environment, BUNDLE_ID (+3 more)
 
-### Community 148 - "ios_env"
+### Community 148 - "next-auth.d.ts"
 Cohesion: 0.33
 Nodes (5): next-auth, next-auth/jwt, JWT, Session, User
 
-### Community 149 - "BarPayment.tsx"
+### Community 149 - "triggering"
 Cohesion: 0.40
 Nodes (5): triggering, include, pattern, events, tag_patterns
 
-### Community 150 - "gallery-image/route.ts"
+### Community 150 - "backfill-org-slugs.ts"
 Cohesion: 0.67
 Nodes (3): main(), prisma, slugify()
 
@@ -726,9 +761,9 @@ Nodes (17): ✅ Checklist Final, ✅ Comandos Completos en Orden, ✅ Estado Act
 
 ### Community 158 - "SiteHeader"
 Cohesion: 0.05
-Nodes (35): EventGalleryPage(), GalleryImage, GaleriaContent(), GaleriaFallback(), GaleriaPage(), GallerySection, GuestData, GuestListRedeemPage() (+27 more)
+Nodes (40): EventGalleryPage(), GalleryImage, ExplorarPage(), ExploreArtist, ExploreEvent, ExploreOrg, Tab, GaleriaContent() (+32 more)
 
-### Community 159 - "vars"
+### Community 159 - "wipe-operational-data.ts"
 Cohesion: 0.67
 Nodes (3): count(), main(), prisma
 
@@ -796,10 +831,6 @@ Nodes (9): 📝 Archivos Creados:, 🔍 Comandos de Diagnóstico:, ❌ Lo que NO
 Cohesion: 0.20
 Nodes (9): CI/CD, Configuración, 📦 DEPLOYMENT, 🎨 DISEÑO PENDIENTE, 📚 DOCUMENTACIÓN PENDIENTE, Esta Semana, 📋 ESTRUCTURA DEL PROYECTO Y ROADMAP, 🎯 PRIORIDADES INMEDIATAS (+1 more)
 
-### Community 178 - "TicketSelector"
-Cohesion: 0.50
-Nodes (4): CATEGORY_LABELS, labelFor(), MenuChips(), MenuChipsProps
-
 ### Community 179 - "📋 Características Principales"
 Cohesion: 0.20
 Nodes (10): Backend, 📋 Características Principales, ✅ FASE 1 - COMPLETADA, 🚧 FASE 2 - En Desarrollo, 📅 FASE 3 - Planeada, 📅 FASE 4 - Planeada, Frontend, Nocturna — Plataforma de boletos (+2 more)
@@ -811,6 +842,10 @@ Nodes (8): 1. Editar configuración de Nginx, 2. Agregar dentro del bloque `serv
 ### Community 181 - "Aplicar schema a la base de datos"
 Cohesion: 0.22
 Nodes (9): 6. Iniciar servidor de desarrollo, Aplicar schema a la base de datos, Colores Brand, Contenido, 🎨 Diseño de Boletos, 📂 Estructura del Proyecto, Formato, 🗄️ Modelo de Base de Datos (+1 more)
+
+### Community 182 - "styleStatusBar"
+Cohesion: 0.67
+Nodes (3): styleStatusBar(), @capacitor/status-bar@^8.0.3, @capacitor/status-bar
 
 ### Community 183 - "Flujo Correcto de Despliegue"
 Cohesion: 0.25
@@ -853,8 +888,8 @@ Cohesion: 0.33
 Nodes (5): Cambios de schema hechos con SQL, ¿Para qué se usa Prisma?, Prisma y SQL en Supabase, ¿Puedo seguir usando el SQL Editor de Supabase?, Resumen
 
 ### Community 194 - "📱 FASE 4: SISTEMA DE ACCESOS (PWA)"
-Cohesion: 0.40
-Nodes (5): API de Accesos, App de Escaneo, 📱 FASE 4: SISTEMA DE ACCESOS (PWA), Reporte Post-Evento, Servicios de Accesos
+Cohesion: 0.25
+Nodes (8): ScanResponse, ScanResult, API de Accesos, App de Escaneo, Componentes de Accesos, 📱 FASE 4: SISTEMA DE ACCESOS (PWA), Reporte Post-Evento, Servicios de Accesos
 
 ### Community 195 - "✅ FASE 1: INFRAESTRUCTURA BASE - **COMPLETADA**"
 Cohesion: 0.33
@@ -888,33 +923,29 @@ Nodes (10): dynamic, PerfilPublicPage(), dynamic, PerfilPage(), formatEventDate(
 Cohesion: 0.18
 Nodes (10): background_color, description, display, icons, lang, name, orientation, short_name (+2 more)
 
-### Community 215 - "EventBoletosPage"
-Cohesion: 0.11
-Nodes (23): ComoFuncionaPage(), FEE_PCT, metadata, STEPS, FaqPage(), FAQS, FEE_PCT, metadata (+15 more)
+### Community 215 - "utils/index.ts"
+Cohesion: 0.08
+Nodes (34): AddOnRow, CartItem, LinkData, PaymentLinkPage(), useCart(), HeaderCartDrawer(), Cart(), CartProps (+26 more)
 
 ### Community 218 - "StripeCheckoutForm.tsx"
 Cohesion: 0.16
 Nodes (11): CheckoutPage(), BalanceSummary, PagarSaldoPage(), ChargePayload, CodiCheckout(), CodiCheckoutProps, formatCountdown(), UiPhase (+3 more)
 
 ### Community 220 - "route.ts"
-Cohesion: 0.16
-Nodes (25): dynamic, generateInviteToken(), InviteLine, InviteLoaded, POST(), uniqueInviteToken(), eventInviteSelect, GET() (+17 more)
+Cohesion: 0.14
+Nodes (26): dynamic, generateInviteToken(), InviteLine, InviteLoaded, POST(), uniqueInviteToken(), eventInviteSelect, GET() (+18 more)
 
 ### Community 224 - "Plantilla de pase de Apple Wallet"
 Cohesion: 0.20
 Nodes (10): 1. App ID, 1b. Sign in with Apple (nombre “Nocturna”, no Dev Control), 2. Apple Pay, 3. Apple Wallet (Pass Type ID), 4. App Store Connect API Key (Codemagic), 5. Repositorio y primer build, 6. Capturas, privacy y envío, 7. Qué no va en el repo (+2 more)
 
 ### Community 225 - "reset-organizers-stripe-migration.ts"
-Cohesion: 0.29
-Nodes (7): dynamic, POST(), resetAllOrganizersStripe(), resetOrganizerStripe(), ResetOrganizerStripeResult, main(), prisma
+Cohesion: 0.47
+Nodes (4): resetAllOrganizersStripe(), ResetOrganizerStripeResult, main(), prisma
 
 ### Community 228 - "@capacitor/cli"
 Cohesion: 0.50
 Nodes (3): config, @capacitor/cli@^8.5.0, @capacitor/cli
-
-### Community 231 - "stats/route.ts"
-Cohesion: 0.47
-Nodes (4): completedThisMonth(), dynamic, GET(), SOLD_TICKET_WHERE
 
 ### Community 236 - "App Android Somnus — Capacitor"
 Cohesion: 0.33
@@ -926,19 +957,15 @@ Nodes (5): LEGACY_STAFF_ROLES, main(), migrateLegacyStaffRoles(), migrateVenuesF
 
 ### Community 240 - "route.ts"
 Cohesion: 0.17
-Nodes (25): dynamic, GET(), generateInviteToken(), GET(), poolPaymentUrl(), POST(), resolveOrCreateMesaTicketType(), eff() (+17 more)
+Nodes (26): dynamic, GET(), POST(), dynamic, GET(), generateInviteToken(), GET(), poolPaymentUrl() (+18 more)
 
 ### Community 243 - "Stripe Terminal — Tap to Pay (iOS)"
 Cohesion: 0.29
 Nodes (6): Código stub en Nocturna, Requisitos Apple / iOS, Requisitos Stripe, Stripe Terminal — Tap to Pay (iOS), isTapToPayAvailable(), startTapToPayCollect()
 
-### Community 247 - "AddToWalletButton.tsx"
-Cohesion: 0.67
-Nodes (3): onClick(), @capacitor/browser@^8.0.4, @capacitor/browser
-
 ### Community 262 - "fulfill-sale.ts"
-Cohesion: 0.20
-Nodes (16): dynamic, POST(), dynamic, fulfillPaidCharge(), GET(), settlePaymentFromWebhook(), accrueCommissionForSale(), recordSettlementPaid() (+8 more)
+Cohesion: 0.18
+Nodes (15): POST(), fulfillPaidCharge(), settlePaymentFromWebhook(), accrueCommissionForSale(), recordSettlementPaid(), fulfillSale(), FulfillSaleParams, FulfillSaleResult (+7 more)
 
 ### Community 265 - "middleware.ts"
 Cohesion: 0.50
@@ -946,23 +973,23 @@ Nodes (4): config, middleware(), publicOrigin(), RENAMED_ASSETS
 
 ## Knowledge Gaps
 - **3 isolated node(s):** `{ GET, POST }`, `next/core-web-vitals`, `NODE_OPTIONS`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1540 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **48 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1552 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **50 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `next` connect `next` to `getSession`, `mis-boletos/page.tsx`, `permissions.ts`, `fulfill-sale.ts`, `carousel-poster-settings.tsx`, `checkout/route.ts`, `prisma.ts`, `middleware.ts`, `saveUploadBuffer`, `MensajesPageClient.tsx`, `app/barra/[eventId]/page.tsx`, `getSession`, `bar/orders/route.ts`, `SiteHeader.tsx`, `auth.ts`, `index.ts`, `OrganizadorPageContent.tsx`, `getStripe`, `userOwnsOrganization`, `wallet-pass.ts`, `SiteHeader`, `app/page.tsx`, `admin/page.tsx`, `auth/permissions.ts`, `userOwnsOrganization`, `PatriotasTablesMap.tsx`, `EditEventModal.tsx`, `HeroExample.tsx`, `organizations/[id]/route.ts`, `route.ts`, `formatEventCalendarDate`, `boletos/page.tsx`, `pkpass-link/route.ts`, `NavbarFooter.tsx`, `package.json`, `isNativePlatform`, `guestlist/[token]/route.ts`, `react`, `layout.tsx`, `@prisma/client`, `commissions.ts`, `getStripe`, `my-tickets/route.ts`, `schemas.ts`, `page.tsx`, `SettingsPageClient.tsx`, `dependencies`, `accesos/page.tsx`, `organizers/codi/status/route.ts`, `calculateBuyerFeeBreakdown`, `ios-patch-stripe-apple-pay.cjs`, `EventBoletosPage`, `sonner`, `StripeCheckoutForm.tsx`, `route.ts`, `@capacitor/browser`, `reset-organizers-stripe-migration.ts`, `staff/barra/[eventId]/page.tsx`, `Button`, `login/route.ts`, `HelpChat.tsx`, `stats/route.ts`, `MenuAdminView`, `getSession`, `ImageUploadField.tsx`, `layout.tsx`, `api/bar/orders/[id]/route.ts`, `route.ts`, `sonner`, `zod`, `email.ts`?**
-  _High betweenness centrality (0.229) - this node is a cross-community bridge._
+- **Why does `next` connect `next` to `getSession`, `messages/route.ts`, `permissions.ts`, `checkout/route.ts`, `prisma.ts`, `getAppUrl`, `middleware.ts`, `MensajesPageClient.tsx`, `app/barra/[eventId]/page.tsx`, `event-access.ts`, `register/page.tsx`, `SiteHeader.tsx`, `auth.ts`, `index.ts`, `OrganizadorPageContent.tsx`, `getStripe`, `create-intent/route.ts`, `SiteHeader`, `app/page.tsx`, `sonner`, `auth/permissions.ts`, `userOwnsOrganization`, `PatriotasTablesMap.tsx`, `EditEventModal.tsx`, `HeroExample.tsx`, `NocturnaHeader.tsx`, `MenuAdminView`, `route.ts`, `lucide-react`, `invite-tickets.ts`, `pkpass-link/route.ts`, `NavbarFooter.tsx`, `package.json`, `login/page.tsx`, `guestlist/[token]/route.ts`, `stripe/webhook/route.ts`, `react`, `layout.tsx`, `@prisma/client`, `config.ts`, `register/route.ts`, `my-tickets/route.ts`, `page.tsx`, `OrganizationsManager.tsx`, `dependencies`, `HelpChat.tsx`, `profile.ts`, `local.ts`, `sales/route.ts`, `utils/index.ts`, `redirect-path.ts`, `StripeCheckoutForm.tsx`, `sonner`, `route.ts`, `revenue.ts`, `@capacitor/browser`, `MenuAdminView.tsx`, `discounts/route.ts`, `ticket-access.ts`, `eventos/[id]/page.tsx`, `session.ts`, `ImageUploadField.tsx`, `layout.tsx`, `route.ts`, `vendedor/page.tsx`, `GalleryEventCardZamna.tsx`, `sql/route.ts`, `zod`, `verificar-email/page.tsx`, `email.ts`?**
+  _High betweenness centrality (0.255) - this node is a cross-community bridge._
 - **What connects `{ GET, POST }`, `next/core-web-vitals`, `NODE_OPTIONS` to the rest of the system?**
   _3 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `EventTicketsSection.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected._
-- **Why does `react` connect `react` to `cn`, `mis-boletos/page.tsx`, `carousel-poster-settings.tsx`, `MensajesPageClient.tsx`, `app/barra/[eventId]/page.tsx`, `Concert`, `OrganizadorPageContent.tsx`, `EventFormWizard.tsx`, `RevenueDashboard.tsx`, `SiteHeader`, `E) Sistema de Componentes`, `app/page.tsx`, `button.tsx`, `admin/page.tsx`, `🚀 Guía de Despliegue - Servidor Somnus`, `PatriotasTablesMap.tsx`, `HeroExample.tsx`, `organizations/[id]/route.ts`, `formatEventCalendarDate`, `boletos/page.tsx`, `NavbarFooter.tsx`, `TicketSelector`, `isNativePlatform`, `package.json`, `event-form/types.ts`, `layout.tsx`, `@prisma/client`, `EventFormWizard`, `EventMediaExtras.tsx`, `page.tsx`, `SettingsPageClient.tsx`, `dependencies`, `accesos/page.tsx`, `sonner`, `EventBoletosPage`, `StripeCheckoutForm.tsx`, `@capacitor/browser`, `staff/barra/[eventId]/page.tsx`, `MenuAdminView`, `ImageUploadField.tsx`, `sonner`, `zod`, `jose`?**
-  _High betweenness centrality (0.090) - this node is a cross-community bridge._
+  _Cohesion score 0.12648221343873517 - nodes in this community are weakly interconnected._
+- **Why does `react` connect `react` to `cn`, `EventTicketsSection.tsx`, `carousel-poster-settings.tsx`, `MensajesPageClient.tsx`, `app/barra/[eventId]/page.tsx`, `register/page.tsx`, `Concert`, `OrganizadorPageContent.tsx`, `EventFormData`, `RevenueDashboard.tsx`, `SiteHeader`, `E) Sistema de Componentes`, `app/page.tsx`, `button.tsx`, `sonner`, `🚀 Guía de Despliegue - Servidor Somnus`, `PatriotasTablesMap.tsx`, `NocturnaHeader.tsx`, `HeroExample.tsx`, `lucide-react`, `invite-tickets.ts`, `NavbarFooter.tsx`, `package.json`, `login/page.tsx`, `event-form/types.ts`, `layout.tsx`, `cn`, `EventMediaExtras.tsx`, `page.tsx`, `OrganizationsManager.tsx`, `dependencies`, `HelpChat.tsx`, `sonner`, `utils/index.ts`, `redirect-path.ts`, `StripeCheckoutForm.tsx`, `EventFormWizard.tsx`, `@capacitor/browser`, `MenuAdminView.tsx`, `UpcomingEventsCarousel.tsx`, `eventos/[id]/page.tsx`, `ImageUploadField.tsx`, `NocturnaAvatar.tsx`, `GalleryEventCardZamna.tsx`, `vendedor/page.tsx`, `zod`, `verificar-email/page.tsx`?**
+  _High betweenness centrality (0.083) - this node is a cross-community bridge._
 - **Should `getSession` be split into smaller, more focused modules?**
-  _Cohesion score 0.05224963715529753 - nodes in this community are weakly interconnected._
-- **Why does `@prisma/client` connect `@prisma/client` to `getSession`, `formatEventCalendarDate`, `checkout/route.ts`, `prisma.ts`, `next`, `getSession`, `SiteHeader.tsx`, `getStripe`, `gallery-image/route.ts`, `vars`, `auth/permissions.ts`, `EditEventModal.tsx`, `route.ts`, `boletos/page.tsx`, `package.json`, `guestlist/[token]/route.ts`, `bcryptjs`, `commissions.ts`, `dependencies`, `ios-patch-stripe-apple-pay.cjs`, `generate-og-image.mjs`, `route.ts`, `reset-organizers-stripe-migration.ts`, `Button`, `login/route.ts`, `stats/route.ts`, `getSession`, `@types/bcryptjs`, `route.ts`, `otp/verify/route.ts`?**
-  _High betweenness centrality (0.054) - this node is a cross-community bridge._
-- **Should `mis-boletos/page.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.13405797101449277 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05795918367346939 - nodes in this community are weakly interconnected._
+- **Why does `@prisma/client` connect `@prisma/client` to `getSession`, `messages/route.ts`, `formatEventCalendarDate`, `checkout/route.ts`, `prisma.ts`, `event-access.ts`, `SiteHeader.tsx`, `getStripe`, `backfill-org-slugs.ts`, `wipe-operational-data.ts`, `auth/permissions.ts`, `EditEventModal.tsx`, `route.ts`, `invite-tickets.ts`, `package.json`, `guestlist/[token]/route.ts`, `stripe/webhook/route.ts`, `config.ts`, `dependencies`, `local.ts`, `sales/route.ts`, `revenue.ts`, `route.ts`, `MenuAdminView.tsx`, `reset-organizers-stripe-migration.ts`, `discounts/route.ts`, `ticket-access.ts`, `session.ts`, `@types/bcryptjs`, `route.ts`, `sql/route.ts`, `inventory.ts`?**
+  _High betweenness centrality (0.044) - this node is a cross-community bridge._
+- **Should `messages/route.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.13768115942028986 - nodes in this community are weakly interconnected._

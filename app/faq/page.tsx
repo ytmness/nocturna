@@ -69,7 +69,7 @@ const FAQS: { q: string; a: string }[] = [
 
 export default function FaqPage() {
   return (
-    <MarketingShell>
+    <MarketingShell atmosphereSrc="/landing/v4/section-faq-bg.webp">
       <section className="px-4 sm:px-6 lg:px-8 pb-10">
         <div className="max-w-3xl mx-auto text-center">
           <p className="nocturna-eyebrow mb-4">Ayuda</p>
