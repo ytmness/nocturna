@@ -21,6 +21,13 @@ const nextConfig = {
       { protocol: 'https', hostname: '**.somnus.live' },
     ],
   },
+  async redirects() {
+    return [
+      { source: '/eventos', destination: '/#eventos', permanent: false },
+      { source: '/para-bares', destination: '/organizadores', permanent: false },
+      { source: '/afiliarse', destination: '/organizadores', permanent: false },
+    ];
+  },
   experimental: {
     serverActions: {
       bodySizeLimit: '50mb',
