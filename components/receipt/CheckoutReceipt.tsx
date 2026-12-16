@@ -8,6 +8,7 @@ import {
   type ReceiptPrinterStage,
 } from "@/components/receipt/ReceiptPrinter";
 import { NOCTURNA_LOGO_PATH } from "@/lib/brand";
+import { DigitalTicketsNote } from "@/components/tickets/DigitalTicketsNote";
 import {
   cn,
   formatCurrency,
@@ -255,6 +256,7 @@ export function CheckoutReceipt({
               <p className="text-center text-[11px] text-[#161616]/70">
                 Gracias por tu pedido. Tus boletos también van a tu correo.
               </p>
+              <DigitalTicketsNote tone="light" className="text-[11px] sm:text-[11px]" />
             </div>
           </ReceiptPrinter.Paper>
         </ReceiptPrinter.Output>

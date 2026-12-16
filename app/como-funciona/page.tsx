@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MarketingShell } from "@/components/marketing/MarketingShell";
+import { DigitalTicketsNote } from "@/components/tickets/DigitalTicketsNote";
 import { DEFAULT_BUYER_PLATFORM_FEE_PCT } from "@/lib/payments/fee-math";
 
 export const metadata: Metadata = {
@@ -22,7 +23,7 @@ const STEPS = [
   },
   {
     title: "Guarda tu QR",
-    body: "Al confirmarse el pago, el boleto aparece en Mis boletos. Ahí está el QR y, si aplica, el pase para Wallet.",
+    body: "Al confirmarse el pago, el boleto aparece en Mis boletos. Ahí está el QR y, si aplica, el pase para Wallet. Tus boletos digitales llegan a tu Wallet, tanto Android (Google Wallet) como iPhone (Apple Wallet), y de cualquier forma siempre te llega el QR por correo.",
   },
   {
     title: "Entra al antro",
@@ -81,6 +82,7 @@ export default function ComoFuncionaPage() {
               </li>
             ))}
           </ol>
+          <DigitalTicketsNote className="mt-12 sm:ml-[4.5rem]" />
         </div>
       </section>
 

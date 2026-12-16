@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { DigitalTicketsNote } from "@/components/tickets/DigitalTicketsNote";
 import { EventMap } from "@/components/eventos/EventMap";
 import {
   imageFramingStyle,
@@ -297,6 +298,8 @@ export default function EventDetailPage() {
                   </span>
                 )}
               </button>
+
+              <DigitalTicketsNote className="-mt-4 mb-8" />
 
               {event.externalUrl && (
                 <a

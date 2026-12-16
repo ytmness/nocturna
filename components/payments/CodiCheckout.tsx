@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { DigitalTicketsNote } from "@/components/tickets/DigitalTicketsNote";
 
 interface CodiCheckoutProps {
   saleId: string;
@@ -189,6 +190,7 @@ export function CodiCheckout({
             Estamos preparando tus boletos. En un momento te llevamos a la
             confirmación.
           </p>
+          <DigitalTicketsNote className="mt-3" />
         </div>
       )}
 

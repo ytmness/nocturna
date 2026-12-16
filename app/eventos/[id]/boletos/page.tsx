@@ -13,6 +13,7 @@ import {
 import { isSalesOpen, salesOpenStatus } from "@/lib/ticket-sales-window"
 import { formatEventDayShort } from "@/lib/utils";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { DigitalTicketsNote } from "@/components/tickets/DigitalTicketsNote";
 import { useCart } from "@/components/cart/CartContext";
 
 interface TicketTypeRow {
@@ -1011,6 +1012,7 @@ export default function EventBoletosPage() {
                     Ver carrito
                   </Button>
                 </div>
+                <DigitalTicketsNote className="mt-4 hidden sm:flex" />
               </>
             )}
           </div>
@@ -1301,6 +1303,7 @@ export default function EventBoletosPage() {
                   </span>
                 </div>
               </div>
+              <DigitalTicketsNote className="mt-4" />
             </div>
             <div className="flex gap-3">
               <Button

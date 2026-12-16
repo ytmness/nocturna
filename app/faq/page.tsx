@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MarketingShell } from "@/components/marketing/MarketingShell";
+import { DigitalTicketsNote } from "@/components/tickets/DigitalTicketsNote";
 import { DEFAULT_BUYER_PLATFORM_FEE_PCT } from "@/lib/payments/fee-math";
 
 export const metadata: Metadata = {
@@ -43,6 +44,10 @@ const FAQS: { q: string; a: string }[] = [
   {
     q: "¿Dónde está mi boleto / QR?",
     a: "En Mis boletos, con la misma cuenta con la que pagaste. Ahí ves el QR y, si está disponible, el pase para Apple Wallet o Google Wallet.",
+  },
+  {
+    q: "¿Cómo recibo mis boletos digitales?",
+    a: "Tus boletos digitales llegan a tu Wallet, tanto Android (Google Wallet) como iPhone (Apple Wallet), y de cualquier forma siempre te llega el QR por correo.",
   },
   {
     q: "¿Cómo funciona Toda la barra en tu cel?",
