@@ -116,7 +116,7 @@ function checkImages() {
     ...Object.values(DEMO_CENT_PHOTOS),
     ...Object.values(PHOTO_BY_NAME),
   ]);
-  const missing = [...slugs].filter(
+  const missing = Array.from(slugs).filter(
     (s) => !existsSync(path.join(process.cwd(), "public", "menu", "demo", `${s}.webp`))
   );
   if (missing.length) {
