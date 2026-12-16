@@ -350,13 +350,23 @@ export default function HomePage() {
           <HeroWordmark />
 
           <div className="mt-8 sm:mt-10 flex flex-col items-center gap-4">
-            <a
-              href="#eventos"
-              data-tour="client-view-events"
-              className="nocturna-btn-outline px-10 py-3.5 text-sm sm:text-base inline-flex items-center gap-2"
-            >
-              Ver eventos
-            </a>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="#eventos"
+                data-tour="client-view-events"
+                className="nocturna-btn-outline px-8 sm:px-10 py-3.5 text-sm sm:text-base inline-flex items-center gap-2"
+              >
+                Ver eventos
+              </a>
+              <a
+                href="https://canva.link/mldu15lsleaccbb"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="nocturna-btn-outline px-8 sm:px-10 py-3.5 text-sm sm:text-base inline-flex items-center gap-2"
+              >
+                Ver presentación
+              </a>
+            </div>
             {sessionReady && sessionUser ? (
               <button
                 type="button"
