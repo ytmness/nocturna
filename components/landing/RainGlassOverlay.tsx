@@ -224,23 +224,23 @@ export function RainGlassOverlay() {
     };
 
     const maybeSpawnDrip = () => {
-      const max = isMobile() ? 5 : 9;
+      const max = isMobile() ? 7 : 12;
       if (drips.length >= max) return;
-      if (Math.random() > 0.028) return;
-      // Prefer larger droplets as drip sources
-      const candidates = droplets.filter((d) => d.r >= 4);
+      // Higher spawn so several trails are usually visible
+      if (Math.random() > 0.07) return;
+      const candidates = droplets.filter((d) => d.r >= 3.5);
       const pool = candidates.length > 0 ? candidates : droplets;
       const source = pool[Math.floor(Math.random() * pool.length)];
       if (!source) return;
       drips.push({
         x: source.x + (Math.random() - 0.5) * 1.5,
         y: source.y,
-        len: 8 + Math.random() * 14,
-        speed: 70 + Math.random() * 110,
-        opacity: 0.4 + Math.random() * 0.35,
-        maxLen: 40 + Math.random() * 100,
-        width: 1.2 + Math.random() * 1.8,
-        trail: 18 + Math.random() * 40,
+        len: 12 + Math.random() * 22,
+        speed: 85 + Math.random() * 130,
+        opacity: 0.5 + Math.random() * 0.35,
+        maxLen: 55 + Math.random() * 120,
+        width: 1.6 + Math.random() * 2.2,
+        trail: 28 + Math.random() * 55,
       });
     };
 

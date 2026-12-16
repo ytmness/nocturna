@@ -96,14 +96,23 @@ export function HeroVideo() {
         </video>
       )}
 
-      {/* Violet / warm-gold grade — tint without crushing blacks */}
+      {/* Violet / warm-gold grade — push amber orbs alongside violet */}
       <div
-        className="absolute inset-0 pointer-events-none mix-blend-soft-light opacity-55"
+        className="absolute inset-0 pointer-events-none mix-blend-soft-light opacity-70"
         style={{
           background:
-            "radial-gradient(ellipse 85% 65% at 35% 35%, rgba(140,80,200,0.5) 0%, transparent 58%)," +
-            "radial-gradient(ellipse 70% 55% at 70% 55%, rgba(220,170,90,0.4) 0%, transparent 52%)," +
-            "linear-gradient(165deg, rgba(70,30,110,0.28) 0%, transparent 42%, rgba(90,50,20,0.18) 100%)",
+            "radial-gradient(ellipse 80% 60% at 32% 38%, rgba(130,70,190,0.55) 0%, transparent 55%)," +
+            "radial-gradient(ellipse 65% 50% at 72% 48%, rgba(232,180,70,0.55) 0%, transparent 50%)," +
+            "radial-gradient(ellipse 50% 40% at 55% 22%, rgba(255,210,120,0.35) 0%, transparent 45%)," +
+            "linear-gradient(165deg, rgba(70,30,110,0.22) 0%, transparent 40%, rgba(120,70,25,0.22) 100%)",
+        }}
+        aria-hidden
+      />
+      <div
+        className="absolute inset-0 pointer-events-none mix-blend-color opacity-25"
+        style={{
+          background:
+            "linear-gradient(120deg, rgba(120,60,180,0.35) 0%, transparent 45%, rgba(200,140,50,0.3) 100%)",
         }}
         aria-hidden
       />
