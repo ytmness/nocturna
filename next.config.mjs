@@ -16,7 +16,7 @@ const nextConfig = {
       { protocol: 'https', hostname: 'marketplace.canva.com' },
       { protocol: 'https', hostname: 'nocturna.live' },
       { protocol: 'https', hostname: '**.nocturna.live' },
-      // Host legacy: imagenes de eventos que aun vivan en el dominio original
+      // CDN legacy de imágenes de eventos ya publicadas (host histórico)
       { protocol: 'https', hostname: 'somnus.live' },
       { protocol: 'https', hostname: '**.somnus.live' },
     ],

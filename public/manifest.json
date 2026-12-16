@@ -1,25 +1,31 @@
 {
   "name": "Nocturna",
   "short_name": "Nocturna",
-  "description": "Boletera oficial Nocturna — eventos y accesos",
+  "description": "Boletos para bares y antros — CoDi y barra en tu celular",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "theme_color": "#5B8DEF",
-  "background_color": "#2a2c30",
+  "theme_color": "#0A0A0A",
+  "background_color": "#0A0A0A",
   "lang": "es-MX",
   "icons": [
     {
-      "src": "/assets/nocturna-logo.png",
-      "sizes": "192x192",
+      "src": "/assets/icon-nocturna-512.png",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/assets/nocturna-logo.png",
+      "src": "/assets/icon-nocturna-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "maskable"
+    },
+    {
+      "src": "/assets/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }

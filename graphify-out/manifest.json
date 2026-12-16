@@ -492,9 +492,9 @@
     "semantic_hash": ""
   },
   "app/layout.tsx": {
-    "mtime": 1797358523.1818645,
-    "seen": 1797380615.2481055,
-    "ast_hash": "cfaeb6d1832cca16306435380c9164a8",
+    "mtime": 1797382713.246142,
+    "seen": 1797382716.254026,
+    "ast_hash": "41906f62b0bdd98f59aad7eeb1be7da9",
     "semantic_hash": ""
   },
   "app/login/page.tsx": {
@@ -1236,9 +1236,9 @@
     "semantic_hash": ""
   },
   "next.config.mjs": {
-    "mtime": 1797358523.1818645,
-    "seen": 1797380615.248362,
-    "ast_hash": "671ff3880d014264d10bbbefdc598593",
+    "mtime": 1797382691.8301632,
+    "seen": 1797382716.2601779,
+    "ast_hash": "6567d16967bbfca664ff2c7c8e370248",
     "semantic_hash": ""
   },
   "package.json": {
@@ -2759,15 +2759,15 @@
     "semantic_hash": ""
   },
   "public/manifest.json": {
-    "mtime": 1797358523.6659296,
-    "seen": 1797380615.2483659,
-    "ast_hash": "b3da215fef34b239108cfe2657a4e123",
+    "mtime": 1797382690.1741645,
+    "seen": 1797382716.2602463,
+    "ast_hash": "a25c4180f03e241591580ed7126987c3",
     "semantic_hash": ""
   },
   "public/sw.js": {
-    "mtime": 1797358523.6659296,
-    "seen": 1797380615.2483668,
-    "ast_hash": "d636d851b288da213e558ffcc24dab08",
+    "mtime": 1797382713.6621413,
+    "seen": 1797382716.2602475,
+    "ast_hash": "228dcfa9004525b058bdf3fc82b07b8a",
     "semantic_hash": ""
   },
   "docs/ANDROID_APP_SETUP.md": {
@@ -2993,9 +2993,9 @@
     "semantic_hash": ""
   },
   "lib/brand.ts": {
-    "mtime": 1797358523.2178693,
-    "seen": 1797380615.24829,
-    "ast_hash": "ec7e2b5c592f4192d21fd8d4eae37e6d",
+    "mtime": 1797382682.2101703,
+    "seen": 1797382716.2584865,
+    "ast_hash": "36b9587626fc6240213244fedecde04c",
     "semantic_hash": ""
   },
   "lib/chatbot/faqs.ts": {
@@ -3083,9 +3083,9 @@
     "semantic_hash": ""
   },
   "middleware.ts": {
-    "mtime": 1797358523.1818645,
-    "seen": 1797380615.2483606,
-    "ast_hash": "1f25d0b30677cae2a1db219ae83e1117",
+    "mtime": 1797382693.8381617,
+    "seen": 1797382716.2601764,
+    "ast_hash": "3e7b5f14994e5361e0b7dec19ba2c6f7",
     "semantic_hash": ""
   },
   "scripts/create-schema-nocturna.sql": {
@@ -3105,9 +3105,9 @@
     "semantic_hash": ""
   },
   "scripts/generate-og-image.mjs": {
-    "mtime": 1797358523.6659296,
-    "seen": 1797380615.2483852,
-    "ast_hash": "ff52856dc9aa4c0fb62fa94d585b710a",
+    "mtime": 1797382680.5061712,
+    "seen": 1797382716.2606187,
+    "ast_hash": "54fff1dc6fddcc4cf4bd0e08af1d0969",
     "semantic_hash": ""
   },
   "scripts/migrate-organizers-to-cliente.ts": {
@@ -3213,9 +3213,9 @@
     "semantic_hash": ""
   },
   "public/assets/og-nocturna.jpg": {
-    "mtime": 1797358523.6659296,
-    "seen": 1797380615.2485237,
-    "ast_hash": "dfae7a3e0a4c794bf5d5053ec31e9d26",
+    "mtime": 1797382694.482161,
+    "seen": 1797382716.2637563,
+    "ast_hash": "a7a353a5fb8340e673b6a3b3472232e2",
     "semantic_hash": ""
   },
   "public/assets/30-08-25 AFTERMOVIE 2.0.mp4": {
@@ -3486,6 +3486,30 @@
     "mtime": 1797381827.5083616,
     "seen": 1797382009.6804972,
     "ast_hash": "f19bfd3a77a474e3f18955b67bfdd69d",
+    "semantic_hash": ""
+  },
+  "app/robots.ts": {
+    "mtime": 1797382711.0541444,
+    "seen": 1797382716.25476,
+    "ast_hash": "50b0b436a043ed4977c5acf4efc373eb",
+    "semantic_hash": ""
+  },
+  "app/sitemap.ts": {
+    "mtime": 1797382711.9381435,
+    "seen": 1797382716.254762,
+    "ast_hash": "c3a9c0d6246451b62e9d99d489b24fc2",
+    "semantic_hash": ""
+  },
+  "public/assets/favicon-32.png": {
+    "mtime": 1797382694.4901612,
+    "seen": 1797382716.2632535,
+    "ast_hash": "fd1ff0cb619533d8833030454c205573",
+    "semantic_hash": ""
+  },
+  "public/assets/icon-nocturna-512.png": {
+    "mtime": 1797382694.4861612,
+    "seen": 1797382716.2633634,
+    "ast_hash": "1a20d191b90f5a7734ca66fad36537ee",
     "semantic_hash": ""
   },
   "package-lock.json": {

@@ -4,7 +4,11 @@ import "./globals.css";
 import { Providers } from "./providers";
 import { Toaster } from "sonner";
 import { NativeShell } from "@/components/native/NativeShell";
-import { NOCTURNA_LOGO_PATH, NOCTURNA_OG_IMAGE_PATH } from "@/lib/brand";
+import {
+  NOCTURNA_FAVICON_PATH,
+  NOCTURNA_ICON_PATH,
+  NOCTURNA_OG_IMAGE_PATH,
+} from "@/lib/brand";
 import { getAppUrl } from "@/lib/payments/config";
 
 // Fuente principal para texto (según mockup)
@@ -38,24 +42,38 @@ export const viewport: Viewport = {
   // Necesario para que env(safe-area-inset-*) devuelva valores reales
   // bajo el notch y la home indicator dentro de la app iOS.
   viewportFit: "cover",
-  themeColor: "#5B8DEF",
+  themeColor: "#0A0A0A",
 };
 
 const siteUrl = getAppUrl().startsWith("http")
   ? getAppUrl()
   : "https://nocturna.live";
 
+const SITE_DESCRIPTION =
+  "Nocturna — boletos para bares y antros en México. Paga con CoDi y pide en la barra desde tu celular.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  applicationName: "Nocturna",
   title: {
     default: "Nocturna",
     template: "%s | Nocturna",
   },
-  description: "Boletos y eventos Nocturna — compra entradas en línea.",
-  keywords: ["boletos", "eventos", "Nocturna", "tickets"],
+  description: SITE_DESCRIPTION,
+  keywords: [
+    "Nocturna",
+    "boletos",
+    "eventos",
+    "bares",
+    "antros",
+    "CoDi",
+    "México",
+  ],
   authors: [{ name: "Nocturna" }],
+  creator: "Nocturna",
+  publisher: "Nocturna",
   manifest: "/manifest.json",
-  themeColor: "#5B8DEF",
+  themeColor: "#0A0A0A",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
@@ -63,7 +81,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Nocturna",
-    description: "Boletos y eventos Nocturna — compra entradas en línea.",
+    description: SITE_DESCRIPTION,
     type: "website",
     siteName: "Nocturna",
     locale: "es_MX",
@@ -73,19 +91,23 @@ export const metadata: Metadata = {
         url: NOCTURNA_OG_IMAGE_PATH,
         width: 1200,
         height: 630,
-        alt: "Nocturna — eventos y boletos",
+        alt: "NOCTURNA — Despierta en un sueño",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Nocturna",
-    description: "Boletos y eventos Nocturna — compra entradas en línea.",
+    description: SITE_DESCRIPTION,
     images: [NOCTURNA_OG_IMAGE_PATH],
   },
   icons: {
-    icon: NOCTURNA_LOGO_PATH,
-    apple: NOCTURNA_LOGO_PATH,
+    icon: [
+      { url: NOCTURNA_FAVICON_PATH, sizes: "32x32", type: "image/png" },
+      { url: NOCTURNA_ICON_PATH, sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: NOCTURNA_ICON_PATH, sizes: "512x512", type: "image/png" }],
+    shortcut: NOCTURNA_FAVICON_PATH,
   },
 };
 
@@ -94,9 +116,22 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Nocturna",
+    url: siteUrl,
+    logo: `${siteUrl.replace(/\/$/, "")}/assets/nocturna-logo.png`,
+    description: SITE_DESCRIPTION,
+  };
+
   return (
     <html lang="es-MX" className={`${archivo.variable} ${anton.variable} ${cinzel.variable}`} suppressHydrationWarning>
       <body className={`${archivo.className} antialiased`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <Providers>
           <NativeShell />
           {children}
