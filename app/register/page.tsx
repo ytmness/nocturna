@@ -3,13 +3,41 @@
 import { useState, Suspense, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import { toast } from "sonner";
-import { Mail, User, Phone, Ticket, Shield, CheckCircle, Lock, Eye, EyeOff } from "lucide-react";
-import { SiteHeader } from "@/components/layout/SiteHeader";
+import {
+  Mail,
+  User,
+  Phone,
+  Ticket,
+  Shield,
+  CheckCircle,
+  Lock,
+  Eye,
+  EyeOff,
+} from "lucide-react";
+import { AuthShell } from "@/components/auth/AuthShell";
+import { AuthBackground } from "@/components/auth/AuthBackground";
 import { SocialLoginButtons } from "@/components/auth/SocialLoginButtons";
 import { resolveAuthRedirectPath } from "@/lib/auth/redirect-path";
 import { useNativeAuthSurface } from "@/lib/native/use-auth-surface";
+
+const REGISTER_BENEFITS = [
+  {
+    icon: CheckCircle,
+    title: "Registro rápido",
+    body: "Con Google, Apple, o correo y contraseña",
+  },
+  {
+    icon: Ticket,
+    title: "Tus boletos a la mano",
+    body: "Ábrelos en Mis boletos con el mismo correo de la compra",
+  },
+  {
+    icon: Shield,
+    title: "Cuenta segura",
+    body: "Tus datos protegidos con altos estándares de seguridad",
+  },
+];
 
 function RegisterContent() {
   const router = useRouter();
@@ -129,310 +157,234 @@ function RegisterContent() {
       );
       window.location.href = redirectPath;
     } catch (error: unknown) {
-      toast.error(error instanceof Error ? error.message : "No se pudo crear la cuenta");
+      toast.error(
+        error instanceof Error ? error.message : "No se pudo crear la cuenta"
+      );
     } finally {
       setIsLoading(false);
     }
   };
 
+  const loginHref = `/login${
+    redirectParam
+      ? `?redirect=${encodeURIComponent(redirectParam)}${
+          fromApp ? "&app=1" : ""
+        }`
+      : fromApp
+        ? "?app=1"
+        : ""
+  }`;
+
   return (
-    <div className="min-h-screen nocturna-bg-main overflow-x-hidden">
-      <SiteHeader eventsHref="/" />
+    <AuthShell
+      headline="Tu noche empieza aquí"
+      subtitle="Crea tu cuenta para comprar boletos y guardar tus entradas."
+      benefits={REGISTER_BENEFITS}
+      cardTitle="Crear cuenta"
+      cardSubtitle="Completa tus datos para empezar"
+    >
+      <SocialLoginButtons
+        fromApp={fromApp}
+        redirectTo={redirectParam}
+        dividerLabel="o regístrate con correo"
+      />
 
-      <div className="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 nocturna-page-under-header pb-12">
-        <div className="w-full max-w-5xl">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-            <div className="hidden lg:flex flex-col justify-center space-y-8">
-              <div>
-                <p className="nocturna-eyebrow mb-3">Únete</p>
-                <h1 className="nocturna-display text-4xl md:text-5xl mb-4">
-                  Únete a
-                </h1>
-                <div className="mb-6">
-                  <Image
-                    src="/assets/nocturna-logo.png"
-                    alt="NOCTURNA"
-                    width={984}
-                    height={177}
-                    className="w-48 md:w-56 h-auto object-contain"
-                    priority
-                  />
-                </div>
-                <p className="nocturna-lede mb-8">
-                  Crea tu cuenta para comprar boletos, guardar tus entradas y
-                  no te pierdas los mejores eventos en vivo.
-                </p>
-              </div>
-
-              <div className="space-y-6">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 border border-white/20 rounded-full flex items-center justify-center flex-shrink-0">
-                    <CheckCircle className="w-6 h-6 text-[#7BA3E8]" />
-                  </div>
-                  <div>
-                    <h3 className="nocturna-title-secondary text-lg mb-2 uppercase">
-                      Registro rápido
-                    </h3>
-                    <p className="nocturna-text-body text-sm">
-                      Con Google, Apple, o correo y contraseña
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 border border-white/20 rounded-full flex items-center justify-center flex-shrink-0">
-                    <Ticket className="w-6 h-6 text-[#7BA3E8]" />
-                  </div>
-                  <div>
-                    <h3 className="nocturna-title-secondary text-lg mb-2 uppercase">
-                      Tus boletos
-                    </h3>
-                    <p className="nocturna-text-body text-sm">
-                      Abre Mis boletos con el mismo correo que usaste al comprar
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 border border-white/20 rounded-full flex items-center justify-center flex-shrink-0">
-                    <Shield className="w-6 h-6 text-[#7BA3E8]" />
-                  </div>
-                  <div>
-                    <h3 className="nocturna-title-secondary text-lg mb-2 uppercase">
-                      Cuenta segura
-                    </h3>
-                    <p className="nocturna-text-body text-sm">
-                      Tus datos protegidos con altos estándares de seguridad
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-center">
-              <div className="w-full max-w-md">
-                <div className="nocturna-card p-6 sm:p-8 lg:p-10">
-                  <div className="text-center mb-8">
-                    <div className="w-16 h-16 border border-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <User className="w-8 h-8 text-[#7BA3E8]" />
-                    </div>
-                    <h1 className="nocturna-title-secondary text-3xl mb-2 uppercase">
-                      Crear cuenta
-                    </h1>
-                    <p className="nocturna-text-body text-sm">
-                      Completa tus datos para empezar a comprar boletos
-                    </p>
-                  </div>
-
-                  <SocialLoginButtons
-                    fromApp={fromApp}
-                    redirectTo={redirectParam}
-                  />
-
-                  <div className="relative my-6">
-                    <div className="absolute inset-0 flex items-center">
-                      <div className="w-full border-t border-white/10" />
-                    </div>
-                    <div className="relative flex justify-center text-sm">
-                      <span className="px-3 nocturna-text-body bg-transparent text-white/60">
-                        o regístrate con correo
-                      </span>
-                    </div>
-                  </div>
-
-                  <form onSubmit={handleSubmit} className="space-y-5">
-                    <div>
-                      <label
-                        htmlFor="register-name"
-                        className="block nocturna-title-secondary text-sm mb-2 uppercase"
-                      >
-                        Nombre completo
-                      </label>
-                      <div className="relative">
-                        <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-white/60 pointer-events-none" />
-                        <input
-                          id="register-name"
-                          type="text"
-                          value={formData.name}
-                          onChange={(e) =>
-                            setFormData({ ...formData, name: e.target.value })
-                          }
-                          className="nocturna-input pl-10"
-                          placeholder="Tu nombre"
-                          required
-                          minLength={2}
-                          autoComplete="name"
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="register-email"
-                        className="block nocturna-title-secondary text-sm mb-2 uppercase"
-                      >
-                        Correo electrónico
-                      </label>
-                      <div className="relative">
-                        <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-white/60 pointer-events-none" />
-                        <input
-                          id="register-email"
-                          type="email"
-                          value={formData.email}
-                          onChange={(e) =>
-                            setFormData({ ...formData, email: e.target.value })
-                          }
-                          className="nocturna-input pl-10"
-                          placeholder="tu@correo.com"
-                          required
-                          autoComplete="email"
-                          spellCheck={false}
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="register-phone"
-                        className="block nocturna-title-secondary text-sm mb-2 uppercase"
-                      >
-                        Teléfono{" "}
-                        <span className="text-white/40 normal-case">(opcional)</span>
-                      </label>
-                      <div className="relative">
-                        <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-white/60 pointer-events-none" />
-                        <input
-                          id="register-phone"
-                          type="tel"
-                          value={formData.phone}
-                          onChange={(e) =>
-                            setFormData({ ...formData, phone: e.target.value })
-                          }
-                          className="nocturna-input pl-10"
-                          placeholder="+52 81 1234 5678"
-                          autoComplete="tel"
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="register-password"
-                        className="block nocturna-title-secondary text-sm mb-2 uppercase"
-                      >
-                        Contraseña
-                      </label>
-                      <div className="relative">
-                        <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-white/60 pointer-events-none" />
-                        <input
-                          id="register-password"
-                          type={showPassword ? "text" : "password"}
-                          value={formData.password}
-                          onChange={(e) => {
-                            setFormData({ ...formData, password: e.target.value });
-                            if (confirmError) setConfirmError(null);
-                          }}
-                          className="nocturna-input pl-10 pr-12"
-                          placeholder="Mínimo 8 caracteres"
-                          required
-                          minLength={8}
-                          autoComplete="new-password"
-                        />
-                        <button
-                          type="button"
-                          onClick={() => setShowPassword(!showPassword)}
-                          className="nocturna-nav-link absolute right-3 top-1/2 -translate-y-1/2 text-white/60 hover:text-white"
-                          aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
-                        >
-                          {showPassword ? (
-                            <EyeOff className="w-5 h-5" />
-                          ) : (
-                            <Eye className="w-5 h-5" />
-                          )}
-                        </button>
-                      </div>
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="register-confirm-password"
-                        className="block nocturna-title-secondary text-sm mb-2 uppercase"
-                      >
-                        Confirmar contraseña
-                      </label>
-                      <div className="relative">
-                        <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-white/60 pointer-events-none" />
-                        <input
-                          id="register-confirm-password"
-                          type={showPassword ? "text" : "password"}
-                          value={formData.confirmPassword}
-                          onChange={(e) => {
-                            setFormData({
-                              ...formData,
-                              confirmPassword: e.target.value,
-                            });
-                            if (confirmError) setConfirmError(null);
-                          }}
-                          className="nocturna-input pl-10"
-                          placeholder="Repite tu contraseña"
-                          required
-                          minLength={8}
-                          autoComplete="new-password"
-                          aria-invalid={confirmError ? true : undefined}
-                          aria-describedby={
-                            confirmError ? "confirm-password-error" : undefined
-                          }
-                        />
-                      </div>
-                      {confirmError && (
-                        <p
-                          id="confirm-password-error"
-                          role="alert"
-                          className="mt-2 text-sm text-red-400"
-                        >
-                          {confirmError}
-                        </p>
-                      )}
-                    </div>
-
-                    <button
-                      type="submit"
-                      disabled={isLoading}
-                      className="w-full nocturna-btn text-base py-6 disabled:opacity-50 disabled:cursor-not-allowed"
-                    >
-                      {isLoading ? (
-                        <span className="flex items-center gap-2 justify-center">
-                          <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
-                          Creando cuenta…
-                        </span>
-                      ) : (
-                        "Crear cuenta"
-                      )}
-                    </button>
-                  </form>
-
-                  <div className="mt-6 pt-6 border-t border-white/10 space-y-3">
-                    <p className="nocturna-text-body text-center text-sm">
-                      ¿Ya tienes cuenta?{" "}
-                      <Link
-                        href={`/login${
-                          redirectParam
-                            ? `?redirect=${encodeURIComponent(redirectParam)}${
-                                fromApp ? "&app=1" : ""
-                              }`
-                            : fromApp
-                              ? "?app=1"
-                              : ""
-                        }`}
-                        className="nocturna-nav-link text-white hover:underline font-medium"
-                      >
-                        Iniciar sesión
-                      </Link>
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
+      <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+        <div>
+          <label
+            htmlFor="register-name"
+            className="mb-1.5 block text-xs uppercase tracking-[0.16em] text-[#F3EDE0]/70"
+          >
+            Nombre completo
+          </label>
+          <div className="relative">
+            <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#C9A96E]/80" />
+            <input
+              id="register-name"
+              type="text"
+              value={formData.name}
+              onChange={(e) =>
+                setFormData({ ...formData, name: e.target.value })
+              }
+              className="nocturna-input border-[#C9A96E]/25 pl-10 focus-visible:!border-[#C9A96E]/70 focus-visible:!shadow-[0_0_0_2px_rgba(201,169,110,0.25)]"
+              placeholder="Tu nombre"
+              required
+              minLength={2}
+              autoComplete="name"
+            />
           </div>
         </div>
+
+        <div>
+          <label
+            htmlFor="register-email"
+            className="mb-1.5 block text-xs uppercase tracking-[0.16em] text-[#F3EDE0]/70"
+          >
+            Correo electrónico
+          </label>
+          <div className="relative">
+            <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#C9A96E]/80" />
+            <input
+              id="register-email"
+              type="email"
+              value={formData.email}
+              onChange={(e) =>
+                setFormData({ ...formData, email: e.target.value })
+              }
+              className="nocturna-input border-[#C9A96E]/25 pl-10 focus-visible:!border-[#C9A96E]/70 focus-visible:!shadow-[0_0_0_2px_rgba(201,169,110,0.25)]"
+              placeholder="tu@correo.com"
+              required
+              autoComplete="email"
+              spellCheck={false}
+            />
+          </div>
+        </div>
+
+        <div>
+          <label
+            htmlFor="register-phone"
+            className="mb-1.5 block text-xs uppercase tracking-[0.16em] text-[#F3EDE0]/70"
+          >
+            Teléfono{" "}
+            <span className="normal-case tracking-normal text-[#F3EDE0]/40">
+              (opcional)
+            </span>
+          </label>
+          <div className="relative">
+            <Phone className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#C9A96E]/80" />
+            <input
+              id="register-phone"
+              type="tel"
+              value={formData.phone}
+              onChange={(e) =>
+                setFormData({ ...formData, phone: e.target.value })
+              }
+              className="nocturna-input border-[#C9A96E]/25 pl-10 focus-visible:!border-[#C9A96E]/70 focus-visible:!shadow-[0_0_0_2px_rgba(201,169,110,0.25)]"
+              placeholder="+52 81 1234 5678"
+              autoComplete="tel"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label
+            htmlFor="register-password"
+            className="mb-1.5 block text-xs uppercase tracking-[0.16em] text-[#F3EDE0]/70"
+          >
+            Contraseña
+          </label>
+          <div className="relative">
+            <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#C9A96E]/80" />
+            <input
+              id="register-password"
+              type={showPassword ? "text" : "password"}
+              value={formData.password}
+              onChange={(e) => {
+                setFormData({ ...formData, password: e.target.value });
+                if (confirmError) setConfirmError(null);
+              }}
+              className="nocturna-input border-[#C9A96E]/25 pl-10 pr-12 focus-visible:!border-[#C9A96E]/70 focus-visible:!shadow-[0_0_0_2px_rgba(201,169,110,0.25)]"
+              placeholder="Mínimo 8 caracteres"
+              required
+              minLength={8}
+              autoComplete="new-password"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#F3EDE0]/55 hover:text-[#F3EDE0]"
+              aria-label={
+                showPassword ? "Ocultar contraseña" : "Mostrar contraseña"
+              }
+            >
+              {showPassword ? (
+                <EyeOff className="h-5 w-5" />
+              ) : (
+                <Eye className="h-5 w-5" />
+              )}
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label
+            htmlFor="register-confirm-password"
+            className="mb-1.5 block text-xs uppercase tracking-[0.16em] text-[#F3EDE0]/70"
+          >
+            Confirmar contraseña
+          </label>
+          <div className="relative">
+            <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#C9A96E]/80" />
+            <input
+              id="register-confirm-password"
+              type={showPassword ? "text" : "password"}
+              value={formData.confirmPassword}
+              onChange={(e) => {
+                setFormData({
+                  ...formData,
+                  confirmPassword: e.target.value,
+                });
+                if (confirmError) setConfirmError(null);
+              }}
+              className="nocturna-input border-[#C9A96E]/25 pl-10 focus-visible:!border-[#C9A96E]/70 focus-visible:!shadow-[0_0_0_2px_rgba(201,169,110,0.25)]"
+              placeholder="Repite tu contraseña"
+              required
+              minLength={8}
+              autoComplete="new-password"
+              aria-invalid={confirmError ? true : undefined}
+              aria-describedby={
+                confirmError ? "confirm-password-error" : undefined
+              }
+            />
+          </div>
+          {confirmError && (
+            <p
+              id="confirm-password-error"
+              role="alert"
+              className="mt-2 text-sm text-red-400"
+            >
+              {confirmError}
+            </p>
+          )}
+        </div>
+
+        <button
+          type="submit"
+          disabled={isLoading}
+          className="nocturna-btn mt-2 w-full rounded-xl py-3.5 text-sm disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {isLoading ? (
+            <span className="flex items-center justify-center gap-2">
+              <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+              Creando cuenta…
+            </span>
+          ) : (
+            "Crear cuenta"
+          )}
+        </button>
+      </form>
+
+      <div className="mt-6 border-t border-[#C9A96E]/20 pt-5">
+        <p className="text-center text-sm text-[#F3EDE0]/65">
+          ¿Ya tienes cuenta?{" "}
+          <Link
+            href={loginHref}
+            className="font-medium text-[#E0C58A] hover:text-[#F3EDE0] underline-offset-2 hover:underline"
+          >
+            Iniciar sesión
+          </Link>
+        </p>
+      </div>
+    </AuthShell>
+  );
+}
+
+function AuthFallback() {
+  return (
+    <div className="relative min-h-screen overflow-hidden">
+      <AuthBackground />
+      <div className="relative z-10 flex min-h-screen items-center justify-center">
+        <div className="h-10 w-10 animate-spin rounded-full border-2 border-[#C9A96E]/40 border-t-[#E0C58A]" />
       </div>
     </div>
   );
@@ -440,13 +392,7 @@ function RegisterContent() {
 
 export default function RegisterPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen nocturna-bg-main flex items-center justify-center">
-          <div className="w-12 h-12 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-        </div>
-      }
-    >
+    <Suspense fallback={<AuthFallback />}>
       <RegisterContent />
     </Suspense>
   );

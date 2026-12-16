@@ -12,6 +12,8 @@ interface SocialLoginButtonsProps {
   redirectTo?: string | null;
   /** If true, post-login sends ORGANIZER to /organizador (app). On web goes to landing. */
   fromApp?: boolean;
+  /** Divider copy shown only when at least one provider is available. */
+  dividerLabel?: string;
 }
 
 function GoogleIcon() {
@@ -48,6 +50,7 @@ function AppleIcon() {
 export function SocialLoginButtons({
   redirectTo,
   fromApp = false,
+  dividerLabel = "o continúa con correo",
 }: SocialLoginButtonsProps) {
   const [loadingProvider, setLoadingProvider] = useState<Provider | null>(null);
   const [enabled, setEnabled] = useState<{ google: boolean; apple: boolean }>({
@@ -116,56 +119,57 @@ export function SocialLoginButtons({
   const isLoading = loadingProvider !== null;
   const anyEnabled = enabled.google || enabled.apple;
 
-  if (loaded && !anyEnabled) {
-    return (
-      <p className="text-center text-sm text-white/50">
-        El acceso social no está disponible por ahora. Usa correo y contraseña.
-      </p>
-    );
-  }
-
-  if (!loaded) {
-    return (
-      <div className="space-y-3 opacity-50">
-        <div className="w-full h-12 rounded-lg bg-white/10 animate-pulse" />
-        <div className="w-full h-12 rounded-lg bg-white/10 animate-pulse" />
-      </div>
-    );
+  // Hide the whole social block when providers are unavailable (no dead copy).
+  if (!loaded || !anyEnabled) {
+    return null;
   }
 
   return (
-    <div className="space-y-3">
-      {enabled.google && (
-        <button
-          type="button"
-          onClick={() => handleOAuth("google")}
-          disabled={isLoading}
-          className="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-lg bg-white text-gray-900 font-medium hover:bg-white/90 transition-all disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7BA3E8]"
-        >
-          {loadingProvider === "google" ? (
-            <div className="w-5 h-5 border-2 border-gray-400 border-t-gray-900 rounded-full animate-spin" />
-          ) : (
-            <GoogleIcon />
-          )}
-          Continuar con Google
-        </button>
-      )}
+    <div className="space-y-5">
+      <div className="space-y-3">
+        {enabled.google && (
+          <button
+            type="button"
+            onClick={() => handleOAuth("google")}
+            disabled={isLoading}
+            className="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-xl bg-[#F3EDE0] text-[#05040A] font-medium hover:bg-[#E0C58A] transition-all disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A96E]"
+          >
+            {loadingProvider === "google" ? (
+              <div className="w-5 h-5 border-2 border-[#05040A]/30 border-t-[#05040A] rounded-full animate-spin" />
+            ) : (
+              <GoogleIcon />
+            )}
+            Continuar con Google
+          </button>
+        )}
 
-      {enabled.apple && (
-        <button
-          type="button"
-          onClick={() => handleOAuth("apple")}
-          disabled={isLoading}
-          className="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-lg bg-black border border-white/20 text-white font-medium hover:bg-white/5 transition-all disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7BA3E8]"
-        >
-          {loadingProvider === "apple" ? (
-            <div className="w-5 h-5 border-2 border-white/40 border-t-white rounded-full animate-spin" />
-          ) : (
-            <AppleIcon />
-          )}
-          Continuar con Apple
-        </button>
-      )}
+        {enabled.apple && (
+          <button
+            type="button"
+            onClick={() => handleOAuth("apple")}
+            disabled={isLoading}
+            className="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-xl bg-black/50 border border-[#C9A96E]/35 text-[#F3EDE0] font-medium hover:bg-black/70 transition-all disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A96E]"
+          >
+            {loadingProvider === "apple" ? (
+              <div className="w-5 h-5 border-2 border-white/40 border-t-white rounded-full animate-spin" />
+            ) : (
+              <AppleIcon />
+            )}
+            Continuar con Apple
+          </button>
+        )}
+      </div>
+
+      {dividerLabel ? (
+        <div className="relative">
+          <div className="absolute inset-0 flex items-center">
+            <div className="w-full border-t border-[#C9A96E]/20" />
+          </div>
+          <div className="relative flex justify-center text-sm">
+            <span className="bg-transparent px-3 text-[#F3EDE0]/55">{dividerLabel}</span>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }
