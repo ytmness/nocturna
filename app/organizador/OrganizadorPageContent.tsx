@@ -288,7 +288,7 @@ export default function OrganizadorPageContent() {
               </li>
               <li className="flex items-start gap-3">
                 <Calendar className="w-5 h-5 flex-shrink-0 mt-0.5 text-white/50" />
-                Cobra con CoDi (o Stripe si está activado) cuando estés listo
+                Cobra con CoDi directo a la CLABE de tu bar cuando estés listo
               </li>
             </ul>
             <button

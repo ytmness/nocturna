@@ -23,7 +23,7 @@ export function EventMap({ venue, address, className = "" }: EventMapProps) {
           rel="noopener noreferrer"
           className="text-sm text-[#7BA3E8] hover:text-[#5B8DEF] transition-colors flex items-center gap-1"
         >
-          Open in Maps
+          Abrir en Maps
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="14"

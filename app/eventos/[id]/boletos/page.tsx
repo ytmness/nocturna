@@ -818,7 +818,7 @@ export default function EventBoletosPage() {
                                   type="button"
                                   onClick={() => handleQuantityChange(tt, -1)}
                                   disabled={qty === 0}
-                                  aria-label={`Decrease ${tt.name} quantity`}
+                                  aria-label={`Quitar un ${tt.name}`}
                                   className="nocturna-nav-link p-2 text-white/80 hover:text-white hover:bg-white/10 disabled:opacity-40 disabled:cursor-not-allowed rounded-l-lg"
                                 >
                                   <Minus className="w-4 h-4" aria-hidden />
@@ -830,7 +830,7 @@ export default function EventBoletosPage() {
                                   type="button"
                                   onClick={() => handleQuantityChange(tt, 1)}
                                   disabled={qty >= maxQ || qty >= available}
-                                  aria-label={`Increase ${tt.name} quantity`}
+                                  aria-label={`Agregar un ${tt.name}`}
                                   className="nocturna-nav-link p-2 text-white/80 hover:text-white hover:bg-white/10 disabled:opacity-40 disabled:cursor-not-allowed rounded-r-lg"
                                 >
                                   <Plus className="w-4 h-4" aria-hidden />
@@ -957,7 +957,7 @@ export default function EventBoletosPage() {
                               <div className="flex items-center gap-1 border border-white/20 rounded-lg shrink-0">
                                 <button
                                   type="button"
-                                  aria-label={`Decrease ${a.name}`}
+                                  aria-label={`Quitar un ${a.name}`}
                                   onClick={() =>
                                     setAddOnQuantities((p) => ({
                                       ...p,
@@ -973,7 +973,7 @@ export default function EventBoletosPage() {
                                 </span>
                                 <button
                                   type="button"
-                                  aria-label={`Increase ${a.name}`}
+                                  aria-label={`Agregar un ${a.name}`}
                                   disabled={qty >= max}
                                   onClick={() =>
                                     setAddOnQuantities((p) => ({
