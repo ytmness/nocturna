@@ -43,7 +43,6 @@ function buildNavItems(
     { href: "/explorar", label: "Explorar" },
     { href: "/como-funciona", label: "Cómo funciona" },
     { href: "/organizadores", label: "Para bares" },
-    { href: "/galeria", label: "Galería" },
   ];
 
   if (user?.role === "ADMIN") {

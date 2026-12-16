@@ -145,8 +145,32 @@ export default function EventBoletosPage() {
         const visible = (data.data.ticketTypes || []).filter(isVisibleTicketType);
         const initialQty: Record<string, number> = {};
         const initialGuests: Record<string, number> = {};
+        let defaultApplied = false;
         visible.forEach((tt: TicketTypeRow) => {
           initialQty[tt.id] = 0;
+          const availInit = getAvailable(tt);
+          const minInit = tt.minPurchaseQty || 1;
+          const maxInit = tt.maxPurchaseQty ?? availInit;
+          const openInit =
+            salesOpenStatus(
+              {
+                salesStartDate: data.data.salesStartDate,
+                salesEndDate: data.data.salesEndDate,
+              },
+              tt,
+              new Date()
+            ) === "open";
+          if (
+            !defaultApplied &&
+            !isSoldOut(tt) &&
+            openInit &&
+            availInit > 0 &&
+            minInit <= availInit &&
+            minInit <= maxInit
+          ) {
+            initialQty[tt.id] = minInit;
+            defaultApplied = true;
+          }
           if (tt.kind === "TABLE") {
             initialGuests[tt.id] = tt.tableCapacity || 1;
           }

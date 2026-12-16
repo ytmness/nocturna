@@ -77,6 +77,7 @@ export function CheckoutReceipt({
 }) {
   const [stage, setStage] = useState<ReceiptPrinterStage>("processing");
   const [sale, setSale] = useState<SaleReceipt | null>(null);
+  const [notFound, setNotFound] = useState(false);
 
   useEffect(() => {
     if (!saleId) return;
@@ -88,6 +89,8 @@ export function CheckoutReceipt({
         const data = await res.json();
         if (!cancelled && res.ok && data?.data) {
           setSale(data.data as SaleReceipt);
+        } else if (!cancelled && (res.status === 404 || res.status === 400)) {
+          setNotFound(true);
         }
       } catch {
         // El recibo visual sigue funcionando con email / fallback.
@@ -124,6 +127,21 @@ export function CheckoutReceipt({
     const venue = [sale.event.venue, sale.event.city].filter(Boolean).join(", ");
     return [date, sale.event.eventTime, venue].filter(Boolean) as string[];
   }, [sale]);
+
+  if (notFound) {
+    return (
+      <div className="flex min-h-[60dvh] w-full flex-col items-center justify-center text-center">
+        <h1 className="text-2xl font-semibold mb-3">No encontramos esa compra</h1>
+        <p className="text-white/65 max-w-sm mb-8">
+          Revisa tus boletos en Mis boletos o explora los eventos.
+        </p>
+        <div className="flex w-full max-w-sm flex-col sm:flex-row gap-3">
+          <Link href="/mis-boletos" className="flex-1 rounded-xl bg-white py-3.5 text-center text-sm font-bold text-black hover:bg-white/90">Ver mis boletos</Link>
+          <Link href="/explorar" className="flex-1 rounded-xl border border-white/25 py-3.5 text-center text-sm font-bold text-white/90 hover:bg-white/10">Explorar eventos</Link>
+        </div>
+      </div>
+    );
+  }
 
   const items = sale?.saleItems?.length
     ? sale.saleItems

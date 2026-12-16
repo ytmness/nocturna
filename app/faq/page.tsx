@@ -63,7 +63,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "¿Cómo contacto soporte?",
-    a: "Para dudas de boletos o cuenta escribe a tickets@nocturna.live. Si el tema es del evento (cambios, reembolsos, acceso especial), el organizador es quien decide.",
+    a: "Para dudas de boletos o cuenta escribe a sergioresendez@archstacksoftware.com. Si el tema es del evento (cambios, reembolsos, acceso especial), el organizador es quien decide.",
   },
 ];
 

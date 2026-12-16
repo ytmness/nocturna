@@ -61,7 +61,7 @@ export function QRScanner({ eventId, eventName }: { eventId?: string; eventName?
 
       if (!isSecure && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
         setCameraError(
-          "La cámara requiere HTTPS en dispositivos móviles. Accede desde https://nocturna.live"
+          "La cámara requiere HTTPS en dispositivos móviles. Accede desde https://nocturna.archstacksoftware.com"
         );
         setIsScanning(false);
         return;

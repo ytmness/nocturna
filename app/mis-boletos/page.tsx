@@ -222,14 +222,14 @@ export default function MisBoletosPage() {
                 Compra boletos para tus eventos favoritos
               </p>
               <p className="nocturna-text-body text-sm text-white/60 mb-6 max-w-md mx-auto">
-                ¿Acabas de pagar? Cierra sesión y vuelve a entrar con el <strong>mismo correo</strong> que usaste en el checkout. Los boletos quedan ligados a esa dirección.
+                Cuando compres, tu boleto con QR aparece aquí y también te llega por correo.
               </p>
               <button
                 type="button"
-                onClick={() => router.push("/")}
+                onClick={() => router.push("/explorar")}
                 className="nocturna-btn px-8 py-3.5"
               >
-                Ver eventos
+                Explorar eventos
               </button>
             </div>
           ) : (

@@ -41,10 +41,10 @@ export function SiteFooter() {
             FAQ
           </Link>
           <Link
-            href="/galeria"
+            href="/explorar"
             className="nocturna-nav-link text-[#F3EDE0]/55 hover:text-[#C9A96E] uppercase tracking-wider"
           >
-            Galería
+            Explorar
           </Link>
           <Link
             href="/mis-boletos"

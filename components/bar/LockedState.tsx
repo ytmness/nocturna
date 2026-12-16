@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Lock } from "lucide-react";
 import { BARRA_COPY } from "@/lib/copy/barra";
 
@@ -25,6 +26,20 @@ export function LockedState({ reason, eventName }: LockedStateProps) {
         </p>
       ) : null}
       <p className="text-white/70 max-w-sm text-base leading-relaxed">{message}</p>
+      <div className="mt-8 flex flex-col sm:flex-row gap-3 w-full max-w-xs sm:max-w-none sm:w-auto">
+        <Link
+          href="/mis-boletos"
+          className="inline-flex items-center justify-center rounded-xl bg-white px-6 py-3 text-sm font-semibold text-black hover:bg-white/90"
+        >
+          Ver mis boletos
+        </Link>
+        <Link
+          href="/"
+          className="inline-flex items-center justify-center rounded-xl border border-white/25 px-6 py-3 text-sm font-semibold text-white/90 hover:bg-white/10"
+        >
+          Ir al inicio
+        </Link>
+      </div>
       {reason === BARRA_COPY.reasonNotEntered ? (
         <p className="text-white/45 text-sm mt-4 max-w-xs">{BARRA_COPY.unlockHint}</p>
       ) : null}
