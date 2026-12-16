@@ -37,7 +37,7 @@ export function MenuChips({ categories, active, onSelect }: MenuChipsProps) {
   return (
     <div
       ref={stripRef}
-      className="sticky top-0 z-20 -mx-4 px-4 py-3 bg-[#0a0a0a]/95 backdrop-blur-md border-b border-white/10"
+      className="sticky top-[var(--header-total)] z-20 -mx-4 px-4 py-3 bg-[#0a0a0a]/95 backdrop-blur-md border-b border-white/10"
     >
       <div className="flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
         <button

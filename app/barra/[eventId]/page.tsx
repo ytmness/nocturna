@@ -157,7 +157,7 @@ export default function BarraEventPage() {
 
   if (!ticketId && !loading) {
     return (
-      <div className="min-h-screen nocturna-bg-main">
+      <div className="min-h-screen nocturna-bg-main nocturna-page-under-header">
         <SiteHeader eventsHref="/" />
         <LockedState reason={BARRA_COPY.reasonNoTicket} />
       </div>
@@ -165,7 +165,7 @@ export default function BarraEventPage() {
   }
 
   return (
-    <div className="min-h-screen nocturna-bg-main pb-28">
+    <div className="min-h-screen nocturna-bg-main nocturna-page-under-header pb-28">
       <SiteHeader eventsHref="/" />
 
       <header className="px-4 pt-4 pb-2 flex items-center gap-3">
