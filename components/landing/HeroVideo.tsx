@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Full-bleed landing hero background: sequence video rendered as out-of-focus
- * bokeh behind wet glass (heavy blur + vignette + violet/gold grade).
- * Poster fallback when the user prefers reduced motion.
+ * Full-bleed landing hero background: club sequence as soft bokeh
+ * behind wet glass — enough light to read disco/crowd silhouette,
+ * not a near-black plate.
  */
 export function HeroVideo() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -60,15 +60,16 @@ export function HeroVideo() {
     };
   }, [reducedMotion]);
 
+  // ~10–14px blur, lifted brightness/saturation so gold/violet orbs read
   const mediaClass =
-    "absolute inset-0 h-full w-full scale-[1.12] object-cover pointer-events-none " +
-    "[filter:blur(16px)_saturate(0.55)_brightness(0.55)_contrast(1.05)] " +
-    "sm:[filter:blur(18px)_saturate(0.55)_brightness(0.52)_contrast(1.05)]";
+    "absolute inset-0 h-full w-full scale-[1.08] object-cover pointer-events-none " +
+    "[filter:blur(12px)_saturate(1.15)_brightness(0.92)_contrast(1.08)] " +
+    "sm:[filter:blur(13px)_saturate(1.18)_brightness(0.95)_contrast(1.08)]";
 
   return (
     <div
       ref={wrapRef}
-      className="absolute inset-0 z-[1] h-full w-full overflow-hidden bg-[#05040a]"
+      className="absolute inset-0 z-[1] h-full w-full overflow-hidden bg-[#0a0614]"
     >
       {reducedMotion ? (
         // eslint-disable-next-line @next/next/no-img-element
@@ -95,30 +96,30 @@ export function HeroVideo() {
         </video>
       )}
 
-      {/* Violet / warm-gold color grade */}
+      {/* Violet / warm-gold grade — tint without crushing blacks */}
       <div
-        className="absolute inset-0 pointer-events-none mix-blend-soft-light opacity-70"
+        className="absolute inset-0 pointer-events-none mix-blend-soft-light opacity-55"
         style={{
           background:
-            "radial-gradient(ellipse 80% 60% at 30% 40%, rgba(120,70,180,0.55) 0%, transparent 55%)," +
-            "radial-gradient(ellipse 70% 50% at 75% 55%, rgba(201,169,110,0.35) 0%, transparent 50%)," +
-            "linear-gradient(160deg, rgba(40,20,70,0.45) 0%, transparent 45%, rgba(60,30,20,0.25) 100%)",
+            "radial-gradient(ellipse 85% 65% at 35% 35%, rgba(140,80,200,0.5) 0%, transparent 58%)," +
+            "radial-gradient(ellipse 70% 55% at 70% 55%, rgba(220,170,90,0.4) 0%, transparent 52%)," +
+            "linear-gradient(165deg, rgba(70,30,110,0.28) 0%, transparent 42%, rgba(90,50,20,0.18) 100%)",
         }}
         aria-hidden
       />
 
-      {/* Darken + depth */}
+      {/* Soft overall darken — max ~40% at edges */}
       <div
-        className="absolute inset-0 pointer-events-none bg-gradient-to-b from-black/70 via-black/45 to-black/80"
+        className="absolute inset-0 pointer-events-none bg-gradient-to-b from-black/35 via-black/15 to-black/40"
         aria-hidden
       />
 
-      {/* Vignette */}
+      {/* Light vignette — stays under ~45% */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 65% 55% at 50% 45%, transparent 0%, rgba(0,0,0,0.35) 55%, rgba(0,0,0,0.82) 100%)",
+            "radial-gradient(ellipse 75% 65% at 50% 42%, transparent 0%, transparent 42%, rgba(0,0,0,0.28) 72%, rgba(0,0,0,0.42) 100%)",
         }}
         aria-hidden
       />

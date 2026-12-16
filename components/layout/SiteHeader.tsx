@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { useCartOptional } from "@/components/cart/CartContext";
 import { HeaderCartDrawer } from "@/components/cart/HeaderCartDrawer";
+import { NocturnaMoonMark } from "@/components/brand/NocturnaMoonMark";
 
 export interface SessionUser {
   id: string;
@@ -183,10 +184,13 @@ export function SiteHeader({ onUserChange, eventsHref = "#eventos" }: SiteHeader
         <button
           type="button"
           onClick={() => router.push("/")}
-          className="nocturna-nav-link relative z-10 text-white/90 text-xs sm:text-sm font-medium uppercase tracking-wider hover:text-white shrink-0 leading-none py-2"
+          className="nocturna-nav-link relative z-10 inline-flex items-center gap-2 text-white/90 text-xs sm:text-sm font-medium uppercase tracking-wider hover:text-white shrink-0 leading-none py-2"
           aria-label="Inicio NOCTURNA"
           translate="no"
         >
+          <span className="text-[#C9A96E] inline-flex shrink-0">
+            <NocturnaMoonMark className="h-4 w-4 sm:h-[1.05rem] sm:w-[1.05rem]" />
+          </span>
           NOCTURNA
         </button>
 
