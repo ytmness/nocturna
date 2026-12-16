@@ -1,85 +1,17 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { useSlowVideo } from "@/hooks/useSlowVideo";
-
-const DESKTOP = {
-  webm: "/landing/v4/login-bg-desktop.webm",
-  mp4: "/landing/v4/login-bg-desktop.mp4",
-  poster: "/landing/v4/login-poster-desktop.webp",
-} as const;
-
-const MOBILE = {
-  webm: "/landing/v4/login-bg-mobile.webm",
-  mp4: "/landing/v4/login-bg-mobile.mp4",
-  poster: "/landing/v4/login-poster-mobile.webp",
-} as const;
-
-const GRAIN_TILE = "/landing/v4/grain-noise-tile.png";
-const PLAYBACK_RATE = 0.5;
+const HERO_POSTER = "/landing/hero-poster.jpg";
 
 /**
- * Fondo del hero: mismo loop de luz líquida que /login y /register
- * (desktop / móvil + poster webp). prefers-reduced-motion → solo poster.
+ * Fondo del hero: el mismo fondo del register/login viejo (AuthBackground en
+ * dc07247 … 48595be, antes de los fondos v4 en 11b6c87): poster
+ * /landing/hero-poster.jpg desenfocado y oscurecido, grade violeta + dorado,
+ * oscurecido general, viñeta y grano de película. Imagen fija, sin lluvia.
  */
 export function HeroVideo() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [reducedMotion, setReducedMotion] = useState(false);
-  const [isDesktop, setIsDesktop] = useState(true);
-  const [videoFailed, setVideoFailed] = useState(false);
-
-  useEffect(() => {
-    const motionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const widthMq = window.matchMedia("(min-width: 768px)");
-    const sync = () => {
-      setReducedMotion(motionMq.matches);
-      setIsDesktop(widthMq.matches);
-    };
-    sync();
-    motionMq.addEventListener("change", sync);
-    widthMq.addEventListener("change", sync);
-    return () => {
-      motionMq.removeEventListener("change", sync);
-      widthMq.removeEventListener("change", sync);
-    };
-  }, []);
-
-  const pack = isDesktop ? DESKTOP : MOBILE;
-  const showVideo = !reducedMotion && !videoFailed;
-
-  useEffect(() => {
-    setVideoFailed(false);
-  }, [isDesktop]);
-
-  // Reaplica 0.5x también tras cada loop/seek (algunos navegadores lo resetean)
-  useSlowVideo(videoRef, showVideo, [isDesktop]);
-
-  const applyRate = useCallback(() => {
-    const v = videoRef.current;
-    if (v) v.playbackRate = PLAYBACK_RATE;
-  }, []);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video || !showVideo) return;
-    applyRate();
-    video.addEventListener("loadedmetadata", applyRate);
-    video.addEventListener("play", applyRate);
-    video.load();
-    applyRate();
-    void video
-      .play()
-      .then(applyRate)
-      .catch(() => setVideoFailed(true));
-    return () => {
-      video.removeEventListener("loadedmetadata", applyRate);
-      video.removeEventListener("play", applyRate);
-    };
-  }, [showVideo, pack.webm, pack.mp4, applyRate]);
-
   const mediaClass =
-    "absolute inset-0 h-full w-full object-cover pointer-events-none " +
-    "[filter:saturate(1.08)_brightness(0.78)_contrast(1.04)]";
+    "absolute inset-0 h-full w-full scale-[1.12] object-cover pointer-events-none " +
+    "[filter:blur(18px)_saturate(1.2)_brightness(0.55)_contrast(1.05)]";
 
   return (
     <div
@@ -87,45 +19,37 @@ export function HeroVideo() {
       aria-hidden
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={pack.poster} alt="" className={mediaClass} decoding="async" />
+      <img src={HERO_POSTER} alt="" className={mediaClass} decoding="async" />
 
-      {showVideo ? (
-        <video
-          key={isDesktop ? "desktop" : "mobile"}
-          ref={videoRef}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          poster={pack.poster}
-          className={mediaClass}
-          disablePictureInPicture
-          controlsList="nodownload"
-          onError={() => setVideoFailed(true)}
-        >
-          <source src={pack.webm} type="video/webm" />
-          <source src={pack.mp4} type="video/mp4" />
-        </video>
-      ) : null}
+      {/* Violet + gold atmospheric grade */}
+      <div
+        className="absolute inset-0 mix-blend-soft-light opacity-70"
+        style={{
+          background:
+            "radial-gradient(ellipse 80% 60% at 25% 30%, rgba(107,76,154,0.65) 0%, transparent 55%)," +
+            "radial-gradient(ellipse 70% 55% at 75% 65%, rgba(201,169,110,0.45) 0%, transparent 50%)," +
+            "linear-gradient(160deg, rgba(50,20,80,0.45) 0%, transparent 40%, rgba(80,45,15,0.28) 100%)",
+        }}
+      />
 
-      {/* Overlay oscuro suave + vignette para legibilidad del wordmark / CTAs */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/30 to-black/55" />
+      {/* Overall darken for form contrast */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/45 to-black/70" />
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 70% 60% at 50% 45%, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.45) 60%, rgba(0,0,0,0.6) 100%)",
+            "radial-gradient(ellipse 70% 55% at 50% 45%, transparent 0%, rgba(0,0,0,0.55) 100%)",
         }}
       />
 
-      {/* Grano sutil */}
+      {/* Film grain */}
       <div
-        className="absolute inset-0 opacity-[0.14] mix-blend-overlay"
+        className="absolute inset-0 opacity-[0.22] mix-blend-overlay"
         style={{
-          backgroundImage: `url(${GRAIN_TILE})`,
+          backgroundImage:
+            "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E\")",
           backgroundRepeat: "repeat",
-          backgroundSize: "256px 256px",
+          backgroundSize: "180px 180px",
         }}
       />
     </div>
