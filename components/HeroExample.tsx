@@ -67,7 +67,7 @@ export function HeroExample({
           onClick={onBuyTickets}
           className="brand-btn-primary text-lg"
         >
-          Buy Tickets
+          Comprar boletos
         </button>
 
         {/* Logo (opcional, como "Nocturna" en el mockup) */}

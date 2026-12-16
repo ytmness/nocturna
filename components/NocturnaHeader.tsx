@@ -48,27 +48,27 @@ export function NocturnaHeader({ user: userProp, userRole: userRoleProp, showNav
         type="button"
         onClick={() => router.push("/")}
         className="nocturna-nav-link relative z-10 text-white/90 text-xs sm:text-sm font-medium uppercase tracking-wider hover:text-white shrink-0 leading-none py-2"
-        aria-label="NOCTURNA home"
+        aria-label="Inicio NOCTURNA"
         translate="no"
       >
         NOCTURNA
       </button>
 
       {showNav && (
-        <nav className="flex items-center gap-2 sm:gap-4 lg:gap-6" aria-label="Main">
+        <nav className="flex items-center gap-2 sm:gap-4 lg:gap-6" aria-label="Principal">
           <button
             type="button"
             onClick={() => router.push("/")}
             className={navLinkClass}
           >
-            Events
+            Eventos
           </button>
           <button
             type="button"
             onClick={() => router.push("/galeria")}
             className={`${navLinkClass} hidden sm:inline`}
           >
-            Gallery
+            Galería
           </button>
           {userRole === "ADMIN" && (
             <button
@@ -87,7 +87,7 @@ export function NocturnaHeader({ user: userProp, userRole: userRoleProp, showNav
               onClick={() => router.push("/accesos")}
               className={`${navLinkClass} hidden md:inline`}
             >
-              Access
+              Accesos
             </button>
           )}
           {staffRoles.includes("VENDEDOR") && (
@@ -96,7 +96,7 @@ export function NocturnaHeader({ user: userProp, userRole: userRoleProp, showNav
               onClick={() => router.push("/vendedor")}
               className={`${navLinkClass} hidden md:inline`}
             >
-              Seller
+              Vendedor
             </button>
           )}
           {staffRoles.includes("SUPERVISOR") && (
@@ -113,7 +113,7 @@ export function NocturnaHeader({ user: userProp, userRole: userRoleProp, showNav
             onClick={() => router.push("/mis-boletos")}
             className={`${navLinkClass} hidden sm:inline`}
           >
-            My Tickets
+            Mis boletos
           </button>
           <button
             type="button"

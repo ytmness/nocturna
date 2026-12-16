@@ -300,7 +300,7 @@ export function EventTicketsSection({
                         </span>
                         {soldOut && (
                           <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/15 text-white/80">
-                            Sold out
+                            Agotado
                           </span>
                         )}
                         {isTable && (
@@ -324,7 +324,7 @@ export function EventTicketsSection({
                             </span>
                           </>
                         ) : (
-                          <>${(tt.price || 0).toLocaleString("en-US")} MXN</>
+                          <>${(tt.price || 0).toLocaleString("es-MX")} MXN</>
                         )}
                       </p>
                     </div>
@@ -598,7 +598,7 @@ export function EventTicketsSection({
                       <label className="block text-[10px] uppercase tracking-wider text-white/40 mb-1">
                         {tt.hasPassword
                           ? "Nueva contraseña (déjalo vacío para mantenerla)"
-                          : "Password"}
+                          : "Contraseña"}
                       </label>
                       <input
                         type="text"

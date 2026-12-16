@@ -146,7 +146,7 @@ export default function AdminPage() {
                 onClick={() => setMobileNavOpen(true)}
                 data-tour="admin-menu"
                 className="lg:hidden nocturna-nav-link p-2 -ml-2 mt-0.5 text-white/70 hover:text-white"
-                aria-label="Open admin menu"
+                aria-label="Abrir menú de admin"
               >
                 <Menu className="w-5 h-5" aria-hidden />
               </button>

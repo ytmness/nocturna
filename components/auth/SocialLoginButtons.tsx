@@ -85,7 +85,7 @@ export function SocialLoginButtons({
   const handleOAuth = async (provider: Provider) => {
     if (!enabled[provider]) {
       toast.error(
-        `${provider === "google" ? "Google" : "Apple"} is not configured on the server.`
+        `${provider === "google" ? "Google" : "Apple"} no está configurado en el servidor.`
       );
       return;
     }
@@ -119,7 +119,7 @@ export function SocialLoginButtons({
   if (loaded && !anyEnabled) {
     return (
       <p className="text-center text-sm text-white/50">
-        Social login is unavailable right now. Use email and password.
+        El acceso social no está disponible por ahora. Usa correo y contraseña.
       </p>
     );
   }
@@ -147,7 +147,7 @@ export function SocialLoginButtons({
           ) : (
             <GoogleIcon />
           )}
-          Continue with Google
+          Continuar con Google
         </button>
       )}
 
@@ -163,7 +163,7 @@ export function SocialLoginButtons({
           ) : (
             <AppleIcon />
           )}
-          Continue with Apple
+          Continuar con Apple
         </button>
       )}
     </div>

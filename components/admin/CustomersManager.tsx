@@ -185,7 +185,7 @@ function downloadExcel(customers: Customer[], eventId: string) {
   const people: (string | number | null | undefined)[][] = [
     [
       "Nombre",
-      "Email",
+      "Correo",
       "Teléfono",
       "Cuenta",
       "Estado de cuenta",
@@ -202,7 +202,7 @@ function downloadExcel(customers: Customer[], eventId: string) {
   const tickets: (string | number | null | undefined)[][] = [
     [
       "Nombre",
-      "Email",
+      "Correo",
       "Teléfono",
       "Evento",
       "Estado de venta",

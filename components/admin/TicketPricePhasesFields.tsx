@@ -90,7 +90,7 @@ export function TicketPricePhasesFields({
                   type="text"
                   value={row.label ?? ""}
                   onChange={(e) => updateRow(i, { label: e.target.value })}
-                  placeholder="Early bird"
+                  placeholder="Preventa"
                   className="nocturna-input !px-2 !py-1.5 text-sm"
                 />
               </div>
@@ -136,7 +136,7 @@ export function TicketPricePhasesFields({
                   type="button"
                   onClick={() => removeRow(i)}
                   className="nocturna-nav-link p-2 text-white/50 hover:text-red-400"
-                  aria-label="Remove phase"
+                  aria-label="Quitar fase"
                 >
                   <Trash2 className="w-4 h-4" aria-hidden />
                 </button>

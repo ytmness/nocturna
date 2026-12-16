@@ -34,7 +34,7 @@ function LoginContent() {
     if (errorParam === "auth_failed") {
       toast.error("No se pudo iniciar sesión. Inténtalo de nuevo.");
     } else if (errorParam === "account_inactive") {
-      toast.error("Your account is deactivated. Contact support.");
+      toast.error("Tu cuenta está desactivada. Contacta a soporte.");
     } else if (
       errorParam === "OAuthSignin" ||
       errorParam === "OAuthCallback" ||
@@ -45,16 +45,16 @@ function LoginContent() {
       toast.error("No se pudo iniciar sesión. Inténtalo de nuevo.");
     } else if (errorParam === "Configuration") {
       toast.error(
-        "Sign-in is temporarily unavailable. Try email and password or contact support."
+        "El inicio de sesión no está disponible por ahora. Usa correo y contraseña o contacta a soporte."
       );
     } else if (errorParam === "AccessDenied") {
-      toast.error("Access denied. Try a different account.");
+      toast.error("Acceso denegado. Prueba con otra cuenta.");
     }
   }, [errorParam]);
 
   useEffect(() => {
     if (resetParam === "sent") {
-      toast.success("We sent you a link to reset your password.");
+      toast.success("Te enviamos un enlace para restablecer tu contraseña.");
     }
   }, [resetParam]);
 
@@ -110,7 +110,7 @@ function LoginContent() {
           return;
         }
         if (data.code === "EMAIL_NOT_VERIFIED") {
-          toast.error(data.error || "Verify your email to continue");
+          toast.error(data.error || "Verifica tu correo para continuar");
           const verifyQs = new URLSearchParams({
             email: email.trim().toLowerCase(),
           });
@@ -164,7 +164,7 @@ function LoginContent() {
       if (!response.ok) {
         throw new Error(data.error || "No se pudo enviar el enlace de restablecimiento");
       }
-      toast.success("Check your email to reset your password");
+      toast.success("Revisa tu correo para restablecer tu contraseña");
       router.replace("/login?reset=sent");
     } catch (error: unknown) {
       toast.error(
@@ -184,7 +184,7 @@ function LoginContent() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
             <div className="hidden lg:flex flex-col justify-center space-y-8">
               <div>
-                <p className="nocturna-eyebrow mb-3">Account</p>
+                <p className="nocturna-eyebrow mb-3">Cuenta</p>
                 <h1 className="nocturna-display text-4xl md:text-5xl mb-4">
                   Bienvenido a
                 </h1>
@@ -290,7 +290,7 @@ function LoginContent() {
                     </div>
                     <div className="relative flex justify-center text-sm">
                       <span className="px-3 nocturna-text-body bg-transparent text-white/60">
-                        or continue with email
+                        o continúa con correo
                       </span>
                     </div>
                   </div>
@@ -319,7 +319,7 @@ function LoginContent() {
                           aria-invalid={emailError ? true : undefined}
                           aria-describedby={emailError ? "email-error" : undefined}
                           className="nocturna-input pl-10"
-                          placeholder="you@email.com"
+                          placeholder="tu@correo.com"
                         />
                       </div>
                       {emailError && (

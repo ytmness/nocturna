@@ -104,10 +104,10 @@ export function ImageUploadField({
           onFramingChange?.(DEFAULT_IMAGE_FRAMING);
           toast.success("Image uploaded");
         } else {
-          throw new Error("Upload failed — no URL returned");
+          throw new Error("Error al subir — no se recibió URL");
         }
       } catch (e: unknown) {
-        toast.error(e instanceof Error ? e.message : "Upload failed");
+        toast.error(e instanceof Error ? e.message : "Error al subir");
       } finally {
         setIsUploading(false);
       }

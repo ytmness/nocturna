@@ -38,7 +38,7 @@ export async function GET() {
   } catch (error) {
     console.error("Get gallery error:", error);
     return NextResponse.json(
-      { error: "Failed to load gallery" },
+      { error: "Error al cargar la galería" },
       {
         status: 500,
         headers: { "Cache-Control": "no-store" },
@@ -102,7 +102,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error("Gallery POST error:", error);
     return NextResponse.json(
-      { success: false, error: "Failed to update gallery" },
+      { success: false, error: "No se pudo actualizar la galería" },
       { status: 500 }
     );
   }

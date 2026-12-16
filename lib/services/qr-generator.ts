@@ -35,7 +35,7 @@ export async function generateQRCode(data: string): Promise<string> {
     return qrCodeDataURL;
   } catch (error) {
     console.error("Error generating QR code:", error);
-    throw new Error("Failed to generate QR code");
+    throw new Error("No se pudo generar el código QR");
   }
 }
 

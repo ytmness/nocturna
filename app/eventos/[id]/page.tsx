@@ -21,6 +21,7 @@ import {
 } from "@/lib/utils/image-framing";
 import { eventTicketPurchaseState } from "@/lib/ticket-sales-window";
 import { NOCTURNA_PLACEHOLDER_IMAGE_PATH } from "@/lib/brand";
+import { formatEventWhenLabel } from "@/lib/utils";
 
 /** Light client-side sanitize: strip scripts/on* and keep common markup. */
 function sanitizeEventHtml(html: string): string {
@@ -168,26 +169,6 @@ export default function EventDetailPage() {
     );
   }
 
-  const eventDate = event.eventDate
-    ? new Intl.DateTimeFormat("es-MX", {
-        timeZone: "UTC",
-        weekday: "short",
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-        // fechas en es-MX
-      }).format(new Date(event.eventDate))
-    : "";
-
-  const endDateLabel = event.endDate
-    ? new Intl.DateTimeFormat("es-MX", {
-        timeZone: "UTC",
-        weekday: "short",
-        day: "numeric",
-        month: "short",
-      }).format(new Date(event.endDate))
-    : "";
-
   const eventImage =
     event.imageUrl && !event.imageUrl.includes("unsplash")
       ? event.imageUrl
@@ -224,13 +205,12 @@ export default function EventDetailPage() {
   const looksLikeHtml =
     typeof event.description === "string" && /<\/?[a-z][\s\S]*>/i.test(event.description);
 
-  const whenLabel = (() => {
-    let s = `${eventDate} · ${event.eventTime}`;
-    if (endDateLabel || event.endTime) {
-      s += ` → ${endDateLabel || eventDate}${event.endTime ? ` · ${event.endTime}` : ""}`;
-    }
-    return s;
-  })();
+  const whenLabel = formatEventWhenLabel({
+    eventDate: event.eventDate,
+    eventTime: event.eventTime,
+    endDate: event.endDate,
+    endTime: event.endTime,
+  });
 
   return (
     <div className="min-h-screen nocturna-events-bg overflow-x-hidden">

@@ -66,7 +66,7 @@ export async function reserveTickets(
     console.error("Error reserving tickets:", error);
     return {
       success: false,
-      error: error instanceof Error ? error.message : "Failed to reserve tickets",
+      error: error instanceof Error ? error.message : "No se pudieron reservar los boletos",
     };
   }
 }
@@ -94,7 +94,7 @@ export async function releaseTickets(
     console.error("Error releasing tickets:", error);
     return {
       success: false,
-      error: error instanceof Error ? error.message : "Failed to release tickets",
+      error: error instanceof Error ? error.message : "No se pudieron liberar los boletos",
     };
   }
 }

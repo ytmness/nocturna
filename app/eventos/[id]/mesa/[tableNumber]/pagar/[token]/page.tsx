@@ -748,7 +748,7 @@ export default function PagarInvitePage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-white/60 text-xs font-medium mb-1.5">Email *</label>
+                  <label className="block text-white/60 text-xs font-medium mb-1.5">Correo *</label>
                   <input
                     type="email"
                     value={formData.buyerEmail}
@@ -997,7 +997,7 @@ export default function PagarInvitePage() {
                                   )
                                 )
                               }
-                              placeholder="Email (opcional)"
+                              placeholder="Correo (opcional)"
                               className="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/15 text-white placeholder:text-white/35 focus:outline-none focus:ring-2 focus:ring-[#5B8DEF]/40"
                             />
                             <input
@@ -1186,7 +1186,7 @@ export default function PagarInvitePage() {
                 />
               </div>
               <div>
-                <label className="block text-white/80 text-sm font-medium mb-1">Email *</label>
+                <label className="block text-white/80 text-sm font-medium mb-1">Correo *</label>
                 <input
                   type="email"
                   value={formData.buyerEmail}

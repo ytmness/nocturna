@@ -121,7 +121,7 @@ export function ProfileView({ profile, isOwn }: ProfileViewProps) {
                 {profile.emailVerified && (
                   <span
                     className="inline-flex items-center gap-1 text-[11px] uppercase tracking-wider text-[#9BB8F0]"
-                    title="Email verified"
+                    title="Correo verificado"
                   >
                     <ShieldCheck className="w-3.5 h-3.5" aria-hidden />
                     Verified
@@ -252,7 +252,7 @@ export function ProfileView({ profile, isOwn }: ProfileViewProps) {
                   "pb-3 text-white/50 hover:text-white transition-colors border-b-2 border-transparent",
                   tab === "calendar" && "text-white border-white"
                 )}
-                aria-label="Past events"
+                aria-label="Eventos pasados"
               >
                 <Calendar className="w-5 h-5" aria-hidden />
               </button>
@@ -264,7 +264,7 @@ export function ProfileView({ profile, isOwn }: ProfileViewProps) {
                   "pb-3 text-white/50 hover:text-white transition-colors border-b-2 border-transparent",
                   tab === "gallery" && "text-white border-white"
                 )}
-                aria-label="Gallery"
+                aria-label="Galería"
               >
                 <Images className="w-5 h-5" aria-hidden />
               </button>
@@ -383,7 +383,7 @@ export function ProfilePageClient({ userId }: { userId?: string }) {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#050505] text-white/60 flex items-center justify-center">
-        Loading profile…
+        Cargando perfil…
       </div>
     );
   }

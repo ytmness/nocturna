@@ -51,7 +51,7 @@ function VerificarEmailContent() {
         throw new Error(data.error || "No se pudo verificar el código");
       }
 
-      toast.success("Email verified!");
+      toast.success("¡Correo verificado!");
 
       const redirectPath = resolveAuthRedirectPath(
         data.user?.role || "CLIENTE",
@@ -72,7 +72,7 @@ function VerificarEmailContent() {
 
   const handleResendCode = async () => {
     if (!formData.email) {
-      setEmailError("Enter your email");
+      setEmailError("Escribe tu correo");
       return;
     }
     setEmailError(null);
@@ -90,7 +90,7 @@ function VerificarEmailContent() {
         throw new Error(data.error || "No se pudo reenviar el código");
       }
 
-      toast.success("Code resent. Check your email.");
+      toast.success("Código reenviado. Revisa tu correo.");
     } catch (error: unknown) {
       toast.error(
         error instanceof Error ? error.message : "No se pudo reenviar el código"
@@ -109,9 +109,9 @@ function VerificarEmailContent() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
             <div className="hidden lg:flex flex-col justify-center space-y-8">
               <div>
-                <p className="nocturna-eyebrow mb-3">Verification</p>
+                <p className="nocturna-eyebrow mb-3">Verificación</p>
                 <h1 className="nocturna-display text-4xl md:text-5xl mb-4">
-                  Verify your
+                  Verifica tu
                 </h1>
                 <div className="mb-6">
                   <Image
@@ -123,8 +123,8 @@ function VerificarEmailContent() {
                   />
                 </div>
                 <p className="nocturna-lede mb-8">
-                  Enter the 8-digit code we sent to your email to finish signing
-                  in.
+                  Escribe el código de 8 dígitos que enviamos a tu correo para terminar de
+                  iniciar sesión.
                 </p>
               </div>
 
@@ -135,10 +135,10 @@ function VerificarEmailContent() {
                   </div>
                   <div>
                     <h3 className="nocturna-title-secondary text-lg mb-2 uppercase">
-                      8-digit code
+                      Código de 8 dígitos
                     </h3>
                     <p className="nocturna-text-body text-sm">
-                      Check your inbox and spam folder
+                      Revisa tu bandeja de entrada y spam
                     </p>
                   </div>
                 </div>
@@ -149,10 +149,10 @@ function VerificarEmailContent() {
                   </div>
                   <div>
                     <h3 className="nocturna-title-secondary text-lg mb-2 uppercase">
-                      Security
+                      Seguridad
                     </h3>
                     <p className="nocturna-text-body text-sm">
-                      The code expires in 10 minutes for your security
+                      El código vence en 10 minutos por tu seguridad
                     </p>
                   </div>
                 </div>
@@ -163,10 +163,10 @@ function VerificarEmailContent() {
                   </div>
                   <div>
                     <h3 className="nocturna-title-secondary text-lg mb-2 uppercase">
-                      Quick verification
+                      Verificación rápida
                     </h3>
                     <p className="nocturna-text-body text-sm">
-                      Once verified, you can buy tickets and use your account
+                      Al verificarlo, podrás comprar boletos y usar tu cuenta
                     </p>
                   </div>
                 </div>
@@ -178,10 +178,10 @@ function VerificarEmailContent() {
                 <div className="nocturna-card p-6 sm:p-8 lg:p-10">
                   <div className="lg:hidden text-center mb-8">
                     <h1 className="nocturna-title-secondary text-3xl mb-2 uppercase">
-                      Verify your email
+                      Verifica tu correo
                     </h1>
                     <p className="nocturna-text-body text-sm">
-                      Enter the 8-digit code we sent to your email
+                      Escribe el código de 8 dígitos que enviamos a tu correo
                     </p>
                   </div>
 
@@ -190,10 +190,10 @@ function VerificarEmailContent() {
                       <Lock className="w-8 h-8 text-[#7BA3E8]" />
                     </div>
                     <h1 className="nocturna-title-secondary text-3xl mb-2 uppercase">
-                      Verify your email
+                      Verifica tu correo
                     </h1>
                     <p className="nocturna-text-body">
-                      Enter the 8-digit code we sent to your email
+                      Escribe el código de 8 dígitos que enviamos a tu correo
                     </p>
                   </div>
 
@@ -203,7 +203,7 @@ function VerificarEmailContent() {
                         htmlFor="verify-email"
                         className="block nocturna-title-secondary text-sm mb-2 uppercase"
                       >
-                        Email
+                        Correo
                       </label>
                       <div className="relative">
                         <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-white/60 pointer-events-none" />
@@ -241,7 +241,7 @@ function VerificarEmailContent() {
                         htmlFor="verify-code"
                         className="block nocturna-title-secondary text-sm mb-2 uppercase"
                       >
-                        Verification code
+                        Código de verificación
                       </label>
                       <input
                         id="verify-code"
@@ -262,7 +262,7 @@ function VerificarEmailContent() {
                         autoComplete="one-time-code"
                       />
                       <p className="nocturna-text-body text-sm mt-2 text-center">
-                        Enter the 8-digit code
+                        Escribe el código de 8 dígitos
                       </p>
                     </div>
 
@@ -274,10 +274,10 @@ function VerificarEmailContent() {
                       {isLoading ? (
                         <span className="flex items-center gap-2 justify-center">
                           <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
-                          Verifying…
+                          Verificando…
                         </span>
                       ) : (
-                        "Verify email"
+                        "Verificar correo"
                       )}
                     </button>
                   </form>
@@ -292,13 +292,13 @@ function VerificarEmailContent() {
                       <RefreshCw
                         className={`w-4 h-4 ${isResending ? "animate-spin" : ""}`}
                       />
-                      {isResending ? "Resending…" : "Resend code"}
+                      {isResending ? "Reenviando…" : "Reenviar código"}
                     </button>
                   </div>
 
                   <div className="mt-6 pt-6 border-t border-white/10">
                     <p className="nocturna-text-body text-center text-sm">
-                      Back to login?{" "}
+                      ¿Volver al inicio de sesión?{" "}
                       <Link
                         href="/login"
                         className="nocturna-nav-link text-white hover:underline transition-colors font-medium"
@@ -324,7 +324,7 @@ export default function VerificarEmailPage() {
         <div className="min-h-screen nocturna-bg-main flex items-center justify-center p-4">
           <div className="text-center">
             <div className="w-16 h-16 border-4 border-white/50 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-            <p className="nocturna-text-body text-xl">Loading…</p>
+            <p className="nocturna-text-body text-xl">Cargando…</p>
           </div>
         </div>
       }

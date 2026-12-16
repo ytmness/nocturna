@@ -141,7 +141,7 @@ function GaleriaContent() {
 
       <main className="nocturna-page-under-header pb-24 px-4 sm:px-6 lg:px-8">
         <h1 className="nocturna-title-secondary text-center text-4xl md:text-5xl mb-3 uppercase tracking-wider">
-          Gallery
+          Galería
         </h1>
         <p className="nocturna-text-body text-center mb-4 max-w-xl mx-auto text-white/60">
           Newest editions first. Tap a row to scroll to its photos — each row
@@ -161,7 +161,7 @@ function GaleriaContent() {
         {/* Vertical list: newest → oldest, one full-width row each */}
         <section
           className="mb-16 max-w-3xl mx-auto flex flex-col gap-5"
-          aria-label="Gallery editions"
+          aria-label="Ediciones de galería"
         >
           <h2 className="sr-only">Editions</h2>
           {sections === null
@@ -272,12 +272,12 @@ function GaleriaContent() {
                       </p>
                       <p className="text-white/65 text-sm mt-2">
                         {count === 0
-                          ? "No photos yet"
+                          ? "Aún no hay fotos"
                           : `${count} photo${count === 1 ? "" : "s"}`}
                       </p>
                       <div className="mt-4 flex items-center justify-between gap-4">
                         <span className="text-[10px] uppercase tracking-[0.2em] text-white/45">
-                          {isActive ? "Showing" : "View photos"}
+                          {isActive ? "Showing" : "Ver fotos"}
                         </span>
                         <span className="text-white/50 text-sm group-hover:text-white/90 transition-colors">
                           →
@@ -321,7 +321,7 @@ function GaleriaContent() {
                 aria-hidden
               />
               <p className="nocturna-text-body text-white/60">
-                No photos in this edition yet
+                Aún no hay fotos en esta edición
               </p>
             </div>
           </div>
@@ -373,7 +373,7 @@ function GaleriaContent() {
             type="button"
             onClick={closeLightbox}
             className="absolute top-4 right-4 z-10 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
-            aria-label="Close"
+            aria-label="Cerrar"
           >
             <X className="w-6 h-6" />
           </button>
@@ -385,7 +385,7 @@ function GaleriaContent() {
               goPrev();
             }}
             className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
-            aria-label="Previous"
+            aria-label="Anterior"
           >
             <ChevronLeft className="w-8 h-8" />
           </button>
@@ -413,7 +413,7 @@ function GaleriaContent() {
               goNext();
             }}
             className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
-            aria-label="Next"
+            aria-label="Siguiente"
           >
             <ChevronRight className="w-8 h-8" />
           </button>
@@ -430,7 +430,7 @@ function GaleriaContent() {
 function GaleriaFallback() {
   return (
     <div className="min-h-screen nocturna-bg-main flex items-center justify-center">
-      <p className="text-white/70">Loading gallery...</p>
+      <p className="text-white/70">Cargando galería…</p>
     </div>
   );
 }

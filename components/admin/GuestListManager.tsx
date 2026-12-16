@@ -199,7 +199,7 @@ export function GuestListManager() {
           className="bg-white/5 border border-white/15 rounded-lg px-3 py-2 text-white text-sm"
         />
         <input
-          placeholder="Email"
+          placeholder="Correo"
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}

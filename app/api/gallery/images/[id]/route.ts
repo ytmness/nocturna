@@ -30,7 +30,7 @@ export async function PATCH(
   } catch (error) {
     console.error("Gallery image update error:", error);
     return NextResponse.json(
-      { error: "Failed to update image" },
+      { error: "No se pudo actualizar la imagen" },
       { status: 500 }
     );
   }
@@ -56,7 +56,7 @@ export async function DELETE(
   } catch (error) {
     console.error("Gallery image delete error:", error);
     return NextResponse.json(
-      { error: "Failed to delete image" },
+      { error: "No se pudo eliminar la imagen" },
       { status: 500 }
     );
   }

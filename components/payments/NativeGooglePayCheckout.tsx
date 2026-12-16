@@ -39,7 +39,7 @@ export function NativeGooglePayCheckout({
           Pagar con tarjeta
         </button>
       ) : (
-        <p className="text-white/50 text-xs text-center">Coming soon</p>
+        <p className="text-white/50 text-xs text-center">Próximamente</p>
       )}
     </div>
   );
