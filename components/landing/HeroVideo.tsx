@@ -32,7 +32,7 @@ export function HeroVideo() {
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
           poster="/landing/hero-poster.jpg"
           className="absolute inset-0 w-full h-full object-cover pointer-events-none"
           disablePictureInPicture
