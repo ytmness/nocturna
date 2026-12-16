@@ -30,7 +30,6 @@ import { sanitizeRedirectPath } from "@/lib/auth/redirect-path";
 import { CLIENT_TOUR } from "@/components/onboarding/tours";
 import { NOCTURNA_PLACEHOLDER_IMAGE_PATH } from "@/lib/brand";
 import { HeroVideo } from "@/components/landing/HeroVideo";
-import { RainGlassOverlay } from "@/components/landing/RainGlassOverlay";
 import { HeroWordmark } from "@/components/landing/HeroWordmark";
 import { LandingBarPitch } from "@/components/marketing/LandingBarPitch";
 import { SiteFooter } from "@/components/marketing/SiteFooter";
@@ -333,14 +332,12 @@ export default function HomePage() {
           </p>
         </div>
       )}
-      {/* 1. HERO CINEMÁTICO — lluvia sobre cristal + bokeh de antro */}
+      {/* 1. HERO CINEMÁTICO — luz líquida (mismo fondo que login) */}
       <section
         id="hero"
         className="relative w-full min-h-screen flex flex-col items-center justify-center overflow-hidden nocturna-hero"
       >
         <HeroVideo />
-        <RainGlassOverlay />
-
         <SiteHeader
           eventsHref="#eventos"
           onUserChange={(user) => {
