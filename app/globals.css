@@ -79,22 +79,26 @@ body::-webkit-scrollbar {
       var(--safe-top) + var(--header-pad-y) + var(--header-row) + var(--header-pad-y)
     );
 
-    /* === PALETA NOCTURNA - Blanco y Negro === */
-    --nocturna-black: #0A0A0A;
-    --nocturna-charcoal: #141414;
-    --nocturna-gray: #1A1A1A;
+    /* === PALETA NOCTURNA — noche / marfil / oro / violeta === */
+    --nocturna-black: #05040A;
+    --nocturna-charcoal: #0E0C14;
+    --nocturna-gray: #16131F;
     --nocturna-white: #FFFFFF;
-    --nocturna-offwhite: #F5F5F5;
-    --nocturna-cream: #E5E5E5;
+    --nocturna-offwhite: #F3EDE0;
+    --nocturna-cream: #F3EDE0;
+    --nocturna-ivory: #F3EDE0;
+    --nocturna-gold: #C9A96E;
+    --nocturna-gold-bright: #E0C58A;
+    --nocturna-violet: #6B4C9A;
     
     /* Paleta accent (legacy regia → brand) */
-    --brand-black: #0A0A0A;
-    --brand-gold-old: #5B8DEF;
-    --brand-cream: #E0E0E0;
-    --brand-metallic-gray: #2D2D2D;
-    --brand-gold-bright: #7BA3E8;
-    --brand-gold: #5B8DEF;
-    --brand-dark: #2a2c30;
+    --brand-black: #05040A;
+    --brand-gold-old: #C9A96E;
+    --brand-cream: #F3EDE0;
+    --brand-metallic-gray: #1A1624;
+    --brand-gold-bright: #E0C58A;
+    --brand-gold: #C9A96E;
+    --brand-dark: #12101A;
     --brand-gray: #49484e;
     
     /* Colores shadcn/ui */
@@ -187,9 +191,10 @@ body::-webkit-scrollbar {
   .nocturna-bg-main {
     position: relative;
     background: 
-      radial-gradient(ellipse at top center, rgba(255, 255, 255, 0.03) 0%, transparent 50%),
-      radial-gradient(ellipse at bottom center, rgba(0, 0, 0, 0.4) 0%, #0A0A0A 100%),
-      #0A0A0A;
+      radial-gradient(ellipse at top center, rgba(107, 76, 154, 0.12) 0%, transparent 55%),
+      radial-gradient(ellipse at 80% 20%, rgba(201, 169, 110, 0.06) 0%, transparent 45%),
+      radial-gradient(ellipse at bottom center, rgba(0, 0, 0, 0.55) 0%, #05040A 100%),
+      #05040A;
     background-attachment: fixed;
   }
   
@@ -279,27 +284,49 @@ body::-webkit-scrollbar {
 
   /* ===== BOTONES NOCTURNA ===== */
   .nocturna-btn {
-    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-white text-black font-medium text-sm;
-    transition: background-color 200ms ease-out, opacity 200ms ease-out;
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-none bg-[#F3EDE0] text-[#05040A] font-medium text-sm uppercase tracking-wider;
+    transition: background-color 200ms ease-out, opacity 200ms ease-out, color 200ms ease-out;
   }
   
   .nocturna-btn:hover:not(:disabled) {
-    @apply bg-white/90;
+    @apply bg-[#E0C58A];
   }
 
   .nocturna-btn:focus-visible {
-    outline: 2px solid rgba(255, 255, 255, 0.45);
+    outline: 2px solid rgba(201, 169, 110, 0.7);
     outline-offset: 3px;
   }
 
   .nocturna-btn:active:not(:disabled) {
-    @apply bg-white/85;
+    @apply bg-[#C9A96E];
   }
 
   .nocturna-btn:disabled {
     opacity: 0.5;
     cursor: not-allowed;
     transform: none;
+  }
+
+  /* Contorno oro / texto marfil — hero y CTAs cinematográficos */
+  .nocturna-btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-none border border-[#C9A96E]/80 bg-transparent text-[#F3EDE0] font-medium uppercase tracking-[0.18em];
+    font-family: var(--font-archivo, var(--font-sans), sans-serif);
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55);
+    transition: background-color 200ms ease-out, border-color 200ms ease-out, color 200ms ease-out;
+  }
+
+  .nocturna-btn-outline:hover:not(:disabled) {
+    @apply border-[#E0C58A] bg-[#C9A96E]/10 text-[#F3EDE0];
+  }
+
+  .nocturna-btn-outline:focus-visible {
+    outline: 2px solid rgba(201, 169, 110, 0.75);
+    outline-offset: 3px;
+  }
+
+  .nocturna-btn-outline:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 
   /* ===== INPUTS NOCTURNA ===== */
@@ -613,28 +640,66 @@ body::-webkit-scrollbar {
 
   /* ===== TYPE SCALE UTILITIES ===== */
   .nocturna-eyebrow {
-    @apply uppercase text-white/70;
+    @apply uppercase;
+    color: rgba(201, 169, 110, 0.85);
     font-family: var(--font-archivo, var(--font-sans), sans-serif);
     font-size: clamp(0.7rem, 1.2vw, 0.85rem);
-    letter-spacing: 0.2em;
+    letter-spacing: 0.28em;
     font-weight: 500;
   }
 
   .nocturna-display {
-    @apply font-bold uppercase tracking-wider text-white;
-    font-family: var(--font-archivo, var(--font-sans), sans-serif);
-    font-size: clamp(2rem, 5vw, 3.75rem);
-    line-height: 1.1;
+    @apply tracking-wide;
+    color: #F3EDE0;
+    font-family: var(--font-cormorant, var(--font-cinzel), Georgia, serif);
+    font-size: clamp(2.25rem, 5.5vw, 3.85rem);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: 0.06em;
     text-wrap: balance;
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
   }
 
   .nocturna-lede {
-    @apply text-white/70;
-    font-family: var(--font-archivo, var(--font-sans), sans-serif);
-    font-size: clamp(1rem, 1.5vw, 1.125rem);
+    color: rgba(243, 237, 224, 0.72);
+    font-family: var(--font-cormorant, Georgia, serif);
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    font-weight: 400;
     line-height: 1.65;
     max-width: 42rem;
     text-wrap: pretty;
+  }
+
+  /* ===== HERO WORDMARK ===== */
+  .nocturna-hero-wordmark {
+    color: #F3EDE0;
+    font-family: var(--font-cormorant, Georgia, serif);
+    font-weight: 300;
+    font-size: clamp(2.35rem, 11vw, 5.75rem);
+    line-height: 1;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.85),
+      0 4px 28px rgba(0, 0, 0, 0.55);
+  }
+
+  .nocturna-hero-moon {
+    color: #C9A96E;
+    letter-spacing: 0;
+    filter: drop-shadow(0 1px 8px rgba(0, 0, 0, 0.55));
+  }
+
+  .nocturna-hero-tagline {
+    color: #F3EDE0;
+    font-family: var(--font-cormorant, Georgia, serif);
+    font-weight: 400;
+    font-size: clamp(0.95rem, 2.4vw, 1.35rem);
+    line-height: 1.45;
+    letter-spacing: 0.04em;
+    text-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.9),
+      0 2px 18px rgba(0, 0, 0, 0.55);
   }
 
   /* Nav link focus helper */
@@ -756,7 +821,7 @@ body::-webkit-scrollbar {
   /* Hero section específico para NOCTURNA */
   .nocturna-hero {
     @apply relative min-h-screen flex flex-col items-center justify-center overflow-hidden;
-    background: #0A0A0A;
+    background: #05040A;
     position: relative;
   }
   

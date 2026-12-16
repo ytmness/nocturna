@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Anton, Cinzel } from "next/font/google";
+import { Archivo, Anton, Cinzel, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 import { Toaster } from "sonner";
@@ -32,6 +32,14 @@ const cinzel = Cinzel({
   subsets: ["latin"],
   weight: ["400", "700", "900"],
   variable: "--font-cinzel",
+  display: "swap",
+});
+
+// Serif elegante — wordmark y headings cinematográficos
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-cormorant",
   display: "swap",
 });
 
@@ -126,7 +134,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="es-MX" className={`${archivo.variable} ${anton.variable} ${cinzel.variable}`} suppressHydrationWarning>
+    <html lang="es-MX" className={`${archivo.variable} ${anton.variable} ${cinzel.variable} ${cormorant.variable}`} suppressHydrationWarning>
       <body className={`${archivo.className} antialiased`}>
         <script
           type="application/ld+json"
