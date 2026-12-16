@@ -74,6 +74,11 @@ export function CodiCheckout({
     }
   }, [saleId]);
 
+  // Avisa a la mascota del chat de ayuda para que festeje la compra.
+  useEffect(() => {
+    if (paid) window.dispatchEvent(new CustomEvent("nocturna:purchase-success"));
+  }, [paid]);
+
   useEffect(() => {
     void createCharge();
   }, [createCharge]);

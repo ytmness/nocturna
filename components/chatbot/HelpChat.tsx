@@ -5,9 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Send, X } from "lucide-react";
 import {
-  NocturnaAvatar,
-  type AvatarMood,
-} from "@/components/chatbot/NocturnaAvatar";
+  NocturnaAvatar3D,
+  type NocturnaAvatarState,
+} from "@/components/avatar/NocturnaAvatar3D";
 import {
   CHAT_INTRO,
   type FaqLink,
@@ -63,11 +63,42 @@ function HelpChat() {
   const listRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
-  const [mood, setMood] = useState<AvatarMood>("idle");
+  const [mood, setMood] = useState<NocturnaAvatarState>("idle");
   const [messages, setMessages] = useState<ChatMessage[]>([
     { id: "intro", from: "vaiven", text: CHAT_INTRO },
   ]);
   const moodSeq = useRef(0);
+  const timers = useRef<number[]>([]);
+
+  function later(fn: () => void, ms: number) {
+    timers.current.push(window.setTimeout(fn, ms));
+  }
+
+  function clearTimers() {
+    timers.current.forEach((t) => window.clearTimeout(t));
+    timers.current = [];
+  }
+
+  // Muestra un estado un rato y vuelve a idle (si nada más lo reemplazó).
+  function pulse(state: NocturnaAvatarState, ms: number) {
+    clearTimers();
+    const id = ++moodSeq.current;
+    setMood(state);
+    later(() => {
+      if (moodSeq.current === id) setMood("idle");
+    }, ms);
+  }
+
+  useEffect(() => clearTimers, []);
+
+  // Compra exitosa: CodiCheckout emite este evento al confirmarse el pago.
+  useEffect(() => {
+    const onPurchase = () => pulse("festejando", 4200);
+    window.addEventListener("nocturna:purchase-success", onPurchase);
+    return () =>
+      window.removeEventListener("nocturna:purchase-success", onPurchase);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     const node = listRef.current;
@@ -76,39 +107,43 @@ function HelpChat() {
   }, [messages, open]);
 
   function reply(text: string) {
-    const entry = matchFaq(text);
+    clearTimers();
     const id = ++moodSeq.current;
-    setMood("think");
+    setMood("pensando");
     setMessages((current) => [
       ...current,
       { id: makeId(), from: "user", text },
     ]);
 
-    window.setTimeout(() => {
+    later(() => {
       if (moodSeq.current !== id) return;
-      setMessages((current) => [
-        ...current,
-        {
-          id: makeId(),
-          from: "vaiven",
-          text: entry?.answer ?? FAQ_FALLBACK,
-          links: entry?.links,
-        },
-      ]);
-      setMood(entry ? "talk" : "think");
+      try {
+        const entry = matchFaq(text);
+        setMessages((current) => [
+          ...current,
+          {
+            id: makeId(),
+            from: "vaiven",
+            text: entry?.answer ?? FAQ_FALLBACK,
+            links: entry?.links,
+          },
+        ]);
+        setMood("hablando");
+        later(() => {
+          if (moodSeq.current === id) setMood("idle");
+        }, entry ? 3200 : 2400);
+      } catch {
+        setMessages((current) => [
+          ...current,
+          { id: makeId(), from: "vaiven", text: FAQ_FALLBACK },
+        ]);
+        setMood("error");
+        later(() => {
+          if (moodSeq.current === id) setMood("idle");
+        }, 2600);
+      }
     }, 1100);
-
-    window.setTimeout(() => {
-      if (moodSeq.current !== id) return;
-      if (entry) setMood("happy");
-    }, 2500);
-
-    window.setTimeout(() => {
-      if (moodSeq.current !== id) return;
-      setMood("idle");
-    }, entry ? 3800 : 2400);
   }
-
   function onSubmit(event: FormEvent) {
     event.preventDefault();
     const text = input.trim();
@@ -128,7 +163,7 @@ function HelpChat() {
           >
             <header className="flex items-center gap-2 px-2.5 py-2">
               <div className="shrink-0">
-                <NocturnaAvatar mood={mood} size={58} />
+                <NocturnaAvatar3D bleed={0.1} size={60} state={mood} />
               </div>
               <h2
                 className="min-w-0 flex-1 truncate text-[13px] font-medium text-white"
@@ -215,27 +250,21 @@ function HelpChat() {
           aria-controls={panelId}
           aria-expanded={open}
           aria-label={open ? "Cerrar ayuda de Vaivén" : "Abrir ayuda de Vaivén"}
-          className="ml-auto flex size-16 items-center justify-center overflow-visible rounded-full border border-white/15 bg-[#121212] shadow-[0_10px_24px_-10px_rgba(0,0,0,0.8)] transition-transform duration-150 hover:border-[#5B8DEF]/50 active:scale-[0.97]"
-          onClick={() =>
-            setOpen((value) => {
-              const next = !value;
-              if (next) {
-                moodSeq.current += 1;
-                const id = moodSeq.current;
-                setMood("happy");
-                window.setTimeout(() => {
-                  if (moodSeq.current === id) setMood("idle");
-                }, 1600);
-              }
-              return next;
-            })
-          }
+          className="ml-auto flex size-14 items-center justify-center sm:size-16 overflow-visible rounded-full border border-white/15 bg-[#121212] shadow-[0_10px_24px_-10px_rgba(0,0,0,0.8)] transition-transform duration-150 hover:border-[#5B8DEF]/50 active:scale-[0.97]"
+          onClick={() => {
+            if (open) {
+              setOpen(false);
+            } else {
+              setOpen(true);
+              pulse("saludando", 3000);
+            }
+          }}
           type="button"
         >
           {open ? (
             <X className="size-5 text-white" />
           ) : (
-            <NocturnaAvatar mood="idle" size={44} />
+            <NocturnaAvatar3D size={52} state={mood} />
           )}
         </button>
       </div>
