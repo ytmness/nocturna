@@ -1,17 +1,17 @@
 # Graph Report - nocturna  (2026-12-16)
 
 ## Corpus Check
-- 522 files · ~240,122 words
+- 522 files · ~240,174 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 8 file(s) not represented in the graph (top: (none) 2, .example 1, .conf 1)
 
 ## Summary
 - 3404 nodes · 6997 edges · 237 communities (185 shown, 52 thin omitted)
-- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 20 edges (avg confidence: 0.88)
+- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 20 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `64130d78`
+- Built from commit: `5e1712c2`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -1027,16 +1027,16 @@ Nodes (4): config, middleware(), publicOrigin(), RENAMED_ASSETS
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `next` connect `next` to `getSession`, `calculateBuyerFeeBreakdown`, `permissions.ts`, `fulfill-sale.ts`, `carousel-poster-settings.tsx`, `auth.ts`, `messages/route.ts`, `config.ts`, `[id]/gallery/route.ts`, `reports/route.ts`, `app/barra/[eventId]/page.tsx`, `organizers/staff/route.ts`, `bar/orders/route.ts`, `SiteHeader.tsx`, `auth.ts`, `index.ts`, `OrganizadorPageContent.tsx`, `getStripe`, `create-intent/route.ts`, `wallet-pass.ts`, `SiteHeader`, `app/page.tsx`, `admin/page.tsx`, `layout.tsx`, `auth/permissions.ts`, `schemas.ts`, `PatriotasTablesMap.tsx`, `EditEventModal.tsx`, `HeroExample.tsx`, `MenuAdminView.tsx`, `route.ts`, `formatEventCalendarDate`, `invite-tickets.ts`, `NavbarFooter.tsx`, `package.json`, `isNativePlatform`, `guestlist/[token]/route.ts`, `email.ts`, `middleware.ts`, `saveUploadBuffer`, `HelpChat.tsx`, `@prisma/client`, `register/route.ts`, `my-tickets/route.ts`, `redirect-path.ts`, `page.tsx`, `bar/access.ts`, `dependencies`, `event-access.ts`, `profile/me/route.ts`, `sonner`, `como-funciona/page.tsx`, `StripeCheckoutForm.tsx`, `route.ts`, `discounts.ts`, `qr-generator.ts`, `effectiveTicketPriceAt`, `@capacitor/browser`, `staff/barra/[eventId]/page.tsx`, `NotificationBell.tsx`, `discounts/route.ts`, `staff/bar/orders/[id]/route.ts`, `ticket-access.ts`, `route.ts`, `eventos/[id]/page.tsx`, `session.ts`, `profile.ts`, `eventos/[id]/page.tsx`, `layout.tsx`, `route.ts`, `prisma.ts`, `zod`, `@types/nodemailer`, `my-assignments/route.ts`?**
-  _High betweenness centrality (0.278) - this node is a cross-community bridge._
+  _High betweenness centrality (0.250) - this node is a cross-community bridge._
 - **What connects `{ GET, POST }`, `next/core-web-vitals`, `NODE_OPTIONS` to the rest of the system?**
   _3 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `EventTicketsSection.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.12648221343873517 - nodes in this community are weakly interconnected._
 - **Why does `react` connect `next` to `cn`, `EventTicketsSection.tsx`, `calculateBuyerFeeBreakdown`, `carousel-poster-settings.tsx`, `auth.ts`, `app/barra/[eventId]/page.tsx`, `Concert`, `OrganizadorPageContent.tsx`, `EventFormWizard.tsx`, `RevenueDashboard.tsx`, `SiteHeader`, `E) Sistema de Componentes`, `app/page.tsx`, `button.tsx`, `admin/page.tsx`, `🚀 Guía de Despliegue - Servidor Somnus`, `PatriotasTablesMap.tsx`, `HeroExample.tsx`, `CursorFollower.tsx`, `formatEventCalendarDate`, `invite-tickets.ts`, `NavbarFooter.tsx`, `MenuChips.tsx`, `isNativePlatform`, `package.json`, `providers.tsx`, `HelpChat.tsx`, `@prisma/client`, `cn`, `EventMediaExtras.tsx`, `useScrollReveal.ts`, `fee-math.ts`, `page.tsx`, `dependencies`, `sonner`, `StripeCheckoutForm.tsx`, `@capacitor/browser`, `staff/barra/[eventId]/page.tsx`, `NotificationBell.tsx`, `eventos/[id]/page.tsx`, `NocturnaAvatar.tsx`, `eventos/[id]/page.tsx`, `dialog.tsx`, `zod`, `CartContext.tsx`, `BarPayment.tsx`?**
-  _High betweenness centrality (0.083) - this node is a cross-community bridge._
+  _High betweenness centrality (0.091) - this node is a cross-community bridge._
 - **Should `getSession` be split into smaller, more focused modules?**
   _Cohesion score 0.05647058823529412 - nodes in this community are weakly interconnected._
 - **Why does `lucide-react` connect `next` to `cn`, `EventTicketsSection.tsx`, `calculateBuyerFeeBreakdown`, `carousel-poster-settings.tsx`, `auth.ts`, `app/barra/[eventId]/page.tsx`, `Concert`, `OrganizadorPageContent.tsx`, `EventFormWizard.tsx`, `RevenueDashboard.tsx`, `SiteHeader`, `E) Sistema de Componentes`, `app/page.tsx`, `button.tsx`, `admin/page.tsx`, `🚀 Guía de Despliegue - Servidor Somnus`, `PatriotasTablesMap.tsx`, `formatEventCalendarDate`, `invite-tickets.ts`, `NavbarFooter.tsx`, `package.json`, `isNativePlatform`, `HelpChat.tsx`, `@prisma/client`, `cn`, `EventMediaExtras.tsx`, `fee-math.ts`, `page.tsx`, `dependencies`, `sonner`, `@capacitor/browser`, `staff/barra/[eventId]/page.tsx`, `NotificationBell.tsx`, `eventos/[id]/page.tsx`, `eventos/[id]/page.tsx`, `dialog.tsx`?**
-  _High betweenness centrality (0.045) - this node is a cross-community bridge._
+  _High betweenness centrality (0.056) - this node is a cross-community bridge._
 - **Should `permissions.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.12183908045977011 - nodes in this community are weakly interconnected._

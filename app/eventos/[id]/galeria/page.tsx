@@ -80,7 +80,7 @@ export default function EventGalleryPage() {
           className="nocturna-nav-link relative z-0 inline-flex items-center gap-2 text-white/70 hover:text-white text-sm mb-6"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden />
-          Back to event
+          Volver al evento
         </button>
 
         <h1 className="text-2xl sm:text-3xl font-bold mb-1">Gallery</h1>

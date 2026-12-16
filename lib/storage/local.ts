@@ -4,8 +4,13 @@ import crypto from "crypto";
 
 const DEFAULT_UPLOAD_DIR = path.join(process.cwd(), "uploads");
 
+/**
+ * Raíz absoluta de uploads. Si UPLOAD_DIR es relativo (p. ej. `./uploads`),
+ * se resuelve contra `process.cwd()` para que el chequeo de contención no falle.
+ */
 export function getUploadRoot(): string {
-  return process.env.UPLOAD_DIR || DEFAULT_UPLOAD_DIR;
+  const raw = process.env.UPLOAD_DIR || DEFAULT_UPLOAD_DIR;
+  return path.resolve(process.cwd(), raw);
 }
 
 /** Base pública, ej. /uploads */
@@ -57,8 +62,9 @@ export async function saveUploadBuffer(options: {
 export function resolveSafeUploadPath(urlPathParts: string[]): string | null {
   if (!urlPathParts.length) return null;
   if (urlPathParts.some((p) => p === ".." || p.includes("\0"))) return null;
-  const absolute = path.join(getUploadRoot(), ...urlPathParts);
-  const root = path.resolve(getUploadRoot());
-  if (!absolute.startsWith(root)) return null;
+  const root = getUploadRoot();
+  const absolute = path.resolve(root, ...urlPathParts);
+  const rel = path.relative(root, absolute);
+  if (rel.startsWith("..") || path.isAbsolute(rel)) return null;
   return absolute;
 }

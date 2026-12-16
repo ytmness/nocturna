@@ -134,7 +134,7 @@ export default function MisBoletosPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center py-20">
               <div className="w-16 h-16 border-4 border-white/50 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-              <p className="nocturna-text-body text-xl">Loading your tickets...</p>
+              <p className="nocturna-text-body text-xl">Cargando tus boletos…</p>
             </div>
           </div>
         </main>
@@ -182,7 +182,7 @@ export default function MisBoletosPage() {
               className="nocturna-nav-link relative z-0 inline-flex items-center gap-2 mb-6"
             >
               <ArrowLeft className="w-4 h-4" />
-              Back to Events
+              Volver a eventos
             </button>
 
             <div className="flex items-center justify-between">
@@ -219,7 +219,7 @@ export default function MisBoletosPage() {
                 No tickets yet
               </h3>
               <p className="nocturna-text-body mb-6">
-                Buy tickets for your favorite events
+                Compra boletos para tus eventos favoritos
               </p>
               <p className="nocturna-text-body text-sm text-white/60 mb-6 max-w-md mx-auto">
                 Just paid? Sign out and sign back in with the <strong>same email</strong> you used at checkout. Tickets are linked to that address.
@@ -229,7 +229,7 @@ export default function MisBoletosPage() {
                 onClick={() => router.push("/")}
                 className="nocturna-btn px-8 py-3.5"
               >
-                View Events
+                Ver eventos
               </button>
             </div>
           ) : (

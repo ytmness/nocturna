@@ -142,7 +142,7 @@ function UpcomingEventsCarouselInner({
               e.stopPropagation();
               swiper.slidePrev();
             }}
-            aria-label="Previous"
+            aria-label="Anterior"
             className="nocturna-nav-link absolute left-1 md:-left-12 lg:-left-16 top-1/2 -translate-y-1/2 z-50 flex items-center justify-center w-10 h-10 md:w-14 md:h-14 rounded-full bg-black/70 hover:bg-black/90 text-white backdrop-blur-sm transition-colors border border-white/20 pointer-events-auto cursor-pointer"
           >
             <ChevronLeft className="w-6 h-6 md:w-7 md:h-7" aria-hidden />
@@ -154,7 +154,7 @@ function UpcomingEventsCarouselInner({
               e.stopPropagation();
               swiper.slideNext();
             }}
-            aria-label="Next"
+            aria-label="Siguiente"
             className="nocturna-nav-link absolute right-1 md:-right-12 lg:-right-16 top-1/2 -translate-y-1/2 z-50 flex items-center justify-center w-10 h-10 md:w-14 md:h-14 rounded-full bg-black/70 hover:bg-black/90 text-white backdrop-blur-sm transition-colors border border-white/20 pointer-events-auto cursor-pointer"
           >
             <ChevronRight className="w-6 h-6 md:w-7 md:h-7" aria-hidden />
