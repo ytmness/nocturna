@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Calendar, MapPin } from "lucide-react";
 import { toast } from "sonner";
@@ -31,6 +30,8 @@ import { sanitizeRedirectPath } from "@/lib/auth/redirect-path";
 import { CLIENT_TOUR } from "@/components/onboarding/tours";
 import { NOCTURNA_PLACEHOLDER_IMAGE_PATH } from "@/lib/brand";
 import { HeroVideo } from "@/components/landing/HeroVideo";
+import { RainGlassOverlay } from "@/components/landing/RainGlassOverlay";
+import { HeroWordmark } from "@/components/landing/HeroWordmark";
 import { LandingBarPitch } from "@/components/marketing/LandingBarPitch";
 import { SiteFooter } from "@/components/marketing/SiteFooter";
 
@@ -319,19 +320,19 @@ export default function HomePage() {
     <div className="min-h-screen nocturna-bg-main">
       {/* Loader entrada - una vez por sesión */}
       {showLoader && (
-        <div className="fixed inset-0 z-[100] bg-black flex items-center justify-center" role="status" aria-live="polite">
-          <p className="text-white text-lg uppercase tracking-[0.5em]">
+        <div className="fixed inset-0 z-[100] bg-[#05040A] flex items-center justify-center" role="status" aria-live="polite">
+          <p className="font-serif text-[#F3EDE0] text-lg uppercase tracking-[0.5em]">
             NOCTURNA
           </p>
         </div>
       )}
-      {/* 1. HERO INMERSIVO - Full-height, impacto inmediato */}
+      {/* 1. HERO CINEMÁTICO — lluvia sobre cristal + bokeh de antro */}
       <section
         id="hero"
         className="relative w-full min-h-screen flex flex-col items-center justify-center overflow-hidden nocturna-hero"
       >
         <HeroVideo />
-        <div className="absolute inset-0 z-[2] bg-gradient-to-b from-black/20 via-transparent to-black/40 pointer-events-none" />
+        <RainGlassOverlay />
 
         <SiteHeader
           eventsHref="#eventos"
@@ -341,25 +342,14 @@ export default function HomePage() {
           }}
         />
 
-        {/* Contenido Hero - brand primero + un CTA */}
         <div className="relative z-20 w-full max-w-4xl mx-auto px-4 text-center pb-28 sm:pb-32">
-          <Image
-            src="/assets/nocturna-logo.png"
-            alt="NOCTURNA"
-            width={984}
-            height={177}
-            className="mx-auto w-64 sm:w-80 md:w-96 h-auto object-contain mb-5"
-            priority
-          />
-          <p className="nocturna-subtitle text-lg md:text-xl tracking-[0.4em] mb-10">
-            DESPIERTA EN UN SUEÑO
-          </p>
+          <HeroWordmark />
 
-          <div className="flex flex-col items-center gap-5">
+          <div className="mt-8 sm:mt-10 flex flex-col items-center gap-4">
             <a
               href="#eventos"
               data-tour="client-view-events"
-              className="nocturna-btn px-10 py-4 text-base inline-flex items-center gap-2"
+              className="nocturna-btn-outline px-10 py-3.5 text-sm sm:text-base inline-flex items-center gap-2"
             >
               Ver eventos
             </a>
@@ -367,7 +357,7 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => router.push("/mis-boletos")}
-                className="nocturna-nav-link text-sm uppercase tracking-wider text-white/70 hover:text-white underline-offset-4 hover:underline"
+                className="nocturna-nav-link text-sm uppercase tracking-[0.2em] text-[#F3EDE0]/70 hover:text-[#F3EDE0] underline-offset-4 hover:underline"
               >
                 Mis boletos
               </button>
@@ -375,7 +365,7 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => router.push("/register")}
-                className="nocturna-nav-link text-sm uppercase tracking-wider text-white/70 hover:text-white underline-offset-4 hover:underline"
+                className="nocturna-nav-link text-sm uppercase tracking-[0.2em] text-[#F3EDE0]/70 hover:text-[#F3EDE0] underline-offset-4 hover:underline"
               >
                 Crear cuenta gratis
               </button>
@@ -385,14 +375,14 @@ export default function HomePage() {
 
         {/* Next event bar — sole bottom edge element */}
         {nextEvent && (
-          <div className="absolute bottom-0 left-0 right-0 z-20 border-t border-white/10 bg-black/55 backdrop-blur-xl">
+          <div className="absolute bottom-0 left-0 right-0 z-20 border-t border-[#C9A96E]/20 bg-black/65 backdrop-blur-xl">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6 text-white text-center sm:text-left min-w-0">
+              <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6 text-[#F3EDE0] text-center sm:text-left min-w-0">
                 <span className="nocturna-eyebrow shrink-0">Próximo evento</span>
-                <span className="font-bold text-lg md:text-xl truncate">
+                <span className="font-serif text-lg md:text-xl tracking-wide truncate text-[#F3EDE0]">
                   {nextEvent.artist}
                 </span>
-                <span className="flex items-center justify-center sm:justify-start gap-4 text-white/65 text-sm">
+                <span className="flex items-center justify-center sm:justify-start gap-4 text-[#F3EDE0]/60 text-sm">
                   <span className="flex items-center gap-1.5 truncate">
                     <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden />
                     {nextEvent.venue}
@@ -406,7 +396,7 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => handleSelectConcert(nextEvent)}
-                className="nocturna-btn shrink-0 px-6 py-3 text-sm"
+                className="nocturna-btn-outline shrink-0 px-6 py-2.5 text-sm"
               >
                 Comprar boletos
               </button>
@@ -516,7 +506,7 @@ export default function HomePage() {
 
       {/* 4. CONTACT / JOIN */}
       <RevealSection>
-        <section className="py-20 sm:py-28 lg:py-36 px-4 sm:px-6 lg:px-8 border-t border-white/10">
+        <section className="py-20 sm:py-28 lg:py-36 px-4 sm:px-6 lg:px-8 border-t border-[#C9A96E]/15">
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div className="text-center lg:text-left">
               <p className="nocturna-eyebrow mb-4">
@@ -532,13 +522,13 @@ export default function HomePage() {
               </p>
               {sessionReady && sessionUser ? (
                 <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                  <a href="#eventos" className="nocturna-btn px-8 py-3.5 text-center">
+                  <a href="#eventos" className="nocturna-btn-outline px-8 py-3.5 text-center text-sm">
                     Ver eventos
                   </a>
                   <button
                     type="button"
                     onClick={() => router.push("/mis-boletos")}
-                    className="nocturna-nav-link px-8 py-3.5 rounded-none border border-white/30 text-white/90 hover:bg-white/10 uppercase tracking-wider text-sm font-medium"
+                    className="nocturna-btn-outline px-8 py-3.5 text-sm border-[#F3EDE0]/35 hover:border-[#C9A96E]"
                   >
                     Mis boletos
                   </button>
@@ -548,14 +538,14 @@ export default function HomePage() {
                   <button
                     type="button"
                     onClick={() => router.push("/register")}
-                    className="nocturna-btn px-8 py-3.5"
+                    className="nocturna-btn-outline px-8 py-3.5 text-sm"
                   >
                     Crear mi cuenta
                   </button>
                   <button
                     type="button"
                     onClick={() => router.push("/login")}
-                    className="nocturna-nav-link px-8 py-3.5 rounded-none border border-white/30 text-white/90 hover:bg-white/10 uppercase tracking-wider text-sm font-medium"
+                    className="nocturna-btn-outline px-8 py-3.5 text-sm border-[#F3EDE0]/35 hover:border-[#C9A96E]"
                   >
                     Ya tengo cuenta
                   </button>

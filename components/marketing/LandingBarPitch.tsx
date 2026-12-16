@@ -23,7 +23,7 @@ export function LandingBarPitch() {
   return (
     <section
       id="como-empezar"
-      className="py-24 sm:py-32 lg:py-36 px-4 sm:px-6 lg:px-8 border-t border-white/10"
+      className="py-24 sm:py-32 lg:py-36 px-4 sm:px-6 lg:px-8 border-t border-[#C9A96E]/15"
     >
       <div className="max-w-6xl mx-auto">
         <p className="nocturna-eyebrow text-center mb-4">La noche en tu celular</p>
@@ -38,10 +38,10 @@ export function LandingBarPitch() {
               <p className="text-[#C9A96E] text-sm tracking-[0.35em] mb-4 font-medium">
                 {step.n}
               </p>
-              <h3 className="text-white text-xl font-semibold uppercase tracking-wider mb-3">
+              <h3 className="font-serif text-[#F3EDE0] text-xl tracking-wide mb-3">
                 {step.title}
               </h3>
-              <p className="text-white/65 text-base leading-relaxed max-w-sm mx-auto md:mx-0">
+              <p className="text-[#F3EDE0]/65 text-base leading-relaxed max-w-sm mx-auto md:mx-0 font-serif">
                 {step.body}
               </p>
             </li>
@@ -49,12 +49,12 @@ export function LandingBarPitch() {
         </ol>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Link href="/como-funciona" className="nocturna-btn px-8 py-3.5 text-sm">
+          <Link href="/como-funciona" className="nocturna-btn-outline px-8 py-3.5 text-sm">
             Cómo funciona
           </Link>
           <Link
             href="/organizadores"
-            className="nocturna-nav-link px-8 py-3.5 rounded-none border border-white/30 text-white/90 hover:bg-white/10 uppercase tracking-wider text-sm font-medium"
+            className="nocturna-btn-outline px-8 py-3.5 text-sm border-[#F3EDE0]/35 hover:border-[#C9A96E]"
           >
             Para bares y organizadores
           </Link>

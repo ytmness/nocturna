@@ -1,6 +1,5 @@
 {
   "0": "cn",
-  "2": "OrganizadorPageContent.tsx",
   "4": "permissions.ts",
   "5": "formatEventCalendarDate",
   "6": "carousel-poster-settings.tsx",
@@ -27,7 +26,6 @@
   "44": "route.ts",
   "47": "resolvePostAuthRedirect",
   "48": "NavbarFooter.tsx",
-  "50": "manual-browser-smoke.mjs",
   "63": "extends",
   "66": "create-stripe-webhook.sh",
   "68": "set-stripe-env.sh",
@@ -36,7 +34,6 @@
   "76": "page.tsx",
   "84": "eslint-config-next",
   "86": "test-auth-logic.ts",
-  "88": "UpcomingEventsCarousel.tsx",
   "90": "🌐 Configurar DNS y Nginx para Somnus.live",
   "91": "next.config.mjs",
   "94": "Solución: ChunkLoadError / 400 en _next/static/chunks",
@@ -126,8 +123,6 @@
   "240": "route.ts",
   "242": "ios-project-patch.rb",
   "243": "Stripe Terminal — Tap to Pay (iOS)",
-  "244": "ticket-sales-window.ts",
-  "250": "html5-qrcode",
   "261": "sw.js",
   "265": "middleware.ts"
 }
