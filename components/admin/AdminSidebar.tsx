@@ -57,22 +57,22 @@ export const ADMIN_NAV: NavGroup[] = [
   {
     id: "home",
     label: null,
-    items: [{ id: "overview", label: "Overview", icon: LayoutDashboard }],
+    items: [{ id: "overview", label: "Resumen", icon: LayoutDashboard }],
   },
   {
     id: "events",
-    label: "Events",
+    label: "Eventos",
     items: [
-      { id: "eventos", label: "Events", icon: Calendar },
+      { id: "eventos", label: "Eventos", icon: Calendar },
       { id: "venues", label: "Venues", icon: MapPin },
     ],
   },
   {
     id: "people",
-    label: "People",
+    label: "Personas",
     items: [
-      { id: "organizadores", label: "Organizers", icon: Building2 },
-      { id: "equipo", label: "Team", icon: UserCog },
+      { id: "organizadores", label: "Organizadores", icon: Building2 },
+      { id: "equipo", label: "Equipo", icon: UserCog },
       { id: "clientes", label: "Clientes", icon: Users },
     ],
   },
@@ -80,26 +80,26 @@ export const ADMIN_NAV: NavGroup[] = [
     id: "marketing",
     label: "Marketing",
     items: [
-      { id: "galeria", label: "Gallery", icon: ImageIcon },
-      { id: "invites", label: "Table invites", icon: Link2 },
-      { id: "guestlist", label: "Guest list", icon: UsersRound },
+      { id: "galeria", label: "Galería", icon: ImageIcon },
+      { id: "invites", label: "Invitaciones de mesa", icon: Link2 },
+      { id: "guestlist", label: "Lista de invitados", icon: UsersRound },
       { id: "blasts", label: "Blasts", icon: Megaphone },
       { id: "promoters", label: "Promoters", icon: Handshake },
-      { id: "aprobaciones", label: "Approvals", icon: ClipboardCheck },
-      { id: "contacto", label: "Contact", icon: Mail },
+      { id: "aprobaciones", label: "Aprobaciones", icon: ClipboardCheck },
+      { id: "contacto", label: "Contacto", icon: Mail },
     ],
   },
   {
     id: "finance",
-    label: "Finance",
+    label: "Finanzas",
     items: [
-      { id: "ingresos", label: "Revenue", icon: TrendingUp },
-      { id: "comisiones", label: "Commissions", icon: Percent },
+      { id: "ingresos", label: "Ingresos", icon: TrendingUp },
+      { id: "comisiones", label: "Comisiones", icon: Percent },
     ],
   },
   {
     id: "advanced",
-    label: "Advanced",
+    label: "Avanzado",
     items: [
       { id: "sql", label: "SQL Editor", icon: Database, danger: true },
     ],
@@ -111,75 +111,75 @@ export const ADMIN_SECTION_META: Record<
   { title: string; description: string }
 > = {
   overview: {
-    title: "Overview",
-    description: "Platform pulse and items that need your attention.",
+    title: "Resumen",
+    description: "Pulso de la plataforma y asuntos que requieren tu atención.",
   },
   eventos: {
-    title: "Events",
-    description: "Create, publish, feature, and manage all events.",
+    title: "Eventos",
+    description: "Crea, publica, destaca y administra todos los eventos.",
   },
   venues: {
     title: "Venues",
-    description: "Reusable venues and addresses for event creation.",
+    description: "Venues y direcciones reutilizables para crear eventos.",
   },
   organizadores: {
-    title: "Organizers",
-    description: "Marketplace organizers, Stripe status, and their events.",
+    title: "Organizadores",
+    description: "Organizadores del marketplace, estado de Stripe y sus eventos.",
   },
   clientes: {
     title: "Clientes",
     description: "Directorio de compradores. Filtra por evento y descarga esa vista en Excel.",
   },
   equipo: {
-    title: "Team",
-    description: "Staff roles for scanning, selling, and supervision.",
+    title: "Equipo",
+    description: "Roles de staff para escanear, vender y supervisar.",
   },
   galeria: {
-    title: "Gallery",
+    title: "Galería",
     description:
-      "Sections sort with the newest on top on the public page. Upload files or add by URL.",
+      "En la página pública las secciones van con lo más nuevo arriba. Sube archivos o agrega por URL.",
   },
   invites: {
-    title: "Table invites",
+    title: "Invitaciones de mesa",
     description:
-      "Generate per-seat payment links from event, table, total price, and guest count.",
+      "Genera links de pago por asiento con evento, mesa, precio total y número de invitados.",
   },
   guestlist: {
-    title: "Guest list",
+    title: "Lista de invitados",
     description: "Cortesías y accesos gratuitos con link de canje.",
   },
   aprobaciones: {
-    title: "Pending approvals",
+    title: "Aprobaciones pendientes",
     description:
-      "Review each buyer’s profile and approve to capture payment — or reject without charging.",
+      "Revisa el perfil de cada comprador y aprueba para capturar el pago — o rechaza sin cobrar.",
   },
   contacto: {
-    title: "Contact",
-    description: "People who submitted the contact form on the homepage.",
+    title: "Contacto",
+    description: "Personas que enviaron el formulario de contacto en la página de inicio.",
   },
   blasts: {
     title: "Blasts",
     description:
-      "SMS, push, and email campaigns to past buyers of an event with tracking links.",
+      "Campañas de SMS, push y correo a compradores previos de un evento, con links de tracking.",
   },
   promoters: {
     title: "Promoters",
     description:
-      "Tracking links, click attribution, and sales commission for event promoters.",
+      "Links de tracking, atribución de clics y comisión de ventas para promoters del evento.",
   },
   ingresos: {
-    title: "Revenue",
+    title: "Ingresos",
     description:
-      "Nocturna earnings from configured commission and service fees, by event and organizer.",
+      "Ganancias de Nocturna por comisión y cargos de servicio configurados, por evento y organizador.",
   },
   comisiones: {
-    title: "Commissions",
+    title: "Comisiones",
     description:
-      "Configure global, per-organizer, or per-event rates. Resolution: event → organizer → global.",
+      "Configura tasas globales, por organizador o por evento. Resolución: evento → organizador → global.",
   },
   sql: {
     title: "SQL Editor",
-    description: "Raw database queries. Use with care — changes are immediate.",
+    description: "Consultas directas a la base de datos. Úsalo con cuidado: los cambios son inmediatos.",
   },
 };
 
@@ -203,7 +203,7 @@ function NavList({
     <nav
       className="space-y-5"
       data-tour={markForTour ? "admin-sidebar" : undefined}
-      aria-label="Admin sections"
+      aria-label="Secciones de admin"
     >
       {ADMIN_NAV.map((group) => (
         <div key={group.id}>
@@ -287,13 +287,13 @@ export function AdminSidebar({
           <button
             type="button"
             className="absolute inset-0 bg-black/60"
-            aria-label="Close menu"
+            aria-label="Cerrar menú"
             onClick={onMobileClose}
           />
           <div
             role="dialog"
             aria-modal="true"
-            aria-label="Admin navigation"
+            aria-label="Navegación de admin"
             className="relative w-[min(18rem,85vw)] h-full bg-[#0A0A0A] border-r border-white/10 overflow-y-auto overscroll-contain shadow-2xl p-4 pt-[max(1.25rem,env(safe-area-inset-top))]"
           >
             <div className="flex items-center justify-between mb-5">
@@ -304,7 +304,7 @@ export function AdminSidebar({
                 type="button"
                 onClick={onMobileClose}
                 className="nocturna-nav-link p-2 text-white/70 hover:text-white"
-                aria-label="Close menu"
+                aria-label="Cerrar menú"
               >
                 <X className="w-5 h-5" aria-hidden />
               </button>

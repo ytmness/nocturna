@@ -92,7 +92,7 @@ export function OrganizersManager({
             <thead>
               <tr className="border-b border-white/10 text-white/60">
                 <th className="text-left py-3 px-2">Organizador</th>
-                <th className="text-left py-3 px-2">Email</th>
+                <th className="text-left py-3 px-2">Correo</th>
                 <th className="text-left py-3 px-2">Stripe</th>
                 <th className="text-left py-3 px-2">Organizaciones</th>
                 <th className="text-right py-3 px-2">Eventos</th>

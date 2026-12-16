@@ -15,7 +15,7 @@ function ResetPasswordForm() {
   const [confirm, setConfirm] = useState("");
   const [loading, setLoading] = useState(false);
   const [tokenError, setTokenError] = useState<string | null>(
-    token ? null : "Missing token. Request a new link from sign in."
+    token ? null : "Falta el token. Solicita un enlace nuevo desde iniciar sesión."
   );
   const [passwordError, setPasswordError] = useState<string | null>(null);
   const [confirmError, setConfirmError] = useState<string | null>(null);
@@ -26,15 +26,15 @@ function ResetPasswordForm() {
     setConfirmError(null);
 
     if (!token) {
-      setTokenError("Missing token. Request a new link from sign in.");
+      setTokenError("Falta el token. Solicita un enlace nuevo desde iniciar sesión.");
       return;
     }
     if (password.length < 8) {
-      setPasswordError("Password must be at least 8 characters");
+      setPasswordError("La contraseña debe tener al menos 8 caracteres");
       return;
     }
     if (password !== confirm) {
-      setConfirmError("Passwords do not match");
+      setConfirmError("Las contraseñas no coinciden");
       return;
     }
 
@@ -46,11 +46,11 @@ function ResetPasswordForm() {
         body: JSON.stringify({ token, password }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Something went wrong");
-      toast.success(data.message || "Password updated");
+      if (!res.ok) throw new Error(data.error || "Algo salió mal");
+      toast.success(data.message || "Contraseña actualizada");
       router.push("/login");
     } catch (err: unknown) {
-      toast.error(err instanceof Error ? err.message : "Something went wrong");
+      toast.error(err instanceof Error ? err.message : "Algo salió mal");
     } finally {
       setLoading(false);
     }
@@ -66,12 +66,12 @@ function ResetPasswordForm() {
               <div className="w-16 h-16 border border-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Lock className="w-8 h-8 text-[#7BA3E8]" />
               </div>
-              <p className="nocturna-eyebrow mb-2">Security</p>
+              <p className="nocturna-eyebrow mb-2">Seguridad</p>
               <h1 className="nocturna-title-secondary text-3xl mb-2 uppercase">
-                New password
+                Nueva contraseña
               </h1>
               <p className="nocturna-text-body text-sm">
-                Choose a strong password for your Nocturna account
+                Elige una contraseña segura para tu cuenta de Nocturna
               </p>
             </div>
 
@@ -94,7 +94,7 @@ function ResetPasswordForm() {
                   htmlFor="reset-password"
                   className="block nocturna-title-secondary text-sm mb-2 uppercase"
                 >
-                  Password
+                  Contraseña
                 </label>
                 <div className="relative">
                   <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-white/60 pointer-events-none" />
@@ -107,7 +107,7 @@ function ResetPasswordForm() {
                       if (passwordError) setPasswordError(null);
                     }}
                     className="nocturna-input pl-10"
-                    placeholder="At least 8 characters"
+                    placeholder="Al menos 8 caracteres"
                     required
                     minLength={8}
                     autoComplete="new-password"
@@ -134,7 +134,7 @@ function ResetPasswordForm() {
                   htmlFor="reset-confirm"
                   className="block nocturna-title-secondary text-sm mb-2 uppercase"
                 >
-                  Confirm password
+                  Confirmar contraseña
                 </label>
                 <div className="relative">
                   <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-white/60 pointer-events-none" />
@@ -147,7 +147,7 @@ function ResetPasswordForm() {
                       if (confirmError) setConfirmError(null);
                     }}
                     className="nocturna-input pl-10"
-                    placeholder="Repeat your password"
+                    placeholder="Repite tu contraseña"
                     required
                     minLength={8}
                     autoComplete="new-password"
@@ -177,17 +177,17 @@ function ResetPasswordForm() {
                 {loading ? (
                   <span className="flex items-center gap-2 justify-center">
                     <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
-                    Saving…
+                    Guardando…
                   </span>
                 ) : (
-                  "Save password"
+                  "Guardar contraseña"
                 )}
               </button>
             </form>
 
             <div className="mt-6 pt-6 border-t border-white/10">
               <p className="nocturna-text-body text-center text-sm">
-                Remember your password?{" "}
+                ¿Ya recuerdas tu contraseña?{" "}
                 <Link
                   href="/login"
                   className="nocturna-nav-link text-white hover:underline font-medium"

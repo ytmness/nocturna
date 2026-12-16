@@ -63,7 +63,7 @@ export function ContactLeadsManager() {
         <thead>
           <tr className="border-b border-white/10 bg-white/5">
             <th className="text-left py-3 px-4 text-white/90 font-semibold text-sm">Nombre</th>
-            <th className="text-left py-3 px-4 text-white/90 font-semibold text-sm">Email</th>
+            <th className="text-left py-3 px-4 text-white/90 font-semibold text-sm">Correo</th>
             <th className="text-left py-3 px-4 text-white/90 font-semibold text-sm">Teléfono</th>
             <th className="text-left py-3 px-4 text-white/90 font-semibold text-sm">Ubicación</th>
             <th className="text-left py-3 px-4 text-white/90 font-semibold text-sm">Fecha</th>

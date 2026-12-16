@@ -80,7 +80,7 @@ export function TableStaffManager({ eventId }: TableStaffManagerProps) {
         <input
           type="email"
           required
-          placeholder="Email del anfitrión"
+          placeholder="Correo del anfitrión"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           className="flex-1 min-w-[180px] px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-white text-sm"

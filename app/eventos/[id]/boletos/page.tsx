@@ -10,7 +10,8 @@ import {
   effectiveTicketPriceAt,
   priceForGuestCount,
 } from "@/lib/ticket-pricing";
-import { isSalesOpen, salesOpenStatus } from "@/lib/ticket-sales-window";
+import { isSalesOpen, salesOpenStatus } from "@/lib/ticket-sales-window"
+import { formatEventDayShort } from "@/lib/utils";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { useCart } from "@/components/cart/CartContext";
 
@@ -354,19 +355,13 @@ export default function EventBoletosPage() {
     }));
 
     const eventDateLabel = event?.eventDate
-      ? new Intl.DateTimeFormat("en-US", {
-          timeZone: "UTC",
-          weekday: "short",
-          day: "numeric",
-          month: "short",
-          year: "numeric",
-        }).format(new Date(event.eventDate))
+      ? formatEventDayShort(event.eventDate)
       : "";
 
     addItems(
       toAdd.map((item) => ({
         eventId,
-        concertName: event?.title || "Event",
+        concertName: event?.title || "Evento",
         section: item.name,
         ticketTypeId: item.ticketTypeId,
         price: item.price,
@@ -804,7 +799,7 @@ export default function EventBoletosPage() {
                               </p>
                             )}
                             <p className="text-white/80 mt-2 font-medium tabular-nums">
-                              ${unitPrice(tt).toLocaleString("en-US")} MXN
+                              ${unitPrice(tt).toLocaleString("es-MX")} MXN
                               {tt.kind === "TABLE" ? " / table" : ""}
                             </p>
                             {!disabled && (minQ > 1 || maxQ < available) && (
@@ -954,7 +949,7 @@ export default function EventBoletosPage() {
                                 </p>
                               )}
                               <p className="text-white/80 text-sm tabular-nums mt-1">
-                                ${a.price.toLocaleString("en-US")} MXN
+                                ${a.price.toLocaleString("es-MX")} MXN
                               </p>
                             </div>
                             {!disabled && (
@@ -1032,7 +1027,7 @@ export default function EventBoletosPage() {
                   : `${selectionCount} selected`}
               </p>
               <p className="text-white font-semibold tabular-nums truncate">
-                ${selectionSubtotal.toLocaleString("en-US")} MXN
+                ${selectionSubtotal.toLocaleString("es-MX")} MXN
               </p>
             </div>
             <button

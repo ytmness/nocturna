@@ -428,7 +428,7 @@ export function validateAll(
   const errors: string[] = [];
 
   if (mode === "organizer" && !data.organizationId) {
-    errors.push("Select an organization");
+    errors.push("Selecciona una organización");
   }
   if (!data.name.trim()) errors.push("Event name is required");
   if (!data.artist.trim()) errors.push("Organizer is required");
@@ -443,7 +443,7 @@ export function validateAll(
   if (!data.salesEndDate) errors.push("Sales end date is required");
 
   if (data.ticketTypes.length === 0) {
-    errors.push("Add at least one ticket tier");
+    errors.push("Agrega al menos un tipo de boleto");
   } else if (
     data.ticketTypes.some(
       (tt) => !tt.name.trim() || tt.price <= 0 || tt.maxQuantity <= 0

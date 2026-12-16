@@ -196,7 +196,7 @@ export default function VendedorPage() {
               <input
                 required
                 type="email"
-                placeholder="Email comprador"
+                placeholder="Correo del comprador"
                 value={buyer.email}
                 onChange={(e) => setBuyer({ ...buyer, email: e.target.value })}
                 className="px-4 py-2 rounded-lg bg-white/10 border border-white/20"

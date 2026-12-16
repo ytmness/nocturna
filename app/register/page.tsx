@@ -61,7 +61,7 @@ function RegisterContent() {
     e.preventDefault();
 
     if (formData.password !== formData.confirmPassword) {
-      setConfirmError("Passwords do not match");
+      setConfirmError("Las contraseñas no coinciden");
       return;
     }
     setConfirmError(null);
@@ -144,9 +144,9 @@ function RegisterContent() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
             <div className="hidden lg:flex flex-col justify-center space-y-8">
               <div>
-                <p className="nocturna-eyebrow mb-3">Join</p>
+                <p className="nocturna-eyebrow mb-3">Únete</p>
                 <h1 className="nocturna-display text-4xl md:text-5xl mb-4">
-                  Join
+                  Únete a
                 </h1>
                 <div className="mb-6">
                   <Image
@@ -256,7 +256,7 @@ function RegisterContent() {
                             setFormData({ ...formData, name: e.target.value })
                           }
                           className="nocturna-input pl-10"
-                          placeholder="Your name"
+                          placeholder="Tu nombre"
                           required
                           minLength={2}
                           autoComplete="name"
@@ -281,7 +281,7 @@ function RegisterContent() {
                             setFormData({ ...formData, email: e.target.value })
                           }
                           className="nocturna-input pl-10"
-                          placeholder="you@email.com"
+                          placeholder="tu@correo.com"
                           required
                           autoComplete="email"
                           spellCheck={false}
@@ -294,8 +294,8 @@ function RegisterContent() {
                         htmlFor="register-phone"
                         className="block nocturna-title-secondary text-sm mb-2 uppercase"
                       >
-                        Phone{" "}
-                        <span className="text-white/40 normal-case">(optional)</span>
+                        Teléfono{" "}
+                        <span className="text-white/40 normal-case">(opcional)</span>
                       </label>
                       <div className="relative">
                         <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-white/60 pointer-events-none" />
@@ -307,7 +307,7 @@ function RegisterContent() {
                             setFormData({ ...formData, phone: e.target.value })
                           }
                           className="nocturna-input pl-10"
-                          placeholder="+1 555 123 4567"
+                          placeholder="+52 81 1234 5678"
                           autoComplete="tel"
                         />
                       </div>

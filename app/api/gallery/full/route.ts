@@ -29,7 +29,7 @@ export async function GET() {
   } catch (error) {
     console.error("Get gallery full error:", error);
     return NextResponse.json(
-      { error: "Failed to load gallery" },
+      { error: "Error al cargar la galería" },
       {
         status: 500,
         headers: { "Cache-Control": "no-store" },

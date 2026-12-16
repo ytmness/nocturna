@@ -37,7 +37,7 @@ async function postGalleryImage(sectionId: string, url: string) {
     throw new Error("Invalid server response when saving image");
   }
   if (!res.ok || !data.success) {
-    throw new Error(data.error || "Failed to add image");
+    throw new Error(data.error || "No se pudo agregar la imagen");
   }
 }
 
@@ -65,7 +65,7 @@ export function GalleryManager() {
       }
     } catch {
       setSections([]);
-      toast.error("Failed to load gallery");
+      toast.error("Error al cargar la galería");
     } finally {
       setIsLoading(false);
     }
@@ -112,12 +112,12 @@ export function GalleryManager() {
           } catch {
             throw new Error(
               up.ok
-                ? "Upload response was not JSON"
-                : `Upload failed (${up.status})`
+                ? "La respuesta de subida no fue JSON"
+                : `Error al subir (${up.status})`
             );
           }
           if (!up.ok || !json.success) {
-            throw new Error(json.error || `Upload failed (${up.status})`);
+            throw new Error(json.error || `Error al subir (${up.status})`);
           }
           const url = json.data?.url?.trim();
           if (!url) {
@@ -129,12 +129,12 @@ export function GalleryManager() {
           added += 1;
         } catch (e: unknown) {
           const msg =
-            e instanceof Error ? e.message : "Upload failed";
+            e instanceof Error ? e.message : "Error al subir";
           toast.error(`${file.name}: ${msg}`);
         }
       }
       if (added === 0) {
-        toast.error("No images were uploaded (check types or permissions)");
+        toast.error("No se subieron imágenes (revisa tipos o permisos)");
       } else {
         toast.success(
           added > 1 ? `${added} photos added` : "Photo added"
@@ -152,7 +152,7 @@ export function GalleryManager() {
 
   const createSection = async () => {
     if (!newSectionTitle.trim()) {
-      toast.error("Enter a section name");
+      toast.error("Escribe un nombre de sección");
       return;
     }
     try {
@@ -170,15 +170,15 @@ export function GalleryManager() {
       if (!res.ok) throw new Error(data.error || "Error");
       setNewSectionTitle("");
       loadFullSections();
-      toast.success("Section created");
+      toast.success("Sección creada");
     } catch (e: unknown) {
-      const msg = e instanceof Error ? e.message : "Failed to create section";
+      const msg = e instanceof Error ? e.message : "No se pudo crear la sección";
       toast.error(msg);
     }
   };
 
   const deleteSection = async (id: string) => {
-    if (!confirm("Delete this section and all its images?")) return;
+    if (!confirm("¿Eliminar esta sección y todas sus imágenes?")) return;
     try {
       const res = await fetch(`/api/gallery/sections/${id}`, {
         method: "DELETE",
@@ -186,16 +186,16 @@ export function GalleryManager() {
       });
       if (!res.ok) throw new Error("Error");
       loadFullSections();
-      toast.success("Section deleted");
+      toast.success("Sección eliminada");
     } catch {
-      toast.error("Failed to delete");
+      toast.error("No se pudo eliminar");
     }
   };
 
   const addImageFromUrl = async (sectionId: string) => {
     const url = newImageUrl[sectionId]?.trim();
     if (!url) {
-      toast.error("Enter an image URL");
+      toast.error("Escribe la URL de la imagen");
       return;
     }
     try {
@@ -203,15 +203,15 @@ export function GalleryManager() {
       setNewImageUrl((p) => ({ ...p, [sectionId]: "" }));
       setShowUrl(null);
       loadFullSections();
-      toast.success("Image added");
+      toast.success("Imagen agregada");
     } catch (e: unknown) {
-      const msg = e instanceof Error ? e.message : "Failed to add image";
+      const msg = e instanceof Error ? e.message : "No se pudo agregar la imagen";
       toast.error(msg);
     }
   };
 
   const deleteImage = async (id: string) => {
-    if (!confirm("Delete this image?")) return;
+    if (!confirm("¿Eliminar esta imagen?")) return;
     try {
       const res = await fetch(`/api/gallery/images/${id}`, {
         method: "DELETE",
@@ -219,16 +219,16 @@ export function GalleryManager() {
       });
       if (!res.ok) throw new Error("Error");
       loadFullSections();
-      toast.success("Image deleted");
+      toast.success("Imagen eliminada");
     } catch {
-      toast.error("Failed to delete");
+      toast.error("No se pudo eliminar");
     }
   };
 
   if (isLoading) {
     return (
       <div className="text-center py-12">
-        <p className="text-white/70">Loading gallery...</p>
+        <p className="text-white/70">Cargando galería…</p>
       </div>
     );
   }
@@ -240,7 +240,7 @@ export function GalleryManager() {
           type="text"
           value={newSectionTitle}
           onChange={(e) => setNewSectionTitle(e.target.value)}
-          placeholder="New section name"
+          placeholder="Nombre de la sección"
           className="px-4 py-2 rounded-lg bg-white/10 border border-brand-gold/30 text-white placeholder-white/50 w-64 focus:outline-none focus:border-brand-gold"
         />
         <Button
@@ -248,7 +248,7 @@ export function GalleryManager() {
           className="bg-brand-gold hover:bg-brand-gold/90 text-white"
         >
           <Plus className="w-4 h-4 mr-2" />
-          Create section
+          Crear sección
         </Button>
       </div>
 
@@ -342,7 +342,7 @@ export function GalleryManager() {
                 className="border-brand-gold/50 text-brand-gold hover:bg-brand-gold hover:text-brand-dark"
               >
                 <ImageIcon className="w-4 h-4 mr-2" />
-                {uploadBusy === section.id ? "Uploading…" : "Choose files"}
+                {uploadBusy === section.id ? "Uploading…" : "Elegir archivos"}
               </Button>
               <Button
                 type="button"
@@ -353,7 +353,7 @@ export function GalleryManager() {
                 }
                 className="border-white/30 text-white"
               >
-                Add by URL
+                Agregar por URL
               </Button>
             </div>
 
@@ -376,7 +376,7 @@ export function GalleryManager() {
                   onClick={() => addImageFromUrl(section.id)}
                   className="bg-brand-gold hover:bg-brand-gold/90"
                 >
-                  Add URL
+                  Agregar URL
                 </Button>
               </div>
             )}
@@ -409,7 +409,7 @@ export function GalleryManager() {
 
       {sections.length === 0 && (
         <p className="text-white/60 text-center py-8">
-          No sections yet. Create one to start adding photos.
+          Aún no hay secciones. Crea una para empezar a subir fotos.
         </p>
       )}
     </div>

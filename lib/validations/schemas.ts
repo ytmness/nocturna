@@ -30,7 +30,7 @@ export const registerSchema = z
   });
 
 export const otpVerifySchema = z.object({
-  email: z.string().email("Email inválido"),
+  email: z.string().email("Correo inválido"),
   code: z.string().length(8, "El código debe tener 8 dígitos"),
 });
 
@@ -42,7 +42,7 @@ export type RegisterInput = z.infer<typeof registerSchema>;
 // =====================================================
 
 export const ticketPricePhaseSchema = z.object({
-  price: z.number().positive("Price must be greater than 0"),
+  price: z.number().positive("El precio debe ser mayor a 0"),
   startsAt: z.string().or(z.date()),
   endsAt: z.string().or(z.date()),
   label: z.string().optional(),
@@ -52,7 +52,7 @@ export const ticketPricePhaseSchema = z.object({
 export const tableGroupPriceRowSchema = z.object({
   minGuests: z.number().int().positive(),
   maxGuests: z.number().int().positive(),
-  price: z.number().positive("Price must be greater than 0"),
+  price: z.number().positive("El precio debe ser mayor a 0"),
   sortOrder: z.number().int().optional(),
 });
 
@@ -62,14 +62,14 @@ const optionalTicketId = z.preprocess(
 );
 
 const ticketTypeBaseSchema = z.object({
-  name: z.string().min(1, "Name is required"),
+  name: z.string().min(1, "El nombre es obligatorio"),
   description: z.string().optional(),
   category: z
     .enum(["GENERAL", "PREFERENTE", "VIP"])
     .optional()
     .default("GENERAL"),
-  price: z.coerce.number().positive("Price must be greater than 0"),
-  maxQuantity: z.coerce.number().int().positive("Quantity must be greater than 0"),
+  price: z.coerce.number().positive("El precio debe ser mayor a 0"),
+  maxQuantity: z.coerce.number().int().positive("La cantidad debe ser mayor a 0"),
   isTable: z.boolean().optional().default(false),
   seatsPerTable: z.number().int().positive().optional(),
   pricePhases: z.array(ticketPricePhaseSchema).optional(),
@@ -143,7 +143,7 @@ const optionalUrlOrEmpty = z
   .optional();
 
 export const eventArtistInputSchema = z.object({
-  name: z.string().min(1, "Artist name is required"),
+  name: z.string().min(1, "El nombre del artista es obligatorio"),
   instagramUrl: optionalUrlOrEmpty,
   spotifyUrl: optionalUrlOrEmpty,
   imageUrl: optionalUrlOrEmpty,
@@ -163,15 +163,15 @@ export const EVENT_CURRENCIES = [
 ] as const;
 
 export const createEventSchema = z.object({
-  name: z.string().min(1, "Event name is required"),
+  name: z.string().min(1, "El nombre del evento es obligatorio"),
   description: z.string().optional(),
-  artist: z.string().min(1, "Artist is required"),
+  artist: z.string().min(1, "El artista es obligatorio"),
   tour: z.string().optional(),
-  venue: z.string().min(1, "Venue is required"),
+  venue: z.string().min(1, "El venue es obligatorio"),
   address: z.string().optional(),
   city: z.string().optional(),
   eventDate: z.string().or(z.date()),
-  eventTime: z.string().min(1, "Time is required"),
+  eventTime: z.string().min(1, "La hora es obligatoria"),
   endDate: z.string().or(z.date()).optional().nullable(),
   endTime: z.string().optional().nullable(),
   timezone: z.string().optional(),
@@ -197,25 +197,25 @@ export const createEventSchema = z.object({
   imagePosX: z.number().min(0).max(100).optional(),
   imagePosY: z.number().min(0).max(100).optional(),
   imageZoom: z.number().min(1).max(2.5).optional(),
-  maxCapacity: z.number().int().positive("Capacity must be greater than 0"),
+  maxCapacity: z.number().int().positive("La capacidad debe ser mayor a 0"),
   salesStartDate: z.string().or(z.date()),
   salesEndDate: z.string().or(z.date()),
-  organizationId: z.string().uuid("Invalid organization ID").optional(),
-  organizerId: z.string().uuid("Invalid organizer ID").optional(),
+  organizationId: z.string().uuid("ID de organización inválido").optional(),
+  organizerId: z.string().uuid("ID de organizador inválido").optional(),
   isActive: z.boolean().optional(),
   artists: z.array(eventArtistInputSchema).optional(),
-  ticketTypes: z.array(ticketTypeSchema).min(1, "At least one ticket type is required"),
+  ticketTypes: z.array(ticketTypeSchema).min(1, "Se requiere al menos un tipo de boleto"),
 });
 
 export const organizationSchema = z.object({
-  name: z.string().min(1, "Organization name is required"),
+  name: z.string().min(1, "El nombre de la organización es obligatorio"),
   description: z.string().optional(),
   logoUrl: z.union([z.string().url(), z.literal("")]).optional(),
 });
 
 export const slugSchema = z
   .string()
-  .min(2, "Slug must be at least 2 characters")
+  .min(2, "El slug debe tener al menos 2 caracteres")
   .max(60)
   .regex(/^[a-z0-9-]+$/, "Slug solo puede contener letras minúsculas, números y guiones");
 
@@ -242,18 +242,18 @@ export const messageSchema = z.object({
 });
 
 export const createConversationSchema = z.object({
-  organizationId: z.string().uuid("Invalid organization ID"),
+  organizationId: z.string().uuid("ID de organización inválido"),
 });
 
 export const updateTicketTypeSchema = ticketTypeBaseSchema
   .partial()
   .extend({
     id: z.string().min(1).optional(),
-    price: z.coerce.number().positive("Price must be greater than 0").optional(),
+    price: z.coerce.number().positive("El precio debe ser mayor a 0").optional(),
     maxQuantity: z.coerce
       .number()
       .int()
-      .positive("Quantity must be greater than 0")
+      .positive("La cantidad debe ser mayor a 0")
       .optional(),
     linkedTicketTypeId: optionalTicketId,
   })

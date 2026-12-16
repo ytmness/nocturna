@@ -133,7 +133,7 @@ export function Header({ cartItemsCount, onCartClick }: HeaderProps) {
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="md:hidden flex items-center justify-center p-2 rounded-lg text-[#f9fbf6] hover:bg-[#5a595f] transition-colors"
-              aria-label="Toggle menu"
+              aria-label="Abrir o cerrar menú"
             >
               {mobileMenuOpen ? (
                 <X className="w-6 h-6" />

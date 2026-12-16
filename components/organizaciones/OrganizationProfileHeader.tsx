@@ -74,7 +74,7 @@ export function OrganizationProfileHeader({
               {!!profile.isVerified && (
                 <BadgeCheck
                   className="w-6 h-6 text-sky-400 flex-shrink-0"
-                  aria-label="Verified"
+                  aria-label="Verificado"
                 />
               )}
             </h1>

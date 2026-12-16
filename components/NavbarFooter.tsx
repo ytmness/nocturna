@@ -25,7 +25,7 @@ export function NavbarMockup({
     { href: "#home", label: "HOME" },
     { href: "#music", label: "MUSIC" },
     { href: "#events", label: "EVENT INFO" },
-    { href: "#tickets", label: "TICKETS" },
+    { href: "#tickets", label: "BOLETOS" },
   ];
 
   return (

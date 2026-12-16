@@ -129,7 +129,7 @@ export function AdminOverview({
           icon={Users}
         />
         <StatCard
-          label="Commission this month"
+          label="Comisión este mes"
           value={
             stats !== null
               ? formatMoney(stats.platformCommissionMonth)
@@ -138,7 +138,7 @@ export function AdminOverview({
           icon={TrendingUp}
         />
         <StatCard
-          label="Sales this month"
+          label="Ventas este mes"
           value={
             stats !== null
               ? stats.salesCompletedMonth.toLocaleString("es-MX")

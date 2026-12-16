@@ -111,7 +111,7 @@ export function SettingsPageClient() {
   if (loading || !profile) {
     return (
       <div className="min-h-screen bg-[#050505] text-white/60 flex items-center justify-center">
-        Loading settings…
+        Cargando ajustes…
       </div>
     );
   }
@@ -121,19 +121,19 @@ export function SettingsPageClient() {
       <SiteHeader eventsHref="/" />
       <main className="mx-auto w-full max-w-xl px-4 sm:px-6 nocturna-page-under-header pb-24">
         <h1 className="text-center text-sm font-semibold uppercase tracking-[0.25em] mb-10">
-          Settings
+          Ajustes
         </h1>
 
-        {/* Personal Details */}
+        {/* Datos personales */}
         <section className="mb-10">
-          <h2 className="text-base font-semibold">Personal Details</h2>
+          <h2 className="text-base font-semibold">Datos personales</h2>
           <p className="text-sm text-white/50 mt-1 mb-4">
-            This information is publicly visible on your profile.
+            Esta información es visible públicamente en tu perfil.
           </p>
           <div className="divide-y divide-white/10 border-y border-white/10">
             <SettingsRow
-              title="Profile Picture"
-              description="Profile picture displayed on your public profile"
+              title="Foto de perfil"
+              description="Foto que se muestra en tu perfil público"
               onClick={() => avatarInputRef.current?.click()}
               trailing={
                 profile.avatarUrl ? (
@@ -150,8 +150,8 @@ export function SettingsPageClient() {
               }
             />
             <SettingsRow
-              title="Background Image"
-              description="Background image of your public profile"
+              title="Imagen de fondo"
+              description="Imagen de fondo de tu perfil público"
               onClick={() => bgInputRef.current?.click()}
               trailing={
                 profile.backgroundUrl ? (
@@ -168,8 +168,8 @@ export function SettingsPageClient() {
               }
             />
             <SettingsRow
-              title="Name"
-              description="Your name on purchases and your profile"
+              title="Nombre"
+              description="Tu nombre en compras y en tu perfil"
               onClick={() => {
                 setDraftName(profile.name);
                 setEditField("name");
@@ -182,7 +182,7 @@ export function SettingsPageClient() {
             />
             <SettingsRow
               title="Bio"
-              description="Displayed on your profile"
+              description="Se muestra en tu perfil"
               onClick={() => {
                 setDraftBio(profile.bio || "");
                 setEditField("bio");
@@ -190,7 +190,7 @@ export function SettingsPageClient() {
             />
             <SettingsRow
               title="Instagram"
-              description="Your Instagram username displayed on your profile"
+              description="Tu usuario de Instagram en tu perfil"
               icon={<Instagram className="w-4 h-4 text-white/70" aria-hidden />}
               onClick={() => {
                 setDraftIg(profile.instagramUsername || "");
@@ -209,16 +209,16 @@ export function SettingsPageClient() {
 
         {/* Contact */}
         <section className="mb-10" id="contact">
-          <h2 className="text-base font-semibold">Contact Information</h2>
+          <h2 className="text-base font-semibold">Información de contacto</h2>
           <p className="text-sm text-white/50 mt-1 mb-4">
-            Private information used for your purchases and authentication.
+            Información privada para tus compras y autenticación.
           </p>
           <div className="divide-y divide-white/10 border-y border-white/10">
             <div className="flex items-start justify-between gap-4 py-4">
               <div className="min-w-0">
-                <p className="text-sm font-medium">Email</p>
+                <p className="text-sm font-medium">Correo</p>
                 <p className="text-xs text-white/45 mt-0.5">
-                  This is email linked to your account
+                  Este es el correo vinculado a tu cuenta
                 </p>
               </div>
               <div className="text-right shrink-0">
@@ -226,24 +226,24 @@ export function SettingsPageClient() {
                   {profile.email}
                 </p>
                 <p className="text-xs text-white/40 mt-1">
-                  {profile.emailVerified ? "Verified" : "Not verified"}
+                  {profile.emailVerified ? "Verificado" : "Sin verificar"}
                 </p>
                 {!profile.emailVerified && (
                   <Link
                     href="/verificar-email"
                     className="text-xs text-[#9BB8F0] hover:text-white mt-1 inline-block"
                   >
-                    Verify email
+                    Verificar correo
                   </Link>
                 )}
               </div>
             </div>
             <SettingsRow
-              title="Phone Number"
+              title="Teléfono"
               description={
                 profile.phone
-                  ? "Used for purchases and SMS preferences"
-                  : "Add a phone number for purchases"
+                  ? "Se usa en compras y preferencias de SMS"
+                  : "Agrega un teléfono para las compras"
               }
               onClick={() => {
                 setDraftPhone(profile.phone || "");
@@ -251,7 +251,7 @@ export function SettingsPageClient() {
               }}
               trailing={
                 <span className="text-sm text-white/50">
-                  {profile.phone || "No Phone Number"}
+                  {profile.phone || "Sin teléfono"}
                 </span>
               }
             />
@@ -260,21 +260,21 @@ export function SettingsPageClient() {
 
         {/* Marketing */}
         <section className="mb-12">
-          <h2 className="text-base font-semibold">Marketing Preferences</h2>
+          <h2 className="text-base font-semibold">Preferencias de marketing</h2>
           <p className="text-sm text-white/50 mt-1 mb-4">
-            Manage your marketing preferences.
+            Administra tus preferencias de marketing.
           </p>
           <div className="divide-y divide-white/10 border-y border-white/10">
             <SettingsRow
-              title="SMS Opt-in"
-              description="Manage your SMS opt-in status across communities"
+              title="Opt-in de SMS"
+              description="Administra tu opt-in de SMS en las comunidades"
               onClick={() => {
                 setDraftSms(profile.smsOptIn);
                 setEditField("sms");
               }}
               trailing={
                 <span className="text-sm text-white/50">
-                  {profile.smsOptIn ? "On" : "Off"}
+                  {profile.smsOptIn ? "Activado" : "Desactivado"}
                 </span>
               }
             />
@@ -287,7 +287,7 @@ export function SettingsPageClient() {
             className="inline-flex items-center gap-1 text-sm text-white/70 hover:text-white"
           >
             <ChevronLeft className="w-4 h-4" aria-hidden />
-            Go Back
+            Volver
           </Link>
         </div>
 
@@ -322,11 +322,11 @@ export function SettingsPageClient() {
           >
             <div className="w-full max-w-md rounded-2xl border border-white/12 bg-[#0c0c0c] p-5 space-y-4">
               <h3 className="text-sm font-semibold uppercase tracking-wider">
-                {editField === "name" && "Name"}
+                {editField === "name" && "Nombre"}
                 {editField === "bio" && "Bio"}
                 {editField === "instagram" && "Instagram"}
-                {editField === "phone" && "Phone"}
-                {editField === "sms" && "SMS Opt-in"}
+                {editField === "phone" && "Teléfono"}
+                {editField === "sms" && "Opt-in de SMS"}
               </h3>
 
               {editField === "name" && (
@@ -355,7 +355,7 @@ export function SettingsPageClient() {
                     className="nocturna-input w-full !pl-8"
                     value={draftIg}
                     onChange={(e) => setDraftIg(e.target.value)}
-                    placeholder="username"
+                    placeholder="usuario"
                     autoFocus
                   />
                 </div>
@@ -372,7 +372,7 @@ export function SettingsPageClient() {
               {editField === "sms" && (
                 <label className="flex items-center justify-between gap-3 rounded-lg border border-white/10 px-3 py-3 cursor-pointer">
                   <span className="text-sm text-white/80">
-                    Receive SMS from communities
+                    Recibir SMS de las comunidades
                   </span>
                   <button
                     type="button"
@@ -401,7 +401,7 @@ export function SettingsPageClient() {
                   className="px-4 py-2 text-xs uppercase tracking-wider text-white/60 hover:text-white"
                   disabled={saving}
                 >
-                  Cancel
+                  Cancelar
                 </button>
                 <button
                   type="button"
@@ -418,7 +418,7 @@ export function SettingsPageClient() {
                   className="nocturna-btn inline-flex items-center gap-2 px-4 py-2 text-xs uppercase tracking-wider"
                 >
                   {saving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
-                  Save
+                  Guardar
                 </button>
               </div>
             </div>

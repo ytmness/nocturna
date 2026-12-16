@@ -56,7 +56,7 @@ export function EventsTable({
       const data = await response.json();
       if (data.success) setEvents(data.data);
     } catch {
-      toast.error("Error loading events");
+      toast.error("Error al cargar eventos");
     } finally {
       setIsLoading(false);
     }
@@ -79,7 +79,7 @@ export function EventsTable({
   }, [events, organizerFilter]);
 
   const handleDelete = async (eventId: string, eventName: string) => {
-    if (!confirm(`Delete event "${eventName}"?`)) return;
+    if (!confirm(`¿Eliminar el evento "${eventName}"?`)) return;
     try {
       const response = await fetch(`/api/events/${eventId}`, {
         method: "DELETE",
@@ -87,11 +87,11 @@ export function EventsTable({
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error);
-      toast.success("Event deleted");
+      toast.success("Evento eliminado");
       loadEvents();
     } catch (error: unknown) {
       toast.error(
-        error instanceof Error ? error.message : "Could not delete event"
+        error instanceof Error ? error.message : "No se pudo eliminar el evento"
       );
     }
   };
@@ -103,33 +103,33 @@ export function EventsTable({
       credentials: "include",
       body: JSON.stringify(body),
     });
-    if (!response.ok) throw new Error("Update failed");
+    if (!response.ok) throw new Error("No se pudo actualizar");
   };
 
   const toggleActive = async (eventId: string, currentStatus: boolean) => {
     try {
       await patchEvent(eventId, { isActive: !currentStatus });
-      toast.success(currentStatus ? "Event unpublished" : "Event published");
+      toast.success(currentStatus ? "Evento despublicado" : "Evento publicado");
       loadEvents();
     } catch {
-      toast.error("Could not update event");
+      toast.error("No se pudo actualizar el evento");
     }
   };
 
   const toggleFeatured = async (eventId: string, current: boolean) => {
     try {
       await patchEvent(eventId, { isFeatured: !current });
-      toast.success(current ? "Removed from hero" : "Featured on hero");
+      toast.success(current ? "Quitado del hero" : "Destacado en el hero");
       loadEvents();
     } catch {
-      toast.error("Could not update featured");
+      toast.error("No se pudo actualizar el destacado");
     }
   };
 
   if (isLoading) {
     return (
       <div className="text-center py-12">
-        <p className="text-white/70">Loading events…</p>
+        <p className="text-white/70">Cargando eventos…</p>
       </div>
     );
   }
@@ -141,7 +141,7 @@ export function EventsTable({
           size="sm"
           variant="ghost"
           className="text-white/70 hover:text-white"
-          aria-label="View tickets page"
+          aria-label="Ver página de boletos"
         >
           <Eye className="w-4 h-4" aria-hidden />
         </Button>
@@ -175,7 +175,7 @@ export function EventsTable({
         variant="ghost"
         className="text-[#7BA3E8] hover:text-white"
         onClick={() => setEditingEventId(event.id)}
-        aria-label="Edit event"
+        aria-label="Editar evento"
       >
         <Pencil className="w-4 h-4" aria-hidden />
       </Button>
@@ -184,7 +184,7 @@ export function EventsTable({
         variant="ghost"
         className="text-red-400 hover:text-red-300"
         onClick={() => handleDelete(event.id, event.name)}
-        aria-label="Delete event"
+        aria-label="Eliminar evento"
       >
         <Trash2 className="w-4 h-4" aria-hidden />
       </Button>
@@ -222,7 +222,7 @@ export function EventsTable({
 
       {filteredEvents.length === 0 ? (
         <div className="text-center py-12">
-          <p className="text-white/70">No events match this filter</p>
+          <p className="text-white/70">Ningún evento coincide con este filtro</p>
         </div>
       ) : (
         <>
@@ -264,7 +264,7 @@ export function EventsTable({
                     </div>
                     <div>
                       <p className="text-[10px] uppercase tracking-wider text-white/40">
-                        Date
+                        Fecha
                       </p>
                       <p className="text-white/80">
                         {formatEventCalendarDate(event.eventDate)}
@@ -272,13 +272,13 @@ export function EventsTable({
                     </div>
                     <div>
                       <p className="text-[10px] uppercase tracking-wider text-white/40">
-                        Sold
+                        Vendidos
                       </p>
                       <p className="text-white/80 tabular-nums">
                         {soldTickets.toLocaleString("es-MX")}
                       </p>
                       <p className="text-[11px] text-white/40">
-                        of {totalTickets.toLocaleString("es-MX")} · includes used
+                        de {totalTickets.toLocaleString("es-MX")} · incluye usados
                       </p>
                     </div>
                     <div className="flex items-end gap-2">
@@ -291,7 +291,7 @@ export function EventsTable({
                             : "bg-red-500/20 text-red-400"
                         }`}
                       >
-                        {event.isActive ? "Published" : "Draft"}
+                        {event.isActive ? "Publicado" : "Borrador"}
                       </button>
                       <button
                         type="button"
@@ -305,13 +305,13 @@ export function EventsTable({
                         }`}
                         title={
                           event.isFeatured
-                            ? "Remove from hero"
-                            : "Feature on hero"
+                            ? "Quitar del hero"
+                            : "Destacar en el hero"
                         }
                         aria-label={
                           event.isFeatured
-                            ? "Remove from hero"
-                            : "Feature on hero"
+                            ? "Quitar del hero"
+                            : "Destacar en el hero"
                         }
                       >
                         <Star
@@ -343,7 +343,7 @@ export function EventsTable({
                     Date
                   </th>
                   <th className="text-left py-4 px-4 text-white/90 font-semibold">
-                    Sold
+                    Vendidos
                   </th>
                   <th className="text-left py-4 px-4 text-white/90 font-semibold">
                     Status
@@ -390,10 +390,10 @@ export function EventsTable({
                       </td>
                       <td className="py-4 px-4">
                         <p className="text-white/80 tabular-nums">
-                          {soldTickets.toLocaleString("es-MX")} sold
+                          {soldTickets.toLocaleString("es-MX")} vendidos
                         </p>
                         <p className="text-white/40 text-xs">
-                          of {totalTickets.toLocaleString("es-MX")} · includes used
+                          de {totalTickets.toLocaleString("es-MX")} · incluye usados
                         </p>
                       </td>
                       <td className="py-4 px-4">
@@ -408,7 +408,7 @@ export function EventsTable({
                               : "bg-red-500/20 text-red-400"
                           }`}
                         >
-                          {event.isActive ? "Published" : "Draft"}
+                          {event.isActive ? "Publicado" : "Borrador"}
                         </button>
                       </td>
                       <td className="py-4 px-4">
@@ -424,8 +424,8 @@ export function EventsTable({
                           }`}
                           title={
                             event.isFeatured
-                              ? "Remove from hero"
-                              : "Feature on hero"
+                              ? "Quitar del hero"
+                              : "Destacar en el hero"
                           }
                         >
                           <Star

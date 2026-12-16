@@ -22,18 +22,18 @@ export default function Error({
     <div className="min-h-screen flex items-center justify-center bg-[#0a0a0a] p-4">
       <div className="text-center max-w-md">
         <h1 className="text-2xl font-bold text-white mb-4">
-          {isChunkError ? "Update available" : "Something went wrong"}
+          {isChunkError ? "Actualización disponible" : "Algo salió mal"}
         </h1>
         <p className="text-gray-400 mb-6">
           {isChunkError
-            ? "A newer version of the site is available. Please reload the page to continue."
-            : "An unexpected error occurred. Try reloading the page."}
+            ? "Hay una versión más nueva del sitio. Recarga la página para continuar."
+            : "Ocurrió un error inesperado. Intenta recargar la página."}
         </p>
         <button
           onClick={() => window.location.reload()}
           className="px-6 py-3 bg-white text-black font-semibold rounded hover:bg-gray-200 transition-colors"
         >
-          Reload page
+          Recargar página
         </button>
       </div>
     </div>

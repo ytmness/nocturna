@@ -172,7 +172,7 @@ export default function PaymentLinkPage() {
               />
               <input
                 className="w-full bg-white/5 border border-white/15 rounded-lg px-3 py-2 text-white text-sm"
-                placeholder="Email"
+                placeholder="Correo"
                 type="email"
                 value={buyerEmail}
                 onChange={(e) => setBuyerEmail(e.target.value)}
