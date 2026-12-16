@@ -67,7 +67,7 @@ export async function POST(request: NextRequest) {
     if (action === "section") {
       const section = await prisma.gallerySection.create({
         data: {
-          title: title || "New section",
+          title: title || "Nueva sección",
           sortOrder: body.sortOrder ?? 0,
         },
       });

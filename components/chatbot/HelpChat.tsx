@@ -32,15 +32,27 @@ const STAFF_PREFIXES = [
   "/barra",
 ];
 
+const AUTH_PREFIXES = [
+  "/login",
+  "/register",
+  "/registro",
+  "/verificar-email",
+  "/reset-password",
+];
+
 function makeId() {
   return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
 }
 
 export function HelpChatHost() {
   const pathname = usePathname() || "/";
-  const hidden = STAFF_PREFIXES.some(
-    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
-  );
+  const hidden =
+    STAFF_PREFIXES.some(
+      (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
+    ) ||
+    AUTH_PREFIXES.some(
+      (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
+    );
   if (hidden) return null;
   return <HelpChat />;
 }

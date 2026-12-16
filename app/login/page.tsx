@@ -214,7 +214,7 @@ function LoginContent() {
       subtitle="Inicia sesión para ver tus boletos y explorar eventos."
       benefits={LOGIN_BENEFITS}
       cardTitle="Iniciar sesión"
-      cardSubtitle="Entra con tu correo o con una red social"
+      cardSubtitle="Entra con tu correo y contraseña"
     >
       {emailParam ? (
         <p className="mb-5 rounded-xl border border-[#C9A96E]/30 bg-[#C9A96E]/10 px-3 py-2.5 text-center text-sm text-[#E0C58A]">

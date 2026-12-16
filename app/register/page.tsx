@@ -25,7 +25,7 @@ const REGISTER_BENEFITS = [
   {
     icon: CheckCircle,
     title: "Registro rápido",
-    body: "Con Google, Apple, o correo y contraseña",
+    body: "Correo y contraseña en menos de un minuto",
   },
   {
     icon: Ticket,
