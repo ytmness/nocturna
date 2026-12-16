@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Calendar, MapPin } from "lucide-react";
@@ -32,6 +31,8 @@ import { sanitizeRedirectPath } from "@/lib/auth/redirect-path";
 import { CLIENT_TOUR } from "@/components/onboarding/tours";
 import { NOCTURNA_PLACEHOLDER_IMAGE_PATH } from "@/lib/brand";
 import { HeroVideo } from "@/components/landing/HeroVideo";
+import { LandingBarPitch } from "@/components/marketing/LandingBarPitch";
+import { SiteFooter } from "@/components/marketing/SiteFooter";
 
 function convertEventToConcert(event: any): Concert {
   const formattedDate = formatEventCalendarDate(event.eventDate);
@@ -277,11 +278,11 @@ export default function HomePage() {
       if (data.success && data.data) {
         router.push(`/eventos/${concert.id}`);
       } else {
-        toast.error("Error loading event information");
+        toast.error("No se pudo cargar la información del evento");
       }
     } catch (error) {
       console.error("Error verifying event:", error);
-      toast.error("Error verifying the event");
+      toast.error("No se pudo verificar el evento");
     }
   };
 
@@ -295,7 +296,7 @@ export default function HomePage() {
       0
     );
     alert(
-      "Payment functionality coming soon. Total: $" +
+      "El pago estará disponible pronto. Total: $" +
         total.toLocaleString() +
         " MXN"
     );
@@ -306,7 +307,7 @@ export default function HomePage() {
       <div className="min-h-screen nocturna-bg-main flex items-center justify-center">
         <div className="text-center">
           <div className="w-16 h-16 border-2 border-white/30 border-t-white rounded-full animate-spin mx-auto mb-4" aria-hidden />
-          <p className="text-white/70 text-xl">Loading events…</p>
+          <p className="text-white/70 text-xl">Cargando eventos…</p>
         </div>
       </div>
     );
@@ -351,7 +352,7 @@ export default function HomePage() {
             priority
           />
           <p className="nocturna-subtitle text-lg md:text-xl tracking-[0.4em] mb-10">
-            AWAKE IN A DREAM
+            DESPIERTA EN UN SUEÑO
           </p>
 
           <div className="flex flex-col items-center gap-5">
@@ -360,7 +361,7 @@ export default function HomePage() {
               data-tour="client-view-events"
               className="nocturna-btn px-10 py-4 text-base inline-flex items-center gap-2"
             >
-              View events
+              Ver eventos
             </a>
             {sessionReady && sessionUser ? (
               <button
@@ -368,7 +369,7 @@ export default function HomePage() {
                 onClick={() => router.push("/mis-boletos")}
                 className="nocturna-nav-link text-sm uppercase tracking-wider text-white/70 hover:text-white underline-offset-4 hover:underline"
               >
-                My tickets
+                Mis boletos
               </button>
             ) : sessionReady ? (
               <button
@@ -376,7 +377,7 @@ export default function HomePage() {
                 onClick={() => router.push("/register")}
                 className="nocturna-nav-link text-sm uppercase tracking-wider text-white/70 hover:text-white underline-offset-4 hover:underline"
               >
-                Create free account
+                Crear cuenta gratis
               </button>
             ) : null}
           </div>
@@ -387,7 +388,7 @@ export default function HomePage() {
           <div className="absolute bottom-0 left-0 right-0 z-20 border-t border-white/10 bg-black/55 backdrop-blur-xl">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6 text-white text-center sm:text-left min-w-0">
-                <span className="nocturna-eyebrow shrink-0">Next event</span>
+                <span className="nocturna-eyebrow shrink-0">Próximo evento</span>
                 <span className="font-bold text-lg md:text-xl truncate">
                   {nextEvent.artist}
                 </span>
@@ -407,12 +408,14 @@ export default function HomePage() {
                 onClick={() => handleSelectConcert(nextEvent)}
                 className="nocturna-btn shrink-0 px-6 py-3 text-sm"
               >
-                Buy tickets
+                Comprar boletos
               </button>
             </div>
           </div>
         )}
       </section>
+
+      <LandingBarPitch />
 
       {/* 2. UPCOMING EVENTS */}
       <RevealSection>
@@ -423,10 +426,10 @@ export default function HomePage() {
         >
           <div className="max-w-7xl mx-auto relative z-10">
             <h2 className="nocturna-display text-center mb-4">
-              Upcoming Events
+              Próximos eventos
             </h2>
             <p className="nocturna-lede text-center mx-auto mb-16">
-              Get in the dream with us.
+              Entra al sueño con nosotros.
             </p>
 
             <CarouselPosterSettingsProvider>
@@ -470,17 +473,17 @@ export default function HomePage() {
                 </UpcomingEventsCarousel>
               ) : (
                 <p className="text-center text-white/60 py-12">
-                  No upcoming events at the moment
+                  No hay eventos próximos por ahora
                 </p>
               )}
 
               {pastConcerts.length > 0 && (
                 <div className="mt-24">
                   <h2 className="nocturna-display text-center mb-4">
-                    Past events
+                    Eventos pasados
                   </h2>
                   <p className="nocturna-lede text-center mx-auto mb-16">
-                    Events that have already taken place
+                    Eventos que ya sucedieron
                   </p>
                   <UpcomingEventsCarousel
                     standaloneSettingsProvider={false}
@@ -496,7 +499,7 @@ export default function HomePage() {
                         isFeatured={index === 0}
                         carouselGlass
                         onSelect={() =>
-                          toast.info("This event has already passed")
+                          toast.info("Este evento ya pasó")
                         }
                       />
                     ))}
@@ -517,27 +520,27 @@ export default function HomePage() {
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div className="text-center lg:text-left">
               <p className="nocturna-eyebrow mb-4">
-                Exclusive events &amp; promotions
+                Eventos y promociones exclusivas
               </p>
               <h2 className="nocturna-display mb-6">
-                Be part of Nocturna
+                Forma parte de Nocturna
               </h2>
               <p className="nocturna-lede mx-auto lg:mx-0 mb-8">
                 {sessionReady && sessionUser
-                  ? "You are already part of Nocturna. Explore events or check your tickets."
-                  : "Join our community and get updates on the best live events."}
+                  ? "Ya formas parte de Nocturna. Explora eventos o revisa tus boletos."
+                  : "Únete a la comunidad y entérate de las mejores noches en vivo."}
               </p>
               {sessionReady && sessionUser ? (
                 <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
                   <a href="#eventos" className="nocturna-btn px-8 py-3.5 text-center">
-                    View events
+                    Ver eventos
                   </a>
                   <button
                     type="button"
                     onClick={() => router.push("/mis-boletos")}
                     className="nocturna-nav-link px-8 py-3.5 rounded-none border border-white/30 text-white/90 hover:bg-white/10 uppercase tracking-wider text-sm font-medium"
                   >
-                    My tickets
+                    Mis boletos
                   </button>
                 </div>
               ) : sessionReady ? (
@@ -547,14 +550,14 @@ export default function HomePage() {
                     onClick={() => router.push("/register")}
                     className="nocturna-btn px-8 py-3.5"
                   >
-                    Create my account
+                    Crear mi cuenta
                   </button>
                   <button
                     type="button"
                     onClick={() => router.push("/login")}
                     className="nocturna-nav-link px-8 py-3.5 rounded-none border border-white/30 text-white/90 hover:bg-white/10 uppercase tracking-wider text-sm font-medium"
                   >
-                    I already have an account
+                    Ya tengo cuenta
                   </button>
                 </div>
               ) : null}
@@ -567,45 +570,7 @@ export default function HomePage() {
         </section>
       </RevealSection>
 
-      {/* 5. FOOTER */}
-      <footer className="border-t border-white/10 py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-10">
-          <Link
-            href="/"
-            className="nocturna-nav-link text-white text-xl font-bold uppercase tracking-[0.3em] hover:text-white/80"
-            translate="no"
-          >
-            NOCTURNA
-          </Link>
-
-          <nav className="flex flex-wrap items-center justify-center gap-8 md:gap-12 text-sm" aria-label="Footer">
-            <a
-              href="#eventos"
-              className="nocturna-nav-link text-white/60 hover:text-white uppercase tracking-wider"
-            >
-              Events
-            </a>
-            <Link
-              href="/galeria"
-              className="nocturna-nav-link text-white/60 hover:text-white uppercase tracking-wider"
-            >
-              Gallery
-            </Link>
-            <Link
-              href="/mis-boletos"
-              className="nocturna-nav-link text-white/60 hover:text-white uppercase tracking-wider"
-            >
-              My Tickets
-            </Link>
-          </nav>
-        </div>
-
-        <div className="max-w-7xl mx-auto mt-12 pt-8 border-t border-white/10 text-center">
-          <p className="text-white/40 text-xs uppercase tracking-wider">
-            © {new Date().getFullYear()} Nocturna
-          </p>
-        </div>
-      </footer>
+      <SiteFooter />
 
       {showCart && (
         <Cart

@@ -18,7 +18,7 @@ export function BrandPresenceCarousel() {
   return (
     <section className="py-16 sm:py-24 border-t border-white/10 overflow-hidden bg-[#0a0a0a]">
       <h2 className="nocturna-title-secondary text-center text-2xl sm:text-3xl md:text-4xl mb-12 uppercase tracking-widest font-bold">
-        Brand Presence
+        Presencia de marca
       </h2>
       <div className="relative">
         <div className="flex brand-scroll-animate">
@@ -30,7 +30,7 @@ export function BrandPresenceCarousel() {
             >
               <Image
                 src={src}
-                alt={`Partner ${i + 1}`}
+                alt={`Marca aliada ${i + 1}`}
                 width={160}
                 height={160}
                 className="object-contain w-full h-full"
@@ -46,7 +46,7 @@ export function BrandPresenceCarousel() {
             >
               <Image
                 src={src}
-                alt={`Partner ${i + 1}`}
+                alt={`Marca aliada ${i + 1}`}
                 width={160}
                 height={160}
                 className="object-contain w-full h-full"

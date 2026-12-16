@@ -564,9 +564,9 @@
     "semantic_hash": ""
   },
   "app/page.tsx": {
-    "mtime": 1797380239.9636796,
-    "seen": 1797380615.2481236,
-    "ast_hash": "33b493e23e17d8570a6de811e1e86bcb",
+    "mtime": 1797381920.7993767,
+    "seen": 1797382009.6781826,
+    "ast_hash": "47670028e674a120db76bd4550b8e8cd",
     "semantic_hash": ""
   },
   "app/pago-exitoso/page.tsx": {
@@ -636,15 +636,15 @@
     "semantic_hash": ""
   },
   "components/BrandPresenceCarousel.tsx": {
-    "mtime": 1797358523.185865,
-    "seen": 1797380615.2481475,
-    "ast_hash": "19d9237039757be542f97e41b894c06b",
+    "mtime": 1797381914.5154455,
+    "seen": 1797382009.6786857,
+    "ast_hash": "13796d334d332613f024b993abb3000c",
     "semantic_hash": ""
   },
   "components/ContactForm.tsx": {
-    "mtime": 1797358523.185865,
-    "seen": 1797380615.2481484,
-    "ast_hash": "f25ce66b615d0ad6ec77898bac7ba2fe",
+    "mtime": 1797381912.8594637,
+    "seen": 1797382009.6786876,
+    "ast_hash": "bb11476cedba2843466137f91cfb268b",
     "semantic_hash": ""
   },
   "components/CursorFollower.tsx": {
@@ -876,9 +876,9 @@
     "semantic_hash": ""
   },
   "components/layout/SiteHeader.tsx": {
-    "mtime": 1797358523.1778638,
-    "seen": 1797380615.2482245,
-    "ast_hash": "2f4ccfe232b7c8b8d241f211538acd7e",
+    "mtime": 1797381885.8477557,
+    "seen": 1797382009.6804926,
+    "ast_hash": "92d1dced0afe4fd052c2b537ebcec0b2",
     "semantic_hash": ""
   },
   "components/mensajes/ChatPanel.tsx": {
@@ -3387,9 +3387,9 @@
     "semantic_hash": ""
   },
   "components/landing/HeroVideo.tsx": {
-    "mtime": 1797380237.6870584,
-    "seen": 1797380615.2482235,
-    "ast_hash": "870b994a899ee9fd8936f5d8bf5808f2",
+    "mtime": 1797381063.5665073,
+    "seen": 1797382009.680491,
+    "ast_hash": "ca62c1eca234a086ea0cc3d2f9dff2db",
     "semantic_hash": ""
   },
   "scripts/seed-bar-demo.ts": {
@@ -3435,21 +3435,57 @@
     "semantic_hash": ""
   },
   "public/landing/hero-poster.jpg": {
-    "mtime": 1797380236.203332,
-    "seen": 1797380615.2485313,
-    "ast_hash": "1e302e6e0940fd5ff8dfe4375f2dde6d",
+    "mtime": 1797381063.4345093,
+    "seen": 1797382009.6875198,
+    "ast_hash": "a48e5999c006c0499b781c9888057264",
     "semantic_hash": ""
   },
   "public/landing/hero-sequence.mp4": {
-    "mtime": 1797380236.1993327,
-    "seen": 1797380615.2485397,
-    "ast_hash": "04728177e793c907d0140e88d73d2038",
+    "mtime": 1797381063.4265094,
+    "seen": 1797382009.6876976,
+    "ast_hash": "64eee3f04f44a4574e610276e9748ea5",
     "semantic_hash": ""
   },
   "public/landing/hero-sequence.webm": {
-    "mtime": 1797380236.203332,
-    "seen": 1797380615.2485409,
-    "ast_hash": "c927cd2d562b82a700e82a1d9501e241",
+    "mtime": 1797381063.4305093,
+    "seen": 1797382009.6876988,
+    "ast_hash": "77ed8ddc46350952abda7c634bb1a4b3",
+    "semantic_hash": ""
+  },
+  "app/como-funciona/page.tsx": {
+    "mtime": 1797381856.868061,
+    "seen": 1797382009.67729,
+    "ast_hash": "be235a0deb8ea00c12ad412f71308abb",
+    "semantic_hash": ""
+  },
+  "app/faq/page.tsx": {
+    "mtime": 1797381871.3439095,
+    "seen": 1797382009.6775742,
+    "ast_hash": "75cbf4a7506b02fcef145e1c184f3b3b",
+    "semantic_hash": ""
+  },
+  "app/organizadores/page.tsx": {
+    "mtime": 1797381849.1161413,
+    "seen": 1797382009.6781218,
+    "ast_hash": "40119121d8757b9f51773ab7e43a05af",
+    "semantic_hash": ""
+  },
+  "components/marketing/LandingBarPitch.tsx": {
+    "mtime": 1797381834.8602872,
+    "seen": 1797382009.680494,
+    "ast_hash": "0bbf6166aea99e1ca79d4a27ab11bf58",
+    "semantic_hash": ""
+  },
+  "components/marketing/MarketingShell.tsx": {
+    "mtime": 1797381828.5563512,
+    "seen": 1797382009.6804955,
+    "ast_hash": "e7557b533b5a933e38d150c2540ad676",
+    "semantic_hash": ""
+  },
+  "components/marketing/SiteFooter.tsx": {
+    "mtime": 1797381827.5083616,
+    "seen": 1797382009.6804972,
+    "ast_hash": "f19bfd3a77a474e3f18955b67bfdd69d",
     "semantic_hash": ""
   },
   "package-lock.json": {

@@ -24,7 +24,7 @@ export function ContactForm() {
 
     if (!formData.agreedToTerms) {
       setTermsError(true);
-      toast.error("Please accept the privacy policy and terms of use");
+      toast.error("Acepta la política de privacidad y los términos de uso");
       return;
     }
     setTermsError(false);
@@ -43,7 +43,7 @@ export function ContactForm() {
         throw new Error(data.error || "No se pudo enviar el mensaje");
       }
 
-      toast.success(data.message || "Thanks! We will be in touch soon.");
+      toast.success(data.message || "Gracias. Te contactaremos pronto.");
       setFormData({
         name: "",
         lastName: "",
@@ -67,7 +67,7 @@ export function ContactForm() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div>
           <label htmlFor="contact-name" className="sr-only">
-            First name
+            Nombre
           </label>
           <input
             id="contact-name"
@@ -77,13 +77,13 @@ export function ContactForm() {
             required
             value={formData.name}
             onChange={(e) => setFormData((p) => ({ ...p, name: e.target.value }))}
-            placeholder="First name…"
+            placeholder="Nombre…"
             className={fieldClass}
           />
         </div>
         <div>
           <label htmlFor="contact-lastName" className="sr-only">
-            Last name
+            Apellido
           </label>
           <input
             id="contact-lastName"
@@ -93,7 +93,7 @@ export function ContactForm() {
             required
             value={formData.lastName}
             onChange={(e) => setFormData((p) => ({ ...p, lastName: e.target.value }))}
-            placeholder="Last name…"
+            placeholder="Apellido…"
             className={fieldClass}
           />
         </div>
@@ -101,7 +101,7 @@ export function ContactForm() {
 
       <div>
         <label htmlFor="contact-email" className="sr-only">
-          Email
+          Correo
         </label>
         <input
           id="contact-email"
@@ -112,14 +112,14 @@ export function ContactForm() {
           required
           value={formData.email}
           onChange={(e) => setFormData((p) => ({ ...p, email: e.target.value }))}
-          placeholder="Email…"
+          placeholder="Correo…"
           className={fieldClass}
         />
       </div>
 
       <div>
         <label htmlFor="contact-phone" className="sr-only">
-          Phone
+          Teléfono
         </label>
         <input
           id="contact-phone"
@@ -128,7 +128,7 @@ export function ContactForm() {
           autoComplete="tel"
           value={formData.phone}
           onChange={(e) => setFormData((p) => ({ ...p, phone: e.target.value }))}
-          placeholder="Phone…"
+          placeholder="Teléfono…"
           className={fieldClass}
         />
       </div>
@@ -136,7 +136,7 @@ export function ContactForm() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div>
           <label htmlFor="contact-country" className="sr-only">
-            Country
+            País
           </label>
           <input
             id="contact-country"
@@ -145,13 +145,13 @@ export function ContactForm() {
             autoComplete="country-name"
             value={formData.country}
             onChange={(e) => setFormData((p) => ({ ...p, country: e.target.value }))}
-            placeholder="Country…"
+            placeholder="País…"
             className={fieldClass}
           />
         </div>
         <div>
           <label htmlFor="contact-city" className="sr-only">
-            City
+            Ciudad
           </label>
           <input
             id="contact-city"
@@ -160,7 +160,7 @@ export function ContactForm() {
             autoComplete="address-level2"
             value={formData.city}
             onChange={(e) => setFormData((p) => ({ ...p, city: e.target.value }))}
-            placeholder="City…"
+            placeholder="Ciudad…"
             className={fieldClass}
           />
         </div>
@@ -182,12 +182,12 @@ export function ContactForm() {
           className="mt-1 w-4 h-4 rounded border-white/40 bg-white/5 text-[#5B8DEF] focus-visible:ring-2 focus-visible:ring-[#7BA3E8]"
         />
         <label htmlFor="contact-terms" className="text-white/75 text-sm cursor-pointer">
-          I have read and accept the privacy policy and terms of use.
+          He leído y acepto la política de privacidad y los términos de uso.
         </label>
       </div>
       {termsError && (
         <p id="contact-terms-error" role="alert" className="text-red-300 text-sm -mt-3">
-          You must accept the privacy policy and terms of use.
+          Debes aceptar la política de privacidad y los términos de uso.
         </p>
       )}
 
@@ -196,7 +196,7 @@ export function ContactForm() {
         disabled={isSubmitting}
         className="nocturna-btn w-full sm:w-auto px-12 py-4"
       >
-        {isSubmitting ? "Sending…" : "Send"}
+        {isSubmitting ? "Enviando…" : "Enviar"}
       </button>
     </form>
   );

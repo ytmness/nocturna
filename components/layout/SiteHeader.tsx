@@ -40,6 +40,8 @@ function buildNavItems(
   const items: NavItem[] = [
     { href: eventsHref, label: "Eventos" },
     { href: "/explorar", label: "Explorar" },
+    { href: "/como-funciona", label: "Cómo funciona" },
+    { href: "/organizadores", label: "Para bares" },
     { href: "/galeria", label: "Galería" },
   ];
 
@@ -70,7 +72,7 @@ function buildNavItems(
   }
 
   if (user?.staffRoles?.includes("MESA_HOST")) {
-    items.push({ href: "/accesos", label: "My tables" });
+    items.push({ href: "/accesos", label: "Mis mesas" });
   }
 
   return items;
@@ -144,14 +146,14 @@ export function SiteHeader({ onUserChange, eventsHref = "#eventos" }: SiteHeader
       await fetch("/api/auth/logout", { method: "POST", credentials: "include" });
       setUser(null);
       onUserChangeRef.current?.(null);
-      toast.success("Signed out");
+      toast.success("Sesión cerrada");
       window.location.href = "/";
     } catch {
       toast.error("No se pudo cerrar sesión");
     }
   };
 
-  const displayName = user?.name?.trim() || user?.email || "Account";
+  const displayName = user?.name?.trim() || user?.email || "Cuenta";
   const cartCount = cart?.itemCount ?? 0;
   const navItems = buildNavItems(user, eventsHref);
 
@@ -182,13 +184,13 @@ export function SiteHeader({ onUserChange, eventsHref = "#eventos" }: SiteHeader
           type="button"
           onClick={() => router.push("/")}
           className="nocturna-nav-link relative z-10 text-white/90 text-xs sm:text-sm font-medium uppercase tracking-wider hover:text-white shrink-0 leading-none py-2"
-          aria-label="NOCTURNA home"
+          aria-label="Inicio NOCTURNA"
           translate="no"
         >
           NOCTURNA
         </button>
 
-        <nav className="relative z-10 flex items-center gap-1.5 sm:gap-3 lg:gap-5 min-w-0 shrink" aria-label="Main">
+        <nav className="relative z-10 flex items-center gap-1.5 sm:gap-3 lg:gap-5 min-w-0 shrink" aria-label="Principal">
           <div className="hidden lg:flex items-center gap-5 min-w-0">
             {navItems.map((item) => renderNavLink(item))}
           </div>
@@ -201,7 +203,9 @@ export function SiteHeader({ onUserChange, eventsHref = "#eventos" }: SiteHeader
                 data-tour="client-cart"
                 className="nocturna-nav-link relative p-2 text-white/80 hover:text-white"
                 aria-label={
-                  cartCount > 0 ? `Cart, ${cartCount} items` : "Cart"
+                  cartCount > 0
+                    ? `Carrito, ${cartCount} artículos`
+                    : "Carrito"
                 }
               >
                 <ShoppingBag className="w-5 h-5" aria-hidden />
@@ -229,7 +233,7 @@ export function SiteHeader({ onUserChange, eventsHref = "#eventos" }: SiteHeader
                     className="nocturna-nav-link inline-flex items-center gap-1 max-w-[9rem] sm:max-w-[12rem] px-2.5 py-1.5 text-white/90 text-xs sm:text-sm font-medium uppercase tracking-wider hover:text-white border border-white/25 rounded-full"
                     aria-expanded={profileOpen}
                     aria-haspopup="menu"
-                    aria-label={`Perfil menu for ${displayName}`}
+                    aria-label={`Menú de perfil de ${displayName}`}
                   >
                     <span className="truncate">{displayName}</span>
                     <ChevronDown
@@ -258,7 +262,7 @@ export function SiteHeader({ onUserChange, eventsHref = "#eventos" }: SiteHeader
                         className="block px-4 py-2.5 text-xs uppercase tracking-wider text-white/80 hover:text-white hover:bg-white/5"
                         onClick={() => setPerfilOpen(false)}
                       >
-                        Settings
+                        Configuración
                       </Link>
                       <Link
                         href="/mis-boletos"
@@ -267,6 +271,14 @@ export function SiteHeader({ onUserChange, eventsHref = "#eventos" }: SiteHeader
                         onClick={() => setPerfilOpen(false)}
                       >
                         Mis boletos
+                      </Link>
+                      <Link
+                        href="/faq"
+                        role="menuitem"
+                        className="block px-4 py-2.5 text-xs uppercase tracking-wider text-white/80 hover:text-white hover:bg-white/5"
+                        onClick={() => setPerfilOpen(false)}
+                      >
+                        FAQ
                       </Link>
                       <button
                         type="button"
@@ -299,7 +311,7 @@ export function SiteHeader({ onUserChange, eventsHref = "#eventos" }: SiteHeader
               className="nocturna-nav-link lg:hidden p-2 text-white/85 hover:text-white"
               aria-expanded={menuOpen}
               aria-controls="nocturna-mobile-nav"
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
             >
               {menuOpen ? (
                 <X className="w-5 h-5" aria-hidden />
@@ -317,16 +329,16 @@ export function SiteHeader({ onUserChange, eventsHref = "#eventos" }: SiteHeader
           className="fixed inset-0 z-40 lg:hidden"
           role="dialog"
           aria-modal="true"
-          aria-label="Navigation"
+          aria-label="Navegación"
         >
           <button
             type="button"
             className="absolute inset-0 bg-black/55 backdrop-blur-[2px]"
-            aria-label="Close menu"
+            aria-label="Cerrar menú"
             onClick={() => setMenuOpen(false)}
           />
           <div className="nocturna-mobile-nav-sheet absolute left-4 right-4 overflow-y-auto rounded-2xl border border-white/12 bg-[#0A0A0A]/92 backdrop-blur-xl shadow-[0_24px_80px_rgba(0,0,0,0.45)]">
-            <nav className="flex flex-col p-2" aria-label="Mobile">
+            <nav className="flex flex-col p-2" aria-label="Móvil">
               {navItems.map((item) => (
                 <div key={`${item.href}-${item.label}`}>
                   {item.href.startsWith("#") ? (
@@ -365,7 +377,7 @@ export function SiteHeader({ onUserChange, eventsHref = "#eventos" }: SiteHeader
                     className="block rounded-xl px-4 py-3.5 text-sm uppercase tracking-wider text-white/85 hover:text-white hover:bg-white/5"
                     onClick={() => setMenuOpen(false)}
                   >
-                    Settings
+                    Configuración
                   </Link>
                   <Link
                     href="/mis-boletos"
@@ -373,6 +385,13 @@ export function SiteHeader({ onUserChange, eventsHref = "#eventos" }: SiteHeader
                     onClick={() => setMenuOpen(false)}
                   >
                     Mis boletos
+                  </Link>
+                  <Link
+                    href="/faq"
+                    className="block rounded-xl px-4 py-3.5 text-sm uppercase tracking-wider text-white/85 hover:text-white hover:bg-white/5"
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    FAQ
                   </Link>
                   <button
                     type="button"
@@ -396,7 +415,14 @@ export function SiteHeader({ onUserChange, eventsHref = "#eventos" }: SiteHeader
                     className="block rounded-xl px-4 py-3.5 text-sm uppercase tracking-wider text-white hover:bg-white/5"
                     onClick={() => setMenuOpen(false)}
                   >
-                    Create account
+                    Crear cuenta
+                  </Link>
+                  <Link
+                    href="/faq"
+                    className="block rounded-xl px-4 py-3.5 text-sm uppercase tracking-wider text-white/85 hover:text-white hover:bg-white/5"
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    FAQ
                   </Link>
                 </>
               )}
