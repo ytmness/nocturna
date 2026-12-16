@@ -122,8 +122,10 @@ function UpcomingEventsCarouselInner({
 
   if (!children || uniqueCount === 0) return null;
 
-  const stageMinSm = Math.max(layout.slideHeightMobile + 48, 520);
-  const stageMinMd = Math.max(layout.slideHeightDesktop + 72, 640);
+  /** Alto de la tarjeta = póster 4:5 + panel de info (~150px) + margen para el hover. */
+  const cardW = Math.max(layout.slideWidth, 280);
+  const stageMinSm = 560;
+  const stageMinMd = Math.round(cardW * 1.25 + 150 + 40);
 
   return (
     <div
@@ -196,12 +198,10 @@ function UpcomingEventsCarouselInner({
           {slideNodes.map((child, i) => (
             <SwiperSlide key={i} className="!w-auto">
               <div
-                className="flex items-stretch justify-center [&>article]:w-full [&>article]:h-full w-[min(calc(100vw-1.5rem),var(--carousel-sw))] h-[var(--carousel-sh)] md:h-[var(--carousel-sh-md)]"
+                className="flex items-stretch justify-center [&>article]:w-full [&>article]:h-full w-[min(78vw,var(--carousel-sw))]"
                 style={
                   {
                     "--carousel-sw": `${layout.slideWidth}px`,
-                    "--carousel-sh": `${layout.slideHeightMobile}px`,
-                    "--carousel-sh-md": `${layout.slideHeightDesktop}px`,
                   } as React.CSSProperties
                 }
               >

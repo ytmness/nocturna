@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useSlowVideo } from "@/hooks/useSlowVideo";
 
 const DESKTOP = {
   webm: "/landing/v4/login-bg-desktop.webm",
@@ -49,6 +50,9 @@ export function HeroVideo() {
   useEffect(() => {
     setVideoFailed(false);
   }, [isDesktop]);
+
+  // Reaplica 0.5x también tras cada loop/seek (algunos navegadores lo resetean)
+  useSlowVideo(videoRef, showVideo, [isDesktop]);
 
   const applyRate = useCallback(() => {
     const v = videoRef.current;

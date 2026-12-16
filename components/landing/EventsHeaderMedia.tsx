@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
+import { useSlowVideo } from "@/hooks/useSlowVideo";
 
 const HEADER_WEBM = "/landing/v4/events-header-loop.webm";
 const HEADER_MP4 = "/landing/v4/events-header-loop.mp4";
@@ -50,6 +51,8 @@ export function EventsHeaderMedia({
     !reducedMotion &&
     !videoFailed &&
     !(imageOnlyOnMobile && isMobile);
+
+  useSlowVideo(videoRef, useVideo);
 
   useEffect(() => {
     const video = videoRef.current;

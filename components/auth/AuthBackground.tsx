@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useSlowVideo } from "@/hooks/useSlowVideo";
 
 const DESKTOP = {
   webm: "/landing/v4/login-bg-desktop.webm",
@@ -49,6 +50,8 @@ export function AuthBackground() {
   useEffect(() => {
     setVideoFailed(false);
   }, [isDesktop]);
+
+  useSlowVideo(videoRef, showVideo, [isDesktop, pack.webm, pack.mp4]);
 
   useEffect(() => {
     const video = videoRef.current;
