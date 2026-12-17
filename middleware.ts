@@ -1,6 +1,9 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-/** Rutas viejas de aftermovies que llevaban Somnus en el nombre de archivo. */
+/**
+ * Redirects 308 de aftermovies con nombres de archivo históricos.
+ * Las claves conservan el path viejo (bookmarks / embeds) → archivo renombrado.
+ */
 const RENAMED_ASSETS: Record<string, string> = {
   "/assets/SOMNUS VIVA BRUNCH 2.0.mp4": "/assets/VIVA BRUNCH 2.0.mp4",
   "/assets/SOMNUS 30-08-25 AFTERMOVIE 2.0.mp4": "/assets/30-08-25 AFTERMOVIE 2.0.mp4",

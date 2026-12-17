@@ -485,6 +485,7 @@ model Event {
   commissionSettledPesos  Decimal @default(0) @db.Decimal(12, 2)
   commissionSettledAt     DateTime?
   settlementStatus        SettlementStatus @default(NONE)
+  barEnabled        Boolean  @default(false)
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt
 
@@ -510,6 +511,8 @@ model Event {
   codiCharges       CodiCharge[]
   commissionSettlements CommissionSettlement[]
   ledgerEntries     CommissionLedgerEntry[]
+  menuItems         MenuItem[]
+  barOrders         BarOrder[]
 
   @@index([eventDate])
   @@index([isActive])
@@ -801,6 +804,7 @@ model Ticket {
   ticketType      TicketType    @relation(fields: [ticketTypeId], references: [id])
   scans           TicketScan[]
   reprints        TicketReprint[]
+  barOrders       BarOrder[]
 
   @@index([qrCode])
   @@index([ticketNumber])
@@ -1485,6 +1489,7 @@ enum SettlementStatus {
 enum CodiChargeKind {
   SALE
   SETTLEMENT
+  ORDER
 }
 
 enum CodiChargeStatus {
@@ -1518,6 +1523,7 @@ model CodiCharge {
   metadata       Json?
   saleId         String?
   settlementId   String?
+  orderId        String?
   eventId        String?
   organizerId    String?
   createdAt      DateTime         @default(now())
@@ -1525,6 +1531,7 @@ model CodiCharge {
 
   sale         Sale?                   @relation(fields: [saleId], references: [id], onDelete: SetNull)
   settlement   CommissionSettlement?   @relation(fields: [settlementId], references: [id], onDelete: SetNull)
+  order        BarOrder?               @relation(fields: [orderId], references: [id], onDelete: SetNull)
   event        Event?                  @relation(fields: [eventId], references: [id], onDelete: SetNull)
   organizer    Organizer?              @relation(fields: [organizerId], references: [id], onDelete: SetNull)
 
@@ -1532,9 +1539,93 @@ model CodiCharge {
   @@index([peyTransactionId])
   @@index([saleId])
   @@index([settlementId])
+  @@index([orderId])
   @@index([eventId])
   @@index([organizerId])
   @@index([status, kind])
+}
+
+// =====================================================
+// BARRA EN TU CEL
+// =====================================================
+
+enum MenuCategory {
+  BEBIDAS
+  COCTELES
+  CERVEZAS
+  SHOTS
+  BOTELLAS
+  COMIDA
+  OTRO
+}
+
+enum BarOrderStatus {
+  PENDING_PAYMENT
+  PAID
+  PREPARING
+  READY
+  DELIVERED
+  CANCELLED
+}
+
+model MenuItem {
+  id         String       @id @default(uuid())
+  eventId    String
+  name       String
+  price      Decimal      @db.Decimal(10, 2)
+  imageUrl   String?
+  category   MenuCategory @default(BEBIDAS)
+  isActive   Boolean      @default(true)
+  isSoldOut  Boolean      @default(false)
+  sortOrder  Int          @default(0)
+  createdAt  DateTime     @default(now())
+  updatedAt  DateTime     @updatedAt
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([eventId])
+}
+
+model BarOrder {
+  id           String         @id @default(uuid())
+  eventId      String
+  ticketId     String
+  userId       String?
+  buyerName    String
+  tableNumber  String?
+  pickupCode   String
+  status       BarOrderStatus @default(PENDING_PAYMENT)
+  subtotal     Decimal        @db.Decimal(10, 2)
+  serviceFee   Decimal        @db.Decimal(10, 2)
+  total        Decimal        @db.Decimal(10, 2)
+  note         String?
+  paidAt       DateTime?
+  preparingAt  DateTime?
+  readyAt      DateTime?
+  deliveredAt  DateTime?
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  event        Event          @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  ticket       Ticket         @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  items        BarOrderItem[]
+  codiCharges  CodiCharge[]
+
+  @@index([eventId, status])
+  @@index([ticketId])
+}
+
+model BarOrderItem {
+  id            String  @id @default(uuid())
+  orderId       String
+  menuItemId    String?
+  nameSnapshot  String
+  priceSnapshot Decimal @db.Decimal(10, 2)
+  quantity      Int
+
+  order BarOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
 }
 
 model CommissionLedgerEntry {

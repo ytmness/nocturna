@@ -47,7 +47,7 @@ export type ProfileViewData = {
 
 function formatEventDate(iso: string) {
   try {
-    return new Date(iso).toLocaleDateString("en-US", {
+    return new Date(iso).toLocaleDateString("es-MX", {
       weekday: "long",
       month: "long",
       day: "numeric",
@@ -121,10 +121,10 @@ export function ProfileView({ profile, isOwn }: ProfileViewProps) {
                 {profile.emailVerified && (
                   <span
                     className="inline-flex items-center gap-1 text-[11px] uppercase tracking-wider text-[#9BB8F0]"
-                    title="Email verified"
+                    title="Correo verificado"
                   >
                     <ShieldCheck className="w-3.5 h-3.5" aria-hidden />
-                    Verified
+                    Verificado
                   </span>
                 )}
               </div>
@@ -134,15 +134,15 @@ export function ProfileView({ profile, isOwn }: ProfileViewProps) {
                   {profile.stats.completedPurchases}
                 </span>{" "}
                 {profile.stats.completedPurchases === 1
-                  ? "purchase"
-                  : "purchases"}
+                  ? "compra"
+                  : "compras"}
                 <span className="mx-2 text-white/25">·</span>
                 <span className="tabular-nums text-white/90">
                   {profile.stats.communities}
                 </span>{" "}
                 {profile.stats.communities === 1
-                  ? "community"
-                  : "communities"}
+                  ? "comunidad"
+                  : "comunidades"}
               </p>
 
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-white/70">
@@ -187,13 +187,13 @@ export function ProfileView({ profile, isOwn }: ProfileViewProps) {
                     href="/configuracion"
                     className="inline-flex items-center justify-center rounded-full border border-white/35 px-4 py-2 text-xs uppercase tracking-wider text-white/90 hover:bg-white/10 transition-colors"
                   >
-                    Edit Profile
+                    Editar perfil
                   </Link>
                   <Link
                     href="/configuracion#contact"
                     className="inline-flex items-center justify-center rounded-full border border-white/35 px-4 py-2 text-xs uppercase tracking-wider text-white/90 hover:bg-white/10 transition-colors"
                   >
-                    Link Email
+                    Datos de contacto
                   </Link>
                 </div>
               )}
@@ -226,7 +226,7 @@ export function ProfileView({ profile, isOwn }: ProfileViewProps) {
                   <p className="text-xs font-medium text-white/90 truncate">
                     {c.name}
                   </p>
-                  <p className="text-[10px] text-white/45 truncate">Community</p>
+                  <p className="text-[10px] text-white/45 truncate">Comunidad</p>
                 </Link>
               ))}
               {isOwn && (
@@ -234,7 +234,7 @@ export function ProfileView({ profile, isOwn }: ProfileViewProps) {
                   <div className="aspect-square rounded-xl border border-dashed border-white/20 bg-white/[0.02] mb-2 flex flex-col items-center justify-center gap-1 text-white/50 hover:text-white/80 hover:border-white/35 transition-colors">
                     <Plus className="w-5 h-5" aria-hidden />
                     <span className="text-[11px] uppercase tracking-wider">
-                      New
+                      Nuevo
                     </span>
                   </div>
                 </Link>
@@ -252,7 +252,7 @@ export function ProfileView({ profile, isOwn }: ProfileViewProps) {
                   "pb-3 text-white/50 hover:text-white transition-colors border-b-2 border-transparent",
                   tab === "calendar" && "text-white border-white"
                 )}
-                aria-label="Past events"
+                aria-label="Eventos pasados"
               >
                 <Calendar className="w-5 h-5" aria-hidden />
               </button>
@@ -264,7 +264,7 @@ export function ProfileView({ profile, isOwn }: ProfileViewProps) {
                   "pb-3 text-white/50 hover:text-white transition-colors border-b-2 border-transparent",
                   tab === "gallery" && "text-white border-white"
                 )}
-                aria-label="Gallery"
+                aria-label="Galería"
               >
                 <Images className="w-5 h-5" aria-hidden />
               </button>
@@ -273,10 +273,10 @@ export function ProfileView({ profile, isOwn }: ProfileViewProps) {
 
           {tab === "calendar" ? (
             <section className="mt-8">
-              <h2 className="text-lg font-medium mb-4">Past Events</h2>
+              <h2 className="text-lg font-medium mb-4">Eventos pasados</h2>
               {profile.pastEvents.length === 0 ? (
                 <p className="text-sm text-white/50 py-10 text-center">
-                  No past events yet.
+                  Aún no hay eventos pasados.
                 </p>
               ) : (
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
@@ -383,7 +383,7 @@ export function ProfilePageClient({ userId }: { userId?: string }) {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#050505] text-white/60 flex items-center justify-center">
-        Loading profile…
+        Cargando perfil…
       </div>
     );
   }

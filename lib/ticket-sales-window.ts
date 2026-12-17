@@ -78,7 +78,7 @@ export function eventTicketPurchaseState(
       allSoldOut: false,
       allSalesClosed: false,
       anyPurchasable: false,
-      ctaLabel: "Buy tickets",
+      ctaLabel: "Comprar boletos",
       ctaDisabled: true,
     };
   }
@@ -99,16 +99,16 @@ export function eventTicketPurchaseState(
     types.every((tt) => soldOut(tt) || status(tt) !== "open");
   const anyPurchasable = purchasable.length > 0;
 
-  let ctaLabel = "Buy tickets";
+  let ctaLabel = "Comprar boletos";
   let ctaDisabled = false;
   if (allSoldOut) {
-    ctaLabel = "Sold out";
+    ctaLabel = "Agotado";
     ctaDisabled = true;
   } else if (allSalesClosed) {
     const anyNotStarted = types.some(
       (tt) => !soldOut(tt) && status(tt) === "not_started"
     );
-    ctaLabel = anyNotStarted ? "Sales not open yet" : "Sales closed";
+    ctaLabel = anyNotStarted ? "Ventas aún no abiertas" : "Ventas cerradas";
     ctaDisabled = true;
   }
 

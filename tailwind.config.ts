@@ -12,18 +12,19 @@ const config: Config = {
       colors: {
         // Paleta accent Nocturna (Tailwind: text-brand-cream, border-brand-gold, etc.)
         brand: {
-          // Colores principales - Azul media noche
-          black: "#0A0A0A",           // Negro Profundo - Fondo principal
-          'gold-old': "#5B8DEF",      // Azul media noche - Botones, detalles
-          cream: "#E0E0E0",           // Blanco Crudo - Textos
-          'metallic-gray': "#2D2D2D", // Gris Metálico - Tarjetas
-          'gold-bright': "#7BA3E8",   // Azul acero - Efectos glow/hover
-          
+          // Colores principales — noche / marfil / oro
+          black: "#05040A",
+          'gold-old': "#C9A96E",
+          cream: "#F3EDE0",
+          'metallic-gray': "#1A1624",
+          'gold-bright': "#E0C58A",
+          violet: "#6B4C9A",
+
           // Colores legacy (compatibilidad)
-          gold: "#5B8DEF",
-          dark: "#2a2c30",
+          gold: "#C9A96E",
+          dark: "#12101A",
           gray: "#49484e",
-          cream2: "#f9fbf6", // Mantener como cream2 para no romper código existente
+          cream2: "#f9fbf6",
         },
         
         // Mantener colores de shadcn/ui
@@ -72,6 +73,7 @@ const config: Config = {
         sans: ['var(--font-archivo)', 'system-ui', 'sans-serif'],
         display: ['var(--font-anton)', 'Arial Black', 'Impact', 'sans-serif'],
         gothic: ['var(--font-cinzel)', 'serif'],
+        serif: ['var(--font-cormorant)', 'Georgia', 'serif'],
       },
       borderRadius: {
         lg: "var(--radius)",

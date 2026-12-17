@@ -80,10 +80,10 @@ export default function EventGalleryPage() {
           className="nocturna-nav-link relative z-0 inline-flex items-center gap-2 text-white/70 hover:text-white text-sm mb-6"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden />
-          Back to event
+          Volver al evento
         </button>
 
-        <h1 className="text-2xl sm:text-3xl font-bold mb-1">Gallery</h1>
+        <h1 className="text-2xl sm:text-3xl font-bold mb-1">Galería</h1>
         {eventName && (
           <p className="text-white/60 text-sm mb-8">
             <Link
@@ -102,7 +102,7 @@ export default function EventGalleryPage() {
         ) : images.length === 0 ? (
           <div className="text-center py-16 text-white/50 space-y-3">
             <ImageIcon className="w-12 h-12 mx-auto opacity-40" />
-            <p>No photos yet for this event.</p>
+            <p>Aún no hay fotos de este evento.</p>
           </div>
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3">
@@ -115,7 +115,7 @@ export default function EventGalleryPage() {
               >
                 <Image
                   src={img.url}
-                  alt={img.alt || eventName || "Event photo"}
+                  alt={img.alt || eventName || "Foto del evento"}
                   fill
                   className="object-cover"
                   sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
@@ -137,7 +137,7 @@ export default function EventGalleryPage() {
             type="button"
             onClick={closeLightbox}
             className="absolute top-4 right-4 p-2 text-white/80 hover:text-white"
-            aria-label="Close"
+            aria-label="Cerrar"
           >
             <X className="w-6 h-6" />
           </button>
@@ -146,7 +146,7 @@ export default function EventGalleryPage() {
               <button
                 type="button"
                 className="absolute left-2 sm:left-6 p-2 text-white/80 hover:text-white"
-                aria-label="Previous"
+                aria-label="Anterior"
                 onClick={(e) => {
                   e.stopPropagation();
                   setLightbox(
@@ -159,7 +159,7 @@ export default function EventGalleryPage() {
               <button
                 type="button"
                 className="absolute right-2 sm:right-6 p-2 text-white/80 hover:text-white"
-                aria-label="Next"
+                aria-label="Siguiente"
                 onClick={(e) => {
                   e.stopPropagation();
                   setLightbox((lightbox + 1) % images.length);
@@ -175,7 +175,7 @@ export default function EventGalleryPage() {
           >
             <Image
               src={images[lightbox].url}
-              alt={images[lightbox].alt || eventName || "Event photo"}
+              alt={images[lightbox].alt || eventName || "Foto del evento"}
               fill
               className="object-contain"
               sizes="100vw"

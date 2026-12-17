@@ -25,7 +25,7 @@ export function NavbarMockup({
     { href: "#home", label: "HOME" },
     { href: "#music", label: "MUSIC" },
     { href: "#events", label: "EVENT INFO" },
-    { href: "#tickets", label: "TICKETS" },
+    { href: "#tickets", label: "BOLETOS" },
   ];
 
   return (
@@ -78,7 +78,7 @@ export function NavbarMockup({
             {/* Buy Tickets Button */}
             <Link href="#tickets">
               <button className="brand-btn-primary text-sm px-6 py-2.5">
-                BUY TICKETS
+                COMPRAR BOLETOS
               </button>
             </Link>
           </div>
@@ -137,7 +137,7 @@ export function NavbarMockup({
                   className="brand-btn-primary w-full text-sm"
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  BUY TICKETS
+                  COMPRAR BOLETOS
                 </button>
               </Link>
             </div>

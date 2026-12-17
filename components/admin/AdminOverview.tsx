@@ -103,33 +103,33 @@ export function AdminOverview({
         data-tour="admin-stats"
       >
         <StatCard
-          label="Total events"
+          label="Eventos totales"
           value={
             stats !== null ? stats.totalEvents.toLocaleString("es-MX") : "—"
           }
           icon={Calendar}
         />
         <StatCard
-          label="Tickets sold"
+          label="Boletos vendidos"
           value={
             stats !== null ? stats.ticketsSold.toLocaleString("es-MX") : "—"
           }
           hint={
             stats !== null
-              ? `${(stats.ticketsSoldMonth ?? 0).toLocaleString("es-MX")} this month · ${(stats.ticketsUsed ?? 0).toLocaleString("es-MX")} used`
+              ? `${(stats.ticketsSoldMonth ?? 0).toLocaleString("es-MX")} este mes · ${(stats.ticketsUsed ?? 0).toLocaleString("es-MX")} usados`
               : undefined
           }
           icon={Ticket}
         />
         <StatCard
-          label="Active users"
+          label="Usuarios activos"
           value={
             stats !== null ? stats.activeUsers.toLocaleString("es-MX") : "—"
           }
           icon={Users}
         />
         <StatCard
-          label="Commission this month"
+          label="Comisión este mes"
           value={
             stats !== null
               ? formatMoney(stats.platformCommissionMonth)
@@ -138,7 +138,7 @@ export function AdminOverview({
           icon={TrendingUp}
         />
         <StatCard
-          label="Sales this month"
+          label="Ventas este mes"
           value={
             stats !== null
               ? stats.salesCompletedMonth.toLocaleString("es-MX")
@@ -146,7 +146,7 @@ export function AdminOverview({
           }
           hint={
             stats !== null
-              ? `${(stats.ticketsSoldMonth ?? 0).toLocaleString("es-MX")} tickets`
+              ? `${(stats.ticketsSoldMonth ?? 0).toLocaleString("es-MX")} boletos`
               : undefined
           }
           icon={Ticket}
@@ -156,10 +156,10 @@ export function AdminOverview({
       {stats !== null && (stats.soldByEvent?.length ?? 0) > 0 && (
         <section>
           <h2 className="text-sm font-medium uppercase tracking-[0.16em] text-white/60 mb-3">
-            Sold by event
+            Vendidos por evento
           </h2>
           <p className="text-white/45 text-xs sm:text-sm mb-3">
-            Used tickets still count as sold.
+            Los boletos usados cuentan como vendidos.
           </p>
           <ul className="space-y-2">
             {stats.soldByEvent.map((event) => (
@@ -177,7 +177,7 @@ export function AdminOverview({
                       <p className="text-white/45 text-xs mt-0.5">
                         {formatEventCalendarDate(event.eventDate)}
                         {event.used > 0
-                          ? ` · ${event.used.toLocaleString("es-MX")} scanned`
+                          ? ` · ${event.used.toLocaleString("es-MX")} escaneados`
                           : ""}
                       </p>
                     </div>
@@ -186,7 +186,7 @@ export function AdminOverview({
                         {event.sold.toLocaleString("es-MX")}
                       </p>
                       <p className="text-[11px] text-white/45 mt-1 tabular-nums">
-                        sold
+                        vendidos
                         {event.capacity > 0
                           ? ` / ${event.capacity.toLocaleString("es-MX")}`
                           : ""}
@@ -200,19 +200,19 @@ export function AdminOverview({
         </section>
       )}
 
-      {/* Needs attention */}
+      {/* Requiere atención */}
       <section>
         <div className="flex items-center gap-2 mb-3">
           <AlertTriangle className="w-4 h-4 text-amber-300" aria-hidden />
           <h2 className="text-sm font-medium uppercase tracking-[0.16em] text-white/60">
-            Needs attention
+            Requiere atención
           </h2>
         </div>
 
         {!hasAttention && stats !== null ? (
           <div className="liquid-glass rounded-2xl p-5 text-white/60 text-sm">
-            Nothing pending right now. Organizers have Stripe ready and no new
-            contact requests in the last 7 days.
+            Nada pendiente por ahora. Los organizadores tienen Stripe listo y no hay
+            solicitudes de contacto nuevas en los últimos 7 días.
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -225,10 +225,10 @@ export function AdminOverview({
                 <div>
                   <div className="flex items-center gap-2 mb-1">
                     <Building2 className="w-4 h-4 text-[#7BA3E8]" aria-hidden />
-                    <p className="text-white font-medium">Stripe pending</p>
+                    <p className="text-white font-medium">Stripe pendiente</p>
                   </div>
                   <p className="text-white/55 text-sm">
-                    Active organizers who cannot charge yet.
+                    Organizadores activos que aún no pueden cobrar.
                   </p>
                 </div>
                 <p className="text-2xl font-bold text-white tabular-nums">
@@ -246,10 +246,10 @@ export function AdminOverview({
                 <div>
                   <div className="flex items-center gap-2 mb-1">
                     <Mail className="w-4 h-4 text-[#7BA3E8]" aria-hidden />
-                    <p className="text-white font-medium">New contact leads</p>
+                    <p className="text-white font-medium">Nuevos leads de contacto</p>
                   </div>
                   <p className="text-white/55 text-sm">
-                    Homepage form submissions from the last 7 days.
+                    Envíos del formulario de inicio en los últimos 7 días.
                   </p>
                 </div>
                 <p className="text-2xl font-bold text-white tabular-nums">
@@ -264,7 +264,7 @@ export function AdminOverview({
       {/* Quick actions */}
       <section>
         <h2 className="text-sm font-medium uppercase tracking-[0.16em] text-white/60 mb-3">
-          Quick actions
+          Acciones rápidas
         </h2>
         <div className="flex flex-wrap gap-3">
           <Button
@@ -272,7 +272,7 @@ export function AdminOverview({
             data-tour="admin-new-event"
           >
             <Plus className="w-4 h-4" aria-hidden />
-            New event
+            Nuevo evento
           </Button>
           <Button
             type="button"
@@ -281,7 +281,7 @@ export function AdminOverview({
             className="border-white/15 bg-white/5 text-white hover:bg-white/10 hover:text-white"
           >
             <MapPin className="w-4 h-4 mr-2" aria-hidden />
-            Add venue
+            Agregar venue
           </Button>
           <Button
             type="button"
@@ -290,7 +290,7 @@ export function AdminOverview({
             className="border-white/15 bg-white/5 text-white hover:bg-white/10 hover:text-white"
           >
             <UserPlus className="w-4 h-4 mr-2" aria-hidden />
-            Invite staff
+            Invitar staff
           </Button>
         </div>
       </section>

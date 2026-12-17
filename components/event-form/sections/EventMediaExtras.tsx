@@ -97,7 +97,7 @@ export function EventMediaExtras({ data, onChange }: EventMediaExtrasProps) {
               value={data.songTitle}
               onChange={(e) => onChange({ songTitle: e.target.value })}
               className="nocturna-input !py-2.5 text-sm"
-              placeholder="Track name"
+              placeholder="Nombre del track"
             />
           </div>
           <div>
@@ -113,7 +113,7 @@ export function EventMediaExtras({ data, onChange }: EventMediaExtrasProps) {
               value={data.songArtist}
               onChange={(e) => onChange({ songArtist: e.target.value })}
               className="nocturna-input !py-2.5 text-sm"
-              placeholder="Artist name"
+              placeholder="Nombre del artista"
             />
           </div>
           <div>
@@ -129,7 +129,7 @@ export function EventMediaExtras({ data, onChange }: EventMediaExtrasProps) {
               value={data.songId}
               onChange={(e) => onChange({ songId: e.target.value })}
               className="nocturna-input !py-2.5 text-sm"
-              placeholder="Apple Music / catalog id"
+              placeholder="Apple Music / id de catálogo"
             />
           </div>
           <div>
@@ -219,7 +219,7 @@ export function EventMediaExtras({ data, onChange }: EventMediaExtrasProps) {
                   })
                 }
                 className="nocturna-input !py-2.5 text-sm"
-                placeholder="Name *"
+                placeholder="Nombre *"
                 required
               />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -234,7 +234,7 @@ export function EventMediaExtras({ data, onChange }: EventMediaExtrasProps) {
                     })
                   }
                   className="nocturna-input !py-2.5 text-sm"
-                  placeholder="Instagram URL"
+                  placeholder="URL de Instagram"
                 />
                 <input
                   type="url"
@@ -247,7 +247,7 @@ export function EventMediaExtras({ data, onChange }: EventMediaExtrasProps) {
                     })
                   }
                   className="nocturna-input !py-2.5 text-sm"
-                  placeholder="Spotify URL"
+                  placeholder="URL de Spotify"
                 />
               </div>
               <input
@@ -261,7 +261,7 @@ export function EventMediaExtras({ data, onChange }: EventMediaExtrasProps) {
                   })
                 }
                 className="nocturna-input !py-2.5 text-sm"
-                placeholder="Image URL"
+                placeholder="URL de la imagen"
               />
             </div>
           ))}

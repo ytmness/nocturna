@@ -171,7 +171,7 @@ export function StaffManager({ mode }: StaffManagerProps) {
           <input
             type="email"
             required
-            placeholder="Email"
+            placeholder="Correo"
             value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
             className="px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"

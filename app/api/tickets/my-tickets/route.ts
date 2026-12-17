@@ -4,6 +4,7 @@ import { canViewOwnTickets } from "@/lib/auth/registration";
 import { getSession } from "@/lib/auth/session";
 import { isWalletPassEnabled } from "@/lib/services/wallet-pass";
 import { isGoogleWalletConfigured } from "@/lib/services/google-wallet";
+import { isBarUnlocked } from "@/lib/bar/access";
 
 // Marcar como dinámica porque usa cookies
 export const dynamic = 'force-dynamic';
@@ -52,6 +53,9 @@ export async function GET(request: NextRequest) {
             eventTime: true,
             imageUrl: true,
             showQR: true,
+            barEnabled: true,
+            endDate: true,
+            endTime: true,
           },
         },
         tickets: {
@@ -75,27 +79,53 @@ export async function GET(request: NextRequest) {
       },
     });
 
+    const now = new Date();
+
     // Formatear respuesta
     const tickets = sales.flatMap((sale) =>
-      sale.tickets.map((ticket) => ({
-        id: ticket.id,
-        ticketNumber: ticket.ticketNumber,
-        qrCode: ticket.qrCode,
-        status: ticket.status,
-        tableNumber: ticket.tableNumber,
-        seatNumber: ticket.seatNumber,
-        pdfUrl: ticket.pdfUrl,
-        createdAt: ticket.createdAt,
-        event: sale.event,
-        ticketType: ticket.ticketType,
-        sale: {
-          id: sale.id,
-          total: Number(sale.total),
-          buyerName: sale.buyerName,
-          buyerEmail: sale.buyerEmail,
-          createdAt: sale.createdAt,
-        },
-      }))
+      sale.tickets.map((ticket) => {
+        const unlock = isBarUnlocked({
+          ticket: {
+            id: ticket.id,
+            status: ticket.status,
+            scannedAt: ticket.scannedAt,
+          },
+          event: {
+            id: sale.event.id,
+            barEnabled: sale.event.barEnabled,
+            eventDate: sale.event.eventDate,
+            eventTime: sale.event.eventTime,
+            endDate: sale.event.endDate,
+            endTime: sale.event.endTime,
+          },
+          now,
+          ownsTicket: true,
+        });
+        const { barEnabled, eventDate, eventTime, endDate, endTime, ...eventPublic } =
+          sale.event;
+        return {
+          id: ticket.id,
+          ticketNumber: ticket.ticketNumber,
+          qrCode: ticket.qrCode,
+          status: ticket.status,
+          tableNumber: ticket.tableNumber,
+          seatNumber: ticket.seatNumber,
+          pdfUrl: ticket.pdfUrl,
+          createdAt: ticket.createdAt,
+          event: eventPublic,
+          ticketType: ticket.ticketType,
+          sale: {
+            id: sale.id,
+            total: Number(sale.total),
+            buyerName: sale.buyerName,
+            buyerEmail: sale.buyerEmail,
+            createdAt: sale.createdAt,
+          },
+          barEnabled,
+          barUnlocked: unlock.ok,
+          barReason: unlock.ok ? null : unlock.reason,
+        };
+      })
     );
 
     return NextResponse.json({

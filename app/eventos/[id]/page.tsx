@@ -14,6 +14,8 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { EventsHeaderMedia } from "@/components/landing/EventsHeaderMedia";
+import { DigitalTicketsNote } from "@/components/tickets/DigitalTicketsNote";
 import { EventMap } from "@/components/eventos/EventMap";
 import {
   imageFramingStyle,
@@ -21,6 +23,7 @@ import {
 } from "@/lib/utils/image-framing";
 import { eventTicketPurchaseState } from "@/lib/ticket-sales-window";
 import { NOCTURNA_PLACEHOLDER_IMAGE_PATH } from "@/lib/brand";
+import { formatEventWhenLabel } from "@/lib/utils";
 
 /** Light client-side sanitize: strip scripts/on* and keep common markup. */
 function sanitizeEventHtml(html: string): string {
@@ -90,13 +93,13 @@ export default function EventDetailPage() {
       } else {
         setEvent(null);
         setLoadError(true);
-        toast.error("Event not found");
+        toast.error("Evento no encontrado");
       }
     } catch (error) {
       console.error("Error loading event:", error);
       setEvent(null);
       setLoadError(true);
-      toast.error("Error loading event");
+      toast.error("Error al cargar el evento");
     } finally {
       setIsLoading(false);
     }
@@ -130,7 +133,7 @@ export default function EventDetailPage() {
               <div className="h-24 w-full bg-white/5 rounded-2xl animate-pulse mt-8" />
               <div className="h-24 w-full bg-white/5 rounded-2xl animate-pulse" />
               <p className="sr-only" role="status">
-                Loading event…
+                Cargando evento…
               </p>
             </div>
           </div>
@@ -143,9 +146,9 @@ export default function EventDetailPage() {
     return (
       <div className="min-h-screen nocturna-bg-main flex items-center justify-center px-4">
         <div className="text-center max-w-md">
-          <h1 className="nocturna-display text-3xl mb-4">Event unavailable</h1>
+          <h1 className="nocturna-display text-3xl mb-4">Evento no disponible</h1>
           <p className="nocturna-lede mx-auto mb-8 text-center">
-            We could not load this event. Check your connection and try again.
+            No pudimos cargar este evento. Revisa tu conexión e inténtalo de nuevo.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <button
@@ -153,39 +156,20 @@ export default function EventDetailPage() {
               onClick={() => void loadEvent()}
               className="nocturna-btn"
             >
-              Try again
+              Reintentar
             </button>
             <button
               type="button"
               onClick={() => router.push("/")}
               className="nocturna-nav-link px-8 py-3.5 border border-white/30 text-white/90 uppercase tracking-wider text-sm"
             >
-              Back to home
+              Volver al inicio
             </button>
           </div>
         </div>
       </div>
     );
   }
-
-  const eventDate = event.eventDate
-    ? new Intl.DateTimeFormat("en-US", {
-        timeZone: "UTC",
-        weekday: "short",
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-      }).format(new Date(event.eventDate))
-    : "";
-
-  const endDateLabel = event.endDate
-    ? new Intl.DateTimeFormat("en-US", {
-        timeZone: "UTC",
-        weekday: "short",
-        day: "numeric",
-        month: "short",
-      }).format(new Date(event.endDate))
-    : "";
 
   const eventImage =
     event.imageUrl && !event.imageUrl.includes("unsplash")
@@ -223,17 +207,21 @@ export default function EventDetailPage() {
   const looksLikeHtml =
     typeof event.description === "string" && /<\/?[a-z][\s\S]*>/i.test(event.description);
 
-  const whenLabel = (() => {
-    let s = `${eventDate} · ${event.eventTime}`;
-    if (endDateLabel || event.endTime) {
-      s += ` → ${endDateLabel || eventDate}${event.endTime ? ` · ${event.endTime}` : ""}`;
-    }
-    return s;
-  })();
+  const whenLabel = formatEventWhenLabel({
+    eventDate: event.eventDate,
+    eventTime: event.eventTime,
+    endDate: event.endDate,
+    endTime: event.endTime,
+  });
 
   return (
     <div className="min-h-screen nocturna-events-bg overflow-x-hidden">
-      <SiteHeader eventsHref="/" />
+      <div className="relative isolate">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[min(38vh,20rem)] -z-10">
+          <EventsHeaderMedia />
+        </div>
+        <SiteHeader eventsHref="/" />
+      </div>
 
       <main className="nocturna-page-under-header pb-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
@@ -243,7 +231,7 @@ export default function EventDetailPage() {
             className="nocturna-nav-link relative z-0 inline-flex items-center gap-2 text-white/70 hover:text-white text-sm mb-6 sm:mb-8"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden />
-            Back to Events
+            Volver a eventos
           </button>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
@@ -266,7 +254,7 @@ export default function EventDetailPage() {
               {byName && (
                 <span className="inline-flex items-center gap-1.5 self-start text-xs text-white/70 border border-white/15 rounded-full px-3 py-1 mb-4">
                   <Building2 className="w-3.5 h-3.5" aria-hidden />
-                  by {byName}
+                  por {byName}
                 </span>
               )}
 
@@ -312,10 +300,12 @@ export default function EventDetailPage() {
                 ) : (
                   <span className="inline-flex items-center gap-2">
                     <Ticket className="w-4 h-4" aria-hidden />
-                    Buy tickets
+                    Comprar boletos
                   </span>
                 )}
               </button>
+
+              <DigitalTicketsNote className="-mt-4 mb-8" />
 
               {event.externalUrl && (
                 <a
@@ -325,14 +315,14 @@ export default function EventDetailPage() {
                   className="inline-flex items-center gap-2 text-sm text-white/70 hover:text-white mb-6"
                 >
                   <ExternalLink className="w-4 h-4" aria-hidden />
-                  More info
+                  Más información
                 </a>
               )}
 
               {event.description && (
                 <div className="mb-8">
                   <h2 className="text-white font-semibold uppercase tracking-wider text-sm mb-3">
-                    About
+                    Acerca de
                   </h2>
                   {looksLikeHtml ? (
                     <div
@@ -352,7 +342,7 @@ export default function EventDetailPage() {
               {lineup.length > 0 && (
                 <div className="mb-8">
                   <h2 className="text-white font-semibold uppercase tracking-wider text-sm mb-3">
-                    Lineup
+                    Line-up
                   </h2>
                   <ul className="space-y-3">
                     {lineup.map((a: any, i: number) => (
@@ -405,7 +395,7 @@ export default function EventDetailPage() {
               {(event.songTitle || event.songArtist) && (
                 <div className="mb-8">
                   <h2 className="text-white font-semibold uppercase tracking-wider text-sm mb-3">
-                    Soundtrack
+                    Banda sonora
                   </h2>
                   <div className="flex items-start gap-3 text-white/80 text-sm">
                     <Music className="w-4 h-4 mt-0.5 text-white/50 shrink-0" aria-hidden />
@@ -421,7 +411,7 @@ export default function EventDetailPage() {
                           rel="noopener noreferrer"
                           className="text-[#5B8DEF] text-xs mt-1 inline-block"
                         >
-                          Preview
+                          Escuchar
                         </a>
                       )}
                     </div>
@@ -437,7 +427,7 @@ export default function EventDetailPage() {
                   <div className="relative aspect-video rounded-xl overflow-hidden bg-black/40">
                     <iframe
                       src={ytEmbed}
-                      title="Event video"
+                      title="Video del evento"
                       className="absolute inset-0 w-full h-full"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                       allowFullScreen
@@ -449,7 +439,7 @@ export default function EventDetailPage() {
               {(event.venue || event.address) && (
                 <div>
                   <h2 className="text-white font-semibold uppercase tracking-wider text-sm mb-3">
-                    Location
+                    Ubicación
                   </h2>
                   <EventMap venue={event.venue} address={event.address} />
                 </div>

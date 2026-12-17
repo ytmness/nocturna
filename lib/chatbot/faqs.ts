@@ -101,7 +101,7 @@ export const FAQ_ENTRIES: FaqEntry[] = [
       "tickets@",
     ],
     answer:
-      "Después de pagar ves el recibo en pantalla y te llega un correo con los boletos. Si no llega, revisa spam y abre Mis boletos. Ayuda: tickets@nocturna.live.",
+      "Después de pagar ves el recibo en pantalla y te llega un correo con los boletos. Si no llega, revisa spam y abre Mis boletos. Ayuda: sergioresendez@archstacksoftware.com.",
     links: [{ href: "/mis-boletos", label: "Mis boletos" }],
   },
   {
@@ -154,6 +154,6 @@ export const FAQ_ENTRIES: FaqEntry[] = [
       "problema",
     ],
     answer:
-      "Para un caso puntual (cobro, reembolso o un evento concreto) escribe a tickets@nocturna.live con el correo de la compra y, si lo tienes, el folio.",
+      "Para un caso puntual (cobro, reembolso o un evento concreto) escribe a sergioresendez@archstacksoftware.com con el correo de la compra y, si lo tienes, el folio.",
   },
 ];

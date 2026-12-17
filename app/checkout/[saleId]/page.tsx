@@ -5,6 +5,7 @@ import { useRouter, useParams } from "next/navigation";
 import Link from "next/link";
 import { StripeCheckoutForm } from "@/components/payments/StripeCheckoutForm";
 import { CodiCheckout } from "@/components/payments/CodiCheckout";
+import { DigitalTicketsNote } from "@/components/tickets/DigitalTicketsNote";
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -193,6 +194,8 @@ export default function CheckoutPage() {
             />
           )}
         </div>
+
+        <DigitalTicketsNote className="mt-6" />
 
         <p className="text-white/50 text-xs text-center mt-6">
           {provider === "codi"

@@ -122,8 +122,10 @@ function UpcomingEventsCarouselInner({
 
   if (!children || uniqueCount === 0) return null;
 
-  const stageMinSm = Math.max(layout.slideHeightMobile + 48, 520);
-  const stageMinMd = Math.max(layout.slideHeightDesktop + 72, 640);
+  /** Alto de la tarjeta = póster 4:5 + panel de info (~150px) + margen para el hover. */
+  const cardW = Math.max(layout.slideWidth, 280);
+  const stageMinSm = 560;
+  const stageMinMd = Math.round(cardW * 1.25 + 150 + 40);
 
   return (
     <div
@@ -142,7 +144,7 @@ function UpcomingEventsCarouselInner({
               e.stopPropagation();
               swiper.slidePrev();
             }}
-            aria-label="Previous"
+            aria-label="Anterior"
             className="nocturna-nav-link absolute left-1 md:-left-12 lg:-left-16 top-1/2 -translate-y-1/2 z-50 flex items-center justify-center w-10 h-10 md:w-14 md:h-14 rounded-full bg-black/70 hover:bg-black/90 text-white backdrop-blur-sm transition-colors border border-white/20 pointer-events-auto cursor-pointer"
           >
             <ChevronLeft className="w-6 h-6 md:w-7 md:h-7" aria-hidden />
@@ -154,7 +156,7 @@ function UpcomingEventsCarouselInner({
               e.stopPropagation();
               swiper.slideNext();
             }}
-            aria-label="Next"
+            aria-label="Siguiente"
             className="nocturna-nav-link absolute right-1 md:-right-12 lg:-right-16 top-1/2 -translate-y-1/2 z-50 flex items-center justify-center w-10 h-10 md:w-14 md:h-14 rounded-full bg-black/70 hover:bg-black/90 text-white backdrop-blur-sm transition-colors border border-white/20 pointer-events-auto cursor-pointer"
           >
             <ChevronRight className="w-6 h-6 md:w-7 md:h-7" aria-hidden />
@@ -196,12 +198,10 @@ function UpcomingEventsCarouselInner({
           {slideNodes.map((child, i) => (
             <SwiperSlide key={i} className="!w-auto">
               <div
-                className="flex items-stretch justify-center [&>article]:w-full [&>article]:h-full w-[min(calc(100vw-1.5rem),var(--carousel-sw))] h-[var(--carousel-sh)] md:h-[var(--carousel-sh-md)]"
+                className="flex items-stretch justify-center [&>article]:w-full [&>article]:h-full w-[min(78vw,var(--carousel-sw))]"
                 style={
                   {
                     "--carousel-sw": `${layout.slideWidth}px`,
-                    "--carousel-sh": `${layout.slideHeightMobile}px`,
-                    "--carousel-sh-md": `${layout.slideHeightDesktop}px`,
                   } as React.CSSProperties
                 }
               >

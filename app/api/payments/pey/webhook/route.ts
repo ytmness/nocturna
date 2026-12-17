@@ -11,6 +11,7 @@ import {
   recordSettlementPaid,
 } from "@/lib/payments/commission-ledger";
 import { getTransaction } from "@/lib/payments/pey";
+import { markOrderPaid } from "@/lib/bar/mark-paid";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -147,6 +148,8 @@ async function settlePaymentFromWebhook(
   const settlementIdFromMeta =
     (typeof metadata.settlementId === "string" && metadata.settlementId) ||
     undefined;
+  const orderIdFromMeta =
+    (typeof metadata.orderId === "string" && metadata.orderId) || undefined;
 
   let charge = null;
   if (parsed.qrId) {
@@ -172,6 +175,12 @@ async function settlePaymentFromWebhook(
       orderBy: { createdAt: "desc" },
     });
   }
+  if (!charge && orderIdFromMeta) {
+    charge = await prisma.codiCharge.findFirst({
+      where: { orderId: orderIdFromMeta, kind: "ORDER" },
+      orderBy: { createdAt: "desc" },
+    });
+  }
 
   if (!charge) {
     console.warn("[pey/webhook] cobro no encontrado", {
@@ -190,6 +199,26 @@ async function settlePaymentFromWebhook(
     });
     if (sale?.status === "COMPLETED" || charge.status === "PAID") {
       // Aun así enlazamos el transactionId si llega uno nuevo (auditoría).
+      if (parsed.transactionId && !charge.peyTransactionId) {
+        await prisma.codiCharge.update({
+          where: { id: charge.id },
+          data: { peyTransactionId: parsed.transactionId },
+        });
+      }
+      return;
+    }
+  }
+
+  // Pedidos de barra: idempotente — solo el primer pago cuenta.
+  if (charge.kind === "ORDER" && charge.orderId) {
+    const barOrder = await prisma.barOrder.findUnique({
+      where: { id: charge.orderId },
+      select: { status: true },
+    });
+    if (
+      (barOrder && barOrder.status !== "PENDING_PAYMENT") ||
+      charge.status === "PAID"
+    ) {
       if (parsed.transactionId && !charge.peyTransactionId) {
         await prisma.codiCharge.update({
           where: { id: charge.id },
@@ -256,5 +285,14 @@ async function settlePaymentFromWebhook(
       settlementId: charge.settlementId,
       peyTransactionId: txnId || undefined,
     });
+  }
+
+  if (charge.kind === "ORDER" && charge.orderId) {
+    await markOrderPaid({
+      orderId: charge.orderId,
+      chargeId: charge.id,
+      txnId: txnId || undefined,
+    });
+    // TODO(P2): registrar comisión del cargo por servicio de barra en CommissionLedgerEntry
   }
 }

@@ -37,6 +37,9 @@ export function formatDate(date: Date | string): string {
   }).format(d);
 }
 
+/** Zona de la app para timestamps absolutos (UI / notificaciones). */
+export const EVENT_DISPLAY_TZ = "America/Monterrey";
+
 /**
  * Fecha del **evento** tal como se guardó (día calendario en UTC).
  * Evita mostrar un día menos en MX/LATAM: `eventDate` viene como medianoche UTC
@@ -53,6 +56,57 @@ export function formatEventCalendarDate(
     month: "long",
     day: "numeric",
   }).format(d);
+}
+
+/** Día corto del evento en es-MX, p. ej. `mié 16 dic` (día calendario UTC). */
+export function formatEventDayShort(
+  date: Date | string,
+  locale = "es-MX"
+): string {
+  const d = typeof date === "string" ? new Date(date) : date;
+  const raw = new Intl.DateTimeFormat(locale, {
+    timeZone: "UTC",
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+  }).format(d);
+  return raw.replace(/\./g, "").replace(/,/g, "");
+}
+
+/** Normaliza `HH:mm` del admin (hora local del evento). */
+export function formatEventTimeLabel(time: string | null | undefined): string {
+  if (!time) return "";
+  const match = /^(\d{1,2}):(\d{2})/.exec(time.trim());
+  if (!match) return time.trim();
+  return `${match[1].padStart(2, "0")}:${match[2]}`;
+}
+
+/**
+ * Etiqueta de cuándo es el evento: `mié 16 dic, 21:00`.
+ * El día usa el calendario UTC del admin; la hora es la capturada en el evento
+ * (hora local del venue / Monterrey).
+ */
+export function formatEventWhenLabel(options: {
+  eventDate?: Date | string | null;
+  eventTime?: string | null;
+  endDate?: Date | string | null;
+  endTime?: string | null;
+}): string {
+  if (!options.eventDate) return "";
+  const startDay = formatEventDayShort(options.eventDate);
+  const startTime = formatEventTimeLabel(options.eventTime);
+  let label = startTime ? `${startDay}, ${startTime}` : startDay;
+
+  if (options.endDate || options.endTime) {
+    const endDay = options.endDate
+      ? formatEventDayShort(options.endDate)
+      : startDay;
+    const endTime = formatEventTimeLabel(options.endTime);
+    const endPart = endTime ? `${endDay}, ${endTime}` : endDay;
+    if (endPart && endPart !== label) label = `${label} → ${endPart}`;
+  }
+
+  return label;
 }
 
 /** YYYY-MM-DD del día de evento según UTC (coincide con el date picker del admin). */
@@ -104,16 +158,18 @@ export function isEventPastByCalendar(iso: string | Date): boolean {
 }
 
 /**
- * Formatea fecha y hora
+ * Formatea fecha y hora absolutas en zona America/Monterrey.
  */
 export function formatDateTime(date: Date | string): string {
   const d = typeof date === "string" ? new Date(date) : date;
   return new Intl.DateTimeFormat("es-MX", {
+    timeZone: EVENT_DISPLAY_TZ,
     year: "numeric",
     month: "long",
     day: "numeric",
     hour: "2-digit",
     minute: "2-digit",
+    hour12: false,
   }).format(d);
 }
 

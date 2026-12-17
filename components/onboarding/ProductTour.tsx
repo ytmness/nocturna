@@ -169,7 +169,7 @@ export function ProductTour({ steps, open, onClose }: ProductTourProps) {
         style={{
           background: rect ? "transparent" : "rgba(0,0,0,0.72)",
         }}
-        aria-label="Tour overlay"
+        aria-label="Recorrido"
         onClick={(e) => {
           e.preventDefault();
           e.stopPropagation();
@@ -197,7 +197,7 @@ export function ProductTour({ steps, open, onClose }: ProductTourProps) {
         onClick={(e) => e.stopPropagation()}
       >
         <p className="text-[10px] uppercase tracking-[0.2em] text-white/45 mb-2">
-          Step {index + 1} of {steps.length}
+          Paso {index + 1} de {steps.length}
         </p>
         <h3
           id="nocturna-tour-title"
@@ -214,7 +214,7 @@ export function ProductTour({ steps, open, onClose }: ProductTourProps) {
             onClick={onClose}
             className="nocturna-nav-link text-xs uppercase tracking-wider text-white/50 hover:text-white py-2 px-1"
           >
-            Skip
+            Omitir
           </button>
           <div className="flex items-center gap-2">
             {index > 0 && (
@@ -223,7 +223,7 @@ export function ProductTour({ steps, open, onClose }: ProductTourProps) {
                 onClick={() => setIndex((i) => i - 1)}
                 className="nocturna-nav-link px-3 py-2.5 text-xs uppercase tracking-wider text-white/70 hover:text-white"
               >
-                Back
+                Atrás
               </button>
             )}
             <button
@@ -234,7 +234,7 @@ export function ProductTour({ steps, open, onClose }: ProductTourProps) {
               }}
               className="nocturna-btn px-5 py-2.5 text-xs min-h-[44px]"
             >
-              {isLast ? "Done" : "Next"}
+              {isLast ? "Listo" : "Siguiente"}
             </button>
           </div>
         </div>

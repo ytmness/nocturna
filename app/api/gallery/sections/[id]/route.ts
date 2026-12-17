@@ -30,7 +30,7 @@ export async function PATCH(
   } catch (error) {
     console.error("Gallery section update error:", error);
     return NextResponse.json(
-      { error: "Failed to update section" },
+      { error: "No se pudo actualizar la sección" },
       { status: 500 }
     );
   }
@@ -57,7 +57,7 @@ export async function DELETE(
   } catch (error) {
     console.error("Gallery section delete error:", error);
     return NextResponse.json(
-      { error: "Failed to delete section" },
+      { error: "No se pudo eliminar la sección" },
       { status: 500 }
     );
   }

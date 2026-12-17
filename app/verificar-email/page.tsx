@@ -1,15 +1,40 @@
 "use client";
 
-import { useState, Suspense, useEffect } from "react";
+import { useState, Suspense, useEffect, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import { toast } from "sonner";
 import { Mail, RefreshCw, CheckCircle, Lock } from "lucide-react";
-import { SiteHeader } from "@/components/layout/SiteHeader";
+import { AuthShell } from "@/components/auth/AuthShell";
+import { AuthBackground } from "@/components/auth/AuthBackground";
 import { resolveAuthRedirectPath } from "@/lib/auth/redirect-path";
 import { isNativePlatform } from "@/lib/native/platform";
 import { useNativeAuthSurface } from "@/lib/native/use-auth-surface";
+
+const OTP_LENGTH = 8;
+
+/** Se queda solo con los dígitos (máx. 8). Tolera espacios, guiones, saltos de línea, etc. */
+function normalizeOtp(raw: string): string {
+  return raw.replace(/\D/g, "").slice(0, OTP_LENGTH);
+}
+
+const VERIFY_BENEFITS = [
+  {
+    icon: Mail,
+    title: "Código de 8 dígitos",
+    body: "Revisa tu bandeja de entrada y spam",
+  },
+  {
+    icon: Lock,
+    title: "Seguridad",
+    body: "El código vence en 10 minutos por tu seguridad",
+  },
+  {
+    icon: CheckCircle,
+    title: "Verificación rápida",
+    body: "Al verificarlo, podrás comprar boletos y usar tu cuenta",
+  },
+];
 
 function VerificarEmailContent() {
   const searchParams = useSearchParams();
@@ -24,6 +49,24 @@ function VerificarEmailContent() {
   const [isLoading, setIsLoading] = useState(false);
   const [isResending, setIsResending] = useState(false);
   const [emailError, setEmailError] = useState<string | null>(null);
+  const codeInputRef = useRef<HTMLInputElement>(null);
+
+  // Al llegar desde el login/registro con el correo ya puesto, deja el cursor
+  // en el código (sin abrir el teclado) y asegúrate de que el campo se vea.
+  useEffect(() => {
+    if (!email) return;
+    const el = codeInputRef.current;
+    if (!el) return;
+    try {
+      el.focus({ preventScroll: true });
+    } catch {
+      el.focus();
+    }
+    const rect = el.getBoundingClientRect();
+    if (rect.top < 0 || rect.bottom > window.innerHeight) {
+      el.scrollIntoView({ block: "center" });
+    }
+  }, [email]);
 
   useEffect(() => {
     if (email) {
@@ -51,7 +94,7 @@ function VerificarEmailContent() {
         throw new Error(data.error || "No se pudo verificar el código");
       }
 
-      toast.success("Email verified!");
+      toast.success("¡Correo verificado!");
 
       const redirectPath = resolveAuthRedirectPath(
         data.user?.role || "CLIENTE",
@@ -72,7 +115,7 @@ function VerificarEmailContent() {
 
   const handleResendCode = async () => {
     if (!formData.email) {
-      setEmailError("Enter your email");
+      setEmailError("Escribe tu correo");
       return;
     }
     setEmailError(null);
@@ -90,7 +133,7 @@ function VerificarEmailContent() {
         throw new Error(data.error || "No se pudo reenviar el código");
       }
 
-      toast.success("Code resent. Check your email.");
+      toast.success("Código reenviado. Revisa tu correo.");
     } catch (error: unknown) {
       toast.error(
         error instanceof Error ? error.message : "No se pudo reenviar el código"
@@ -101,217 +144,158 @@ function VerificarEmailContent() {
   };
 
   return (
-    <div className="min-h-screen nocturna-bg-main overflow-x-hidden">
-      <SiteHeader eventsHref="/" />
-
-      <div className="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 nocturna-page-under-header">
-        <div className="w-full max-w-5xl">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-            <div className="hidden lg:flex flex-col justify-center space-y-8">
-              <div>
-                <p className="nocturna-eyebrow mb-3">Verification</p>
-                <h1 className="nocturna-display text-4xl md:text-5xl mb-4">
-                  Verify your
-                </h1>
-                <div className="mb-6">
-                  <Image
-                    src="/assets/nocturna-logo.png"
-                    alt="Nocturna"
-                    width={984}
-                    height={177}
-                    className="w-48 md:w-56 h-auto object-contain"
-                  />
-                </div>
-                <p className="nocturna-lede mb-8">
-                  Enter the 8-digit code we sent to your email to finish signing
-                  in.
-                </p>
-              </div>
-
-              <div className="space-y-6">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 border border-white/20 rounded-full flex items-center justify-center flex-shrink-0">
-                    <Mail className="w-6 h-6 text-[#7BA3E8]" />
-                  </div>
-                  <div>
-                    <h3 className="nocturna-title-secondary text-lg mb-2 uppercase">
-                      8-digit code
-                    </h3>
-                    <p className="nocturna-text-body text-sm">
-                      Check your inbox and spam folder
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 border border-white/20 rounded-full flex items-center justify-center flex-shrink-0">
-                    <Lock className="w-6 h-6 text-[#7BA3E8]" />
-                  </div>
-                  <div>
-                    <h3 className="nocturna-title-secondary text-lg mb-2 uppercase">
-                      Security
-                    </h3>
-                    <p className="nocturna-text-body text-sm">
-                      The code expires in 10 minutes for your security
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 border border-white/20 rounded-full flex items-center justify-center flex-shrink-0">
-                    <CheckCircle className="w-6 h-6 text-[#7BA3E8]" />
-                  </div>
-                  <div>
-                    <h3 className="nocturna-title-secondary text-lg mb-2 uppercase">
-                      Quick verification
-                    </h3>
-                    <p className="nocturna-text-body text-sm">
-                      Once verified, you can buy tickets and use your account
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-center">
-              <div className="w-full max-w-md">
-                <div className="nocturna-card p-6 sm:p-8 lg:p-10">
-                  <div className="lg:hidden text-center mb-8">
-                    <h1 className="nocturna-title-secondary text-3xl mb-2 uppercase">
-                      Verify your email
-                    </h1>
-                    <p className="nocturna-text-body text-sm">
-                      Enter the 8-digit code we sent to your email
-                    </p>
-                  </div>
-
-                  <div className="hidden lg:block text-center mb-8">
-                    <div className="w-16 h-16 border border-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <Lock className="w-8 h-8 text-[#7BA3E8]" />
-                    </div>
-                    <h1 className="nocturna-title-secondary text-3xl mb-2 uppercase">
-                      Verify your email
-                    </h1>
-                    <p className="nocturna-text-body">
-                      Enter the 8-digit code we sent to your email
-                    </p>
-                  </div>
-
-                  <form onSubmit={handleSubmit} className="space-y-6">
-                    <div>
-                      <label
-                        htmlFor="verify-email"
-                        className="block nocturna-title-secondary text-sm mb-2 uppercase"
-                      >
-                        Email
-                      </label>
-                      <div className="relative">
-                        <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-white/60 pointer-events-none" />
-                        <input
-                          id="verify-email"
-                          type="email"
-                          value={formData.email}
-                          onChange={(e) => {
-                            setFormData({ ...formData, email: e.target.value });
-                            if (emailError) setEmailError(null);
-                          }}
-                          className="nocturna-input pl-10 disabled:opacity-50"
-                          placeholder="you@email.com"
-                          required
-                          disabled={!!email}
-                          autoComplete="email"
-                          spellCheck={false}
-                          aria-invalid={emailError ? true : undefined}
-                          aria-describedby={emailError ? "verify-email-error" : undefined}
-                        />
-                      </div>
-                      {emailError && (
-                        <p
-                          id="verify-email-error"
-                          role="alert"
-                          className="mt-2 text-sm text-red-400"
-                        >
-                          {emailError}
-                        </p>
-                      )}
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="verify-code"
-                        className="block nocturna-title-secondary text-sm mb-2 uppercase"
-                      >
-                        Verification code
-                      </label>
-                      <input
-                        id="verify-code"
-                        type="text"
-                        value={formData.code}
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            code: e.target.value.replace(/\D/g, "").slice(0, 8),
-                          })
-                        }
-                        className="nocturna-input text-center text-2xl tracking-widest font-mono"
-                        placeholder="00000000"
-                        required
-                        maxLength={8}
-                        pattern="[0-9]{8}"
-                        inputMode="numeric"
-                        autoComplete="one-time-code"
-                      />
-                      <p className="nocturna-text-body text-sm mt-2 text-center">
-                        Enter the 8-digit code
-                      </p>
-                    </div>
-
-                    <button
-                      type="submit"
-                      disabled={isLoading || formData.code.length !== 8}
-                      className="w-full nocturna-btn text-base py-6 disabled:opacity-50 disabled:cursor-not-allowed"
-                    >
-                      {isLoading ? (
-                        <span className="flex items-center gap-2 justify-center">
-                          <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
-                          Verifying…
-                        </span>
-                      ) : (
-                        "Verify email"
-                      )}
-                    </button>
-                  </form>
-
-                  <div className="mt-6 pt-6 border-t border-white/10 text-center">
-                    <button
-                      type="button"
-                      onClick={handleResendCode}
-                      disabled={isResending || !formData.email}
-                      className="nocturna-nav-link text-white hover:text-white/80 font-medium inline-flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
-                    >
-                      <RefreshCw
-                        className={`w-4 h-4 ${isResending ? "animate-spin" : ""}`}
-                      />
-                      {isResending ? "Resending…" : "Resend code"}
-                    </button>
-                  </div>
-
-                  <div className="mt-6 pt-6 border-t border-white/10">
-                    <p className="nocturna-text-body text-center text-sm">
-                      Back to login?{" "}
-                      <Link
-                        href="/login"
-                        className="nocturna-nav-link text-white hover:underline transition-colors font-medium"
-                      >
-                        Iniciar sesión
-                      </Link>
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
+    <AuthShell
+      headline="Verifica tu correo"
+      subtitle="Escribe el código de 8 dígitos que enviamos a tu correo."
+      benefits={VERIFY_BENEFITS}
+      cardTitle="Verificar correo"
+      cardSubtitle="Un paso más para activar tu cuenta"
+      mobileCardFirst
+    >
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div>
+          <label
+            htmlFor="verify-email"
+            className="mb-1.5 block text-xs uppercase tracking-[0.16em] text-[#F3EDE0]/70"
+          >
+            Correo
+          </label>
+          <div className="relative">
+            <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#C9A96E]/80" />
+            <input
+              id="verify-email"
+              type="email"
+              value={formData.email}
+              onChange={(e) => {
+                setFormData({ ...formData, email: e.target.value });
+                if (emailError) setEmailError(null);
+              }}
+              className="nocturna-input border-[#C9A96E]/25 pl-10 focus-visible:!border-[#C9A96E]/70 focus-visible:!shadow-[0_0_0_2px_rgba(201,169,110,0.25)] disabled:opacity-50"
+              placeholder="tu@correo.com"
+              required
+              disabled={!!email}
+              autoComplete="email"
+              spellCheck={false}
+              aria-invalid={emailError ? true : undefined}
+              aria-describedby={emailError ? "verify-email-error" : undefined}
+            />
           </div>
+          {emailError && (
+            <p
+              id="verify-email-error"
+              role="alert"
+              className="mt-2 text-sm text-red-400"
+            >
+              {emailError}
+            </p>
+          )}
         </div>
+
+        <div>
+          <label
+            htmlFor="verify-code"
+            className="mb-1.5 block text-xs uppercase tracking-[0.16em] text-[#F3EDE0]/70"
+          >
+            Código de verificación
+          </label>
+          <input
+            ref={codeInputRef}
+            id="verify-code"
+            name="one-time-code"
+            type="text"
+            value={formData.code}
+            onChange={(e) =>
+              setFormData({
+                ...formData,
+                code: normalizeOtp(e.target.value),
+              })
+            }
+            onPaste={(e) => {
+              // Sin maxLength: si se pega "3445 3762" o " 34453762 ", el
+              // navegador recortaba a 8 caracteres ANTES de quitar espacios.
+              const pasted = e.clipboardData.getData("text");
+              if (!pasted) return;
+              e.preventDefault();
+              const el = e.currentTarget;
+              const start = el.selectionStart ?? el.value.length;
+              const end = el.selectionEnd ?? el.value.length;
+              const merged =
+                el.value.slice(0, start) + pasted + el.value.slice(end);
+              setFormData((prev) => ({ ...prev, code: normalizeOtp(merged) }));
+            }}
+            className="nocturna-input border-[#C9A96E]/25 text-center font-mono text-2xl tracking-widest focus-visible:!border-[#C9A96E]/70 focus-visible:!shadow-[0_0_0_2px_rgba(201,169,110,0.25)]"
+            placeholder="00000000"
+            required
+            pattern="[0-9]{8}"
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            autoCorrect="off"
+            autoCapitalize="off"
+            spellCheck={false}
+            enterKeyHint="done"
+            aria-describedby="verify-code-hint"
+          />
+          <p
+            id="verify-code-hint"
+            className="mt-2 text-center text-sm text-[#F3EDE0]/55"
+          >
+            {formData.code.length > 0 && formData.code.length < OTP_LENGTH
+              ? "Llevas " + formData.code.length + " de 8 dígitos"
+              : "Escribe o pega el código de 8 dígitos"}
+          </p>
+        </div>
+
+        <button
+          type="submit"
+          disabled={isLoading || formData.code.length !== OTP_LENGTH}
+          className="nocturna-btn mt-2 w-full rounded-xl py-3.5 text-sm disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {isLoading ? (
+            <span className="flex items-center justify-center gap-2">
+              <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+              Verificando…
+            </span>
+          ) : (
+            "Verificar correo"
+          )}
+        </button>
+      </form>
+
+      <div className="mt-6 border-t border-[#C9A96E]/20 pt-5 text-center">
+        <button
+          type="button"
+          onClick={handleResendCode}
+          disabled={isResending || !formData.email}
+          className="inline-flex items-center gap-2 text-sm font-medium text-[#E0C58A] hover:text-[#F3EDE0] disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          <RefreshCw
+            className={`h-4 w-4 ${isResending ? "animate-spin" : ""}`}
+          />
+          {isResending ? "Reenviando…" : "Reenviar código"}
+        </button>
+      </div>
+
+      <div className="mt-5 border-t border-[#C9A96E]/20 pt-5">
+        <p className="text-center text-sm text-[#F3EDE0]/65">
+          ¿Volver al inicio de sesión?{" "}
+          <Link
+            href="/login"
+            className="font-medium text-[#E0C58A] hover:text-[#F3EDE0] underline-offset-2 hover:underline"
+          >
+            Iniciar sesión
+          </Link>
+        </p>
+      </div>
+    </AuthShell>
+  );
+}
+
+function AuthFallback() {
+  return (
+    <div className="relative min-h-screen overflow-hidden">
+      <AuthBackground />
+      <div className="relative z-10 flex min-h-screen items-center justify-center">
+        <div className="h-10 w-10 animate-spin rounded-full border-2 border-[#C9A96E]/40 border-t-[#E0C58A]" />
       </div>
     </div>
   );
@@ -319,16 +303,7 @@ function VerificarEmailContent() {
 
 export default function VerificarEmailPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen nocturna-bg-main flex items-center justify-center p-4">
-          <div className="text-center">
-            <div className="w-16 h-16 border-4 border-white/50 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-            <p className="nocturna-text-body text-xl">Loading…</p>
-          </div>
-        </div>
-      }
-    >
+    <Suspense fallback={<AuthFallback />}>
       <VerificarEmailContent />
     </Suspense>
   );

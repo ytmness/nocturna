@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Calendar, MapPin, Search, BadgeCheck } from "lucide-react";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { EventsHeaderMedia } from "@/components/landing/EventsHeaderMedia";
 import { formatEventCalendarDate } from "@/lib/utils";
 
 type Tab = "events" | "artists" | "organizations";
@@ -87,14 +88,17 @@ export default function ExplorarPage() {
 
   return (
     <div className="min-h-screen nocturna-bg-main text-white">
-      <div className="relative">
+      <div className="relative isolate">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[min(42vh,22rem)] -z-10">
+          <EventsHeaderMedia />
+        </div>
         <SiteHeader eventsHref="/" />
       </div>
 
       <main className="nocturna-page-under-header max-w-4xl mx-auto px-4 pb-16">
         <h1 className="text-2xl sm:text-3xl font-bold mb-2">Explorar</h1>
         <p className="text-white/60 text-sm mb-6">
-          Search events, artists, and communities
+          Busca eventos, artistas y comunidades
         </p>
 
         <div className="space-y-3 mb-8">
@@ -104,7 +108,7 @@ export default function ExplorarPage() {
               type="search"
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Search events, artists, and communities"
+              placeholder="Buscar eventos, artistas y comunidades"
               className="w-full pl-10 pr-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white placeholder:text-white/40 focus:outline-none focus:border-white/40"
             />
           </div>
@@ -116,7 +120,7 @@ export default function ExplorarPage() {
               className="px-3 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white text-sm focus:outline-none focus:border-white/40"
             >
               <option value="" className="bg-[#111]">
-                All cities
+                Todas las ciudades
               </option>
               {cities.map((c) => (
                 <option key={c} value={c} className="bg-[#111]">
@@ -129,14 +133,14 @@ export default function ExplorarPage() {
               value={from}
               onChange={(e) => setFrom(e.target.value)}
               className="px-3 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white text-sm focus:outline-none focus:border-white/40"
-              aria-label="From date"
+              aria-label="Fecha desde"
             />
             <input
               type="date"
               value={to}
               onChange={(e) => setTo(e.target.value)}
               className="px-3 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white text-sm focus:outline-none focus:border-white/40"
-              aria-label="To date"
+              aria-label="Fecha hasta"
             />
           </div>
         </div>
@@ -144,9 +148,9 @@ export default function ExplorarPage() {
         <div className="flex gap-2 border-b border-white/10 mb-6">
           {(
             [
-              ["events", "Events", events.length],
-              ["artists", "Artists", artists.length],
-              ["organizations", "Organizations", organizations.length],
+              ["events", "Eventos", events.length],
+              ["artists", "Artistas", artists.length],
+              ["organizations", "Organizaciones", organizations.length],
             ] as const
           ).map(([key, label, count]) => (
             <button
@@ -171,7 +175,7 @@ export default function ExplorarPage() {
           </div>
         ) : tab === "events" ? (
           events.length === 0 ? (
-            <p className="text-center text-white/50 py-12">No events found.</p>
+            <p className="text-center text-white/50 py-12">No se encontraron eventos.</p>
           ) : (
             <div className="grid gap-4 sm:grid-cols-2">
               {events.map((event) => (
@@ -212,7 +216,7 @@ export default function ExplorarPage() {
           )
         ) : tab === "artists" ? (
           artists.length === 0 ? (
-            <p className="text-center text-white/50 py-12">No artists found.</p>
+            <p className="text-center text-white/50 py-12">No se encontraron artistas.</p>
           ) : (
             <div className="grid gap-3 sm:grid-cols-2">
               {artists.map((artist) => (
@@ -238,7 +242,7 @@ export default function ExplorarPage() {
                   <div className="min-w-0">
                     <h3 className="font-semibold truncate">{artist.name}</h3>
                     <p className="text-white/50 text-sm">
-                      {artist._count.events} event
+                      {artist._count.events} evento
                       {artist._count.events === 1 ? "" : "s"}
                     </p>
                   </div>
@@ -247,7 +251,7 @@ export default function ExplorarPage() {
             </div>
           )
         ) : organizations.length === 0 ? (
-          <p className="text-center text-white/50 py-12">No organizations found.</p>
+          <p className="text-center text-white/50 py-12">No se encontraron organizaciones.</p>
         ) : (
           <div className="grid gap-3 sm:grid-cols-2">
             {organizations.map((org) => (
@@ -278,7 +282,7 @@ export default function ExplorarPage() {
                     )}
                   </h3>
                   <p className="text-white/50 text-sm truncate">
-                    {[org.city, `${org._count.followers} followers`]
+                    {[org.city, `${org._count.followers} seguidores`]
                       .filter(Boolean)
                       .join(" · ")}
                   </p>

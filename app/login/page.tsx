@@ -3,14 +3,32 @@
 import { useState, Suspense, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import { Calendar, Shield, Mail, Lock, Ticket, Eye, EyeOff } from "lucide-react";
 import { toast } from "sonner";
-import { SiteHeader } from "@/components/layout/SiteHeader";
+import { AuthShell } from "@/components/auth/AuthShell";
+import { AuthBackground } from "@/components/auth/AuthBackground";
 import { SocialLoginButtons } from "@/components/auth/SocialLoginButtons";
 import { resolveAuthRedirectPath } from "@/lib/auth/redirect-path";
 import { isNativePlatform } from "@/lib/native/platform";
 import { useNativeAuthSurface } from "@/lib/native/use-auth-surface";
+
+const LOGIN_BENEFITS = [
+  {
+    icon: Ticket,
+    title: "Acceso simple",
+    body: "Con tu correo, en segundos",
+  },
+  {
+    icon: Calendar,
+    title: "Eventos exclusivos",
+    body: "Descubre y compra boletos para las mejores noches",
+  },
+  {
+    icon: Shield,
+    title: "Seguridad integrada",
+    body: "Tus datos protegidos con altos estándares de seguridad",
+  },
+];
 
 function LoginContent() {
   const router = useRouter();
@@ -34,7 +52,7 @@ function LoginContent() {
     if (errorParam === "auth_failed") {
       toast.error("No se pudo iniciar sesión. Inténtalo de nuevo.");
     } else if (errorParam === "account_inactive") {
-      toast.error("Your account is deactivated. Contact support.");
+      toast.error("Tu cuenta está desactivada. Contacta a soporte.");
     } else if (
       errorParam === "OAuthSignin" ||
       errorParam === "OAuthCallback" ||
@@ -45,16 +63,16 @@ function LoginContent() {
       toast.error("No se pudo iniciar sesión. Inténtalo de nuevo.");
     } else if (errorParam === "Configuration") {
       toast.error(
-        "Sign-in is temporarily unavailable. Try email and password or contact support."
+        "El inicio de sesión no está disponible por ahora. Usa correo y contraseña o contacta a soporte."
       );
     } else if (errorParam === "AccessDenied") {
-      toast.error("Access denied. Try a different account.");
+      toast.error("Acceso denegado. Prueba con otra cuenta.");
     }
   }, [errorParam]);
 
   useEffect(() => {
     if (resetParam === "sent") {
-      toast.success("We sent you a link to reset your password.");
+      toast.success("Te enviamos un enlace para restablecer tu contraseña.");
     }
   }, [resetParam]);
 
@@ -83,7 +101,7 @@ function LoginContent() {
     return () => {
       cancelled = true;
     };
-  }, [redirectParam, authSurface]);
+  }, [redirectParam, authSurface, fromApp]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -110,7 +128,7 @@ function LoginContent() {
           return;
         }
         if (data.code === "EMAIL_NOT_VERIFIED") {
-          toast.error(data.error || "Verify your email to continue");
+          toast.error(data.error || "Verifica tu correo para continuar");
           const verifyQs = new URLSearchParams({
             email: email.trim().toLowerCase(),
           });
@@ -140,7 +158,9 @@ function LoginContent() {
             ));
       window.location.href = redirectPath;
     } catch (error: unknown) {
-      toast.error(error instanceof Error ? error.message : "No se pudo iniciar sesión");
+      toast.error(
+        error instanceof Error ? error.message : "No se pudo iniciar sesión"
+      );
     } finally {
       setIsLoading(false);
     }
@@ -152,7 +172,6 @@ function LoginContent() {
       return;
     }
     setEmailError(null);
-
     setIsResetting(true);
     try {
       const response = await fetch("/api/auth/forgot-password", {
@@ -162,262 +181,171 @@ function LoginContent() {
       });
       const data = await response.json();
       if (!response.ok) {
-        throw new Error(data.error || "No se pudo enviar el enlace de restablecimiento");
+        throw new Error(
+          data.error || "No se pudo enviar el enlace de restablecimiento"
+        );
       }
-      toast.success("Check your email to reset your password");
+      toast.success("Revisa tu correo para restablecer tu contraseña");
       router.replace("/login?reset=sent");
     } catch (error: unknown) {
       toast.error(
-        error instanceof Error ? error.message : "No se pudo enviar el enlace de restablecimiento"
+        error instanceof Error
+          ? error.message
+          : "No se pudo enviar el enlace de restablecimiento"
       );
     } finally {
       setIsResetting(false);
     }
   };
 
+  const registerHref = `/register${
+    redirectParam
+      ? `?redirect=${encodeURIComponent(redirectParam)}${
+          fromApp ? "&app=1" : ""
+        }`
+      : fromApp
+        ? "?app=1"
+        : ""
+  }`;
+
   return (
-    <div className="min-h-screen nocturna-bg-main overflow-x-hidden">
-      <SiteHeader eventsHref="/" />
+    <AuthShell
+      headline="Tu noche empieza aquí"
+      subtitle="Inicia sesión para ver tus boletos y explorar eventos."
+      benefits={LOGIN_BENEFITS}
+      cardTitle="Iniciar sesión"
+      cardSubtitle="Entra con tu correo y contraseña"
+    >
+      {emailParam ? (
+        <p className="mb-5 rounded-xl border border-[#C9A96E]/30 bg-[#C9A96E]/10 px-3 py-2.5 text-center text-sm text-[#E0C58A]">
+          Inicia sesión con el correo de tu compra para ver tus boletos
+        </p>
+      ) : null}
 
-      <div className="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 nocturna-page-under-header">
-        <div className="w-full max-w-5xl">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-            <div className="hidden lg:flex flex-col justify-center space-y-8">
-              <div>
-                <p className="nocturna-eyebrow mb-3">Account</p>
-                <h1 className="nocturna-display text-4xl md:text-5xl mb-4">
-                  Bienvenido a
-                </h1>
-                <div className="mb-6">
-                  <Image
-                    src="/assets/nocturna-logo.png"
-                    alt="NOCTURNA"
-                    width={984}
-                    height={177}
-                    className="w-48 md:w-56 h-auto object-contain"
-                    priority
-                  />
-                </div>
-                <p className="nocturna-lede mb-8">
-                  Inicia sesión para ver tus boletos, explorar eventos y
-                  acceder a experiencias exclusivas.
-                </p>
-              </div>
+      <SocialLoginButtons
+        redirectTo={redirectParam}
+        fromApp={fromApp}
+        dividerLabel="o continúa con correo"
+      />
 
-              <div className="space-y-6">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 border border-white/20 rounded-full flex items-center justify-center flex-shrink-0">
-                    <Ticket className="w-6 h-6 text-[#7BA3E8]" />
-                  </div>
-                  <div>
-                    <h3 className="nocturna-title-secondary text-lg mb-2 uppercase">
-                      Tus boletos
-                    </h3>
-                    <p className="nocturna-text-body text-sm">
-                      Consulta todos tus boletos y descárgalos cuando quieras
-                    </p>
-                  </div>
-                </div>
+      <form onSubmit={handleLogin} className="mt-5 space-y-4">
+        <div>
+          <label
+            htmlFor="email"
+            className="mb-1.5 block text-xs uppercase tracking-[0.16em] text-[#F3EDE0]/70"
+          >
+            Correo electrónico
+          </label>
+          <div className="relative">
+            <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#C9A96E]/80" />
+            <input
+              id="email"
+              type="email"
+              value={email}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (emailError) setEmailError(null);
+              }}
+              required
+              autoComplete="email"
+              spellCheck={false}
+              aria-invalid={emailError ? true : undefined}
+              aria-describedby={emailError ? "email-error" : undefined}
+              className="nocturna-input border-[#C9A96E]/25 pl-10 focus-visible:!border-[#C9A96E]/70 focus-visible:!shadow-[0_0_0_2px_rgba(201,169,110,0.25)]"
+              placeholder="tu@correo.com"
+            />
+          </div>
+          {emailError && (
+            <p id="email-error" role="alert" className="mt-2 text-sm text-red-400">
+              {emailError}
+            </p>
+          )}
+        </div>
 
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 border border-white/20 rounded-full flex items-center justify-center flex-shrink-0">
-                    <Calendar className="w-6 h-6 text-[#7BA3E8]" />
-                  </div>
-                  <div>
-                    <h3 className="nocturna-title-secondary text-lg mb-2 uppercase">
-                      Eventos exclusivos
-                    </h3>
-                    <p className="nocturna-text-body text-sm">
-                      Descubre y compra boletos para las mejores experiencias en vivo
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 border border-white/20 rounded-full flex items-center justify-center flex-shrink-0">
-                    <Shield className="w-6 h-6 text-[#7BA3E8]" />
-                  </div>
-                  <div>
-                    <h3 className="nocturna-title-secondary text-lg mb-2 uppercase">
-                      Seguridad integrada
-                    </h3>
-                    <p className="nocturna-text-body text-sm">
-                      Tus datos están protegidos con altos estándares de seguridad
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-center">
-              <div className="w-full max-w-md">
-                <div className="nocturna-card p-6 sm:p-8 lg:p-10">
-                  <div className="lg:hidden text-center mb-8">
-                    <h1 className="nocturna-title-secondary text-3xl mb-2 uppercase">
-                      Iniciar sesión
-                    </h1>
-                    <p className="nocturna-text-body text-sm">
-                      Elige cómo quieres entrar a tu cuenta
-                    </p>
-                  </div>
-
-                  <div className="hidden lg:block text-center mb-8">
-                    <div className="w-16 h-16 border border-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <Lock className="w-8 h-8 text-[#7BA3E8]" />
-                    </div>
-                    <h1 className="nocturna-title-secondary text-3xl mb-2 uppercase">
-                      Iniciar sesión
-                    </h1>
-                    <p className="nocturna-text-body">
-                      Elige cómo quieres entrar a tu cuenta
-                    </p>
-                  </div>
-
-                  {emailParam && (
-                    <p className="text-[#7BA3E8] text-sm text-center bg-[#5B8DEF]/10 border border-[#5B8DEF]/25 rounded-lg py-2 px-3 mb-6">
-                      Inicia sesión con el correo de tu compra para ver tus boletos
-                    </p>
-                  )}
-
-                  <SocialLoginButtons
-                    redirectTo={redirectParam}
-                    fromApp={fromApp}
-                  />
-
-                  <div className="relative my-6">
-                    <div className="absolute inset-0 flex items-center">
-                      <div className="w-full border-t border-white/10" />
-                    </div>
-                    <div className="relative flex justify-center text-sm">
-                      <span className="px-3 nocturna-text-body bg-transparent text-white/60">
-                        or continue with email
-                      </span>
-                    </div>
-                  </div>
-
-                  <form onSubmit={handleLogin} className="space-y-5">
-                    <div>
-                      <label
-                        htmlFor="email"
-                        className="block nocturna-title-secondary text-sm mb-2 uppercase"
-                      >
-                        Correo electrónico
-                      </label>
-                      <div className="relative">
-                        <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-white/60 pointer-events-none" />
-                        <input
-                          id="email"
-                          type="email"
-                          value={email}
-                          onChange={(e) => {
-                            setEmail(e.target.value);
-                            if (emailError) setEmailError(null);
-                          }}
-                          required
-                          autoComplete="email"
-                          spellCheck={false}
-                          aria-invalid={emailError ? true : undefined}
-                          aria-describedby={emailError ? "email-error" : undefined}
-                          className="nocturna-input pl-10"
-                          placeholder="you@email.com"
-                        />
-                      </div>
-                      {emailError && (
-                        <p
-                          id="email-error"
-                          role="alert"
-                          className="mt-2 text-sm text-red-400"
-                        >
-                          {emailError}
-                        </p>
-                      )}
-                    </div>
-
-                    <div>
-                      <div className="flex items-center justify-between mb-2">
-                        <label
-                          htmlFor="password"
-                          className="block nocturna-title-secondary text-sm uppercase"
-                        >
-                          Contraseña
-                        </label>
-                        <button
-                          type="button"
-                          onClick={handleForgotPassword}
-                          disabled={isResetting}
-                          className="nocturna-nav-link text-xs text-white/60 hover:text-white disabled:opacity-50"
-                        >
-                          {isResetting ? "Enviando…" : "¿Olvidaste tu contraseña?"}
-                        </button>
-                      </div>
-                      <div className="relative">
-                        <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-white/60 pointer-events-none" />
-                        <input
-                          id="password"
-                          type={showPassword ? "text" : "password"}
-                          value={password}
-                          onChange={(e) => setPassword(e.target.value)}
-                          required
-                          minLength={8}
-                          autoComplete="current-password"
-                          className="nocturna-input pl-10 pr-12"
-                          placeholder="Mínimo 8 caracteres"
-                        />
-                        <button
-                          type="button"
-                          onClick={() => setShowPassword(!showPassword)}
-                          className="nocturna-nav-link absolute right-3 top-1/2 -translate-y-1/2 text-white/60 hover:text-white"
-                          aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
-                        >
-                          {showPassword ? (
-                            <EyeOff className="w-5 h-5" />
-                          ) : (
-                            <Eye className="w-5 h-5" />
-                          )}
-                        </button>
-                      </div>
-                    </div>
-
-                    <button
-                      type="submit"
-                      disabled={isLoading}
-                      className="w-full nocturna-btn text-base py-6 disabled:opacity-50 disabled:cursor-not-allowed"
-                    >
-                      {isLoading ? (
-                        <span className="flex items-center gap-2 justify-center">
-                          <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
-                          Iniciando sesión…
-                        </span>
-                      ) : (
-                        "Iniciar sesión"
-                      )}
-                    </button>
-                  </form>
-
-                  <div className="mt-6 pt-6 border-t border-white/10">
-                    <p className="nocturna-text-body text-center text-sm">
-                      ¿Nuevo en Nocturna?{" "}
-                      <Link
-                        href={`/register${
-                          redirectParam
-                            ? `?redirect=${encodeURIComponent(redirectParam)}${
-                                fromApp ? "&app=1" : ""
-                              }`
-                            : fromApp
-                              ? "?app=1"
-                              : ""
-                        }`}
-                        className="nocturna-nav-link text-white hover:underline transition-colors font-medium"
-                      >
-                        Crea una cuenta gratis
-                      </Link>
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
+        <div>
+          <div className="mb-1.5 flex items-center justify-between gap-3">
+            <label
+              htmlFor="password"
+              className="block text-xs uppercase tracking-[0.16em] text-[#F3EDE0]/70"
+            >
+              Contraseña
+            </label>
+            <button
+              type="button"
+              onClick={handleForgotPassword}
+              disabled={isResetting}
+              className="text-xs text-[#E0C58A]/90 hover:text-[#F3EDE0] disabled:opacity-50"
+            >
+              {isResetting ? "Enviando…" : "¿Olvidaste tu contraseña?"}
+            </button>
+          </div>
+          <div className="relative">
+            <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#C9A96E]/80" />
+            <input
+              id="password"
+              type={showPassword ? "text" : "password"}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              minLength={8}
+              autoComplete="current-password"
+              className="nocturna-input border-[#C9A96E]/25 pl-10 pr-12 focus-visible:!border-[#C9A96E]/70 focus-visible:!shadow-[0_0_0_2px_rgba(201,169,110,0.25)]"
+              placeholder="Mínimo 8 caracteres"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#F3EDE0]/55 hover:text-[#F3EDE0]"
+              aria-label={
+                showPassword ? "Ocultar contraseña" : "Mostrar contraseña"
+              }
+            >
+              {showPassword ? (
+                <EyeOff className="h-5 w-5" />
+              ) : (
+                <Eye className="h-5 w-5" />
+              )}
+            </button>
           </div>
         </div>
+
+        <button
+          type="submit"
+          disabled={isLoading}
+          className="nocturna-btn mt-2 w-full rounded-xl py-3.5 text-sm disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {isLoading ? (
+            <span className="flex items-center justify-center gap-2">
+              <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+              Iniciando sesión…
+            </span>
+          ) : (
+            "Iniciar sesión"
+          )}
+        </button>
+      </form>
+
+      <div className="mt-6 border-t border-[#C9A96E]/20 pt-5">
+        <p className="text-center text-sm text-[#F3EDE0]/65">
+          ¿Nuevo en Nocturna?{" "}
+          <Link
+            href={registerHref}
+            className="font-medium text-[#E0C58A] hover:text-[#F3EDE0] underline-offset-2 hover:underline"
+          >
+            Crea una cuenta gratis
+          </Link>
+        </p>
+      </div>
+    </AuthShell>
+  );
+}
+
+function AuthFallback() {
+  return (
+    <div className="relative min-h-screen overflow-hidden">
+      <AuthBackground />
+      <div className="relative z-10 flex min-h-screen items-center justify-center">
+        <div className="h-10 w-10 animate-spin rounded-full border-2 border-[#C9A96E]/40 border-t-[#E0C58A]" />
       </div>
     </div>
   );
@@ -425,13 +353,7 @@ function LoginContent() {
 
 export default function LoginPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen nocturna-bg-main flex items-center justify-center">
-          <div className="w-8 h-8 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-        </div>
-      }
-    >
+    <Suspense fallback={<AuthFallback />}>
       <LoginContent />
     </Suspense>
   );

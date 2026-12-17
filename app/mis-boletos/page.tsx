@@ -2,7 +2,8 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
-import { Ticket, Calendar, MapPin, User, ArrowLeft, Download, QrCode } from "lucide-react";
+import { Ticket, Calendar, MapPin, User, ArrowLeft, Download, QrCode, Wine, Lock } from "lucide-react";
+import { BARRA_COPY } from "@/lib/copy/barra";
 import { toast } from "sonner";
 import { QRCodeSVG } from "qrcode.react";
 import { formatEventCalendarDate } from "@/lib/utils";
@@ -42,6 +43,9 @@ interface TicketData {
     buyerEmail: string;
     createdAt: string;
   };
+  barEnabled?: boolean;
+  barUnlocked?: boolean;
+  barReason?: string | null;
 }
 
 export default function MisBoletosPage() {
@@ -88,7 +92,7 @@ export default function MisBoletosPage() {
           setWalletPassEnabled(Boolean(data.data.walletPassEnabled));
           setGoogleWalletEnabled(Boolean(data.data.googleWalletEnabled));
         } else {
-          toast.error(data.error || "Failed to load tickets");
+          toast.error(data.error || "No se pudieron cargar los boletos");
         }
 
         const memRes = await fetch("/api/memberships/me", {
@@ -100,7 +104,7 @@ export default function MisBoletosPage() {
         }
       } catch (error) {
         console.error("Error loading tickets:", error);
-        toast.error("Failed to load your tickets");
+        toast.error("No se pudieron cargar tus boletos");
       } finally {
         setIsLoading(false);
       }
@@ -112,11 +116,11 @@ export default function MisBoletosPage() {
   const getStatusText = (status: string) => {
     switch (status) {
       case "VALID":
-        return "Valid";
+        return "Válido";
       case "USED":
-        return "Used";
+        return "Usado";
       case "CANCELLED":
-        return "Cancelled";
+        return "Cancelado";
       default:
         return status;
     }
@@ -130,7 +134,7 @@ export default function MisBoletosPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center py-20">
               <div className="w-16 h-16 border-4 border-white/50 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-              <p className="nocturna-text-body text-xl">Loading your tickets...</p>
+              <p className="nocturna-text-body text-xl">Cargando tus boletos…</p>
             </div>
           </div>
         </main>
@@ -149,7 +153,7 @@ export default function MisBoletosPage() {
                 Debes iniciar sesión
               </h1>
               <p className="nocturna-text-body text-white/60 mb-8">
-                Redirecting you to sign in…
+                Redirigiendo al inicio de sesión…
               </p>
               <button
                 type="button"
@@ -178,13 +182,13 @@ export default function MisBoletosPage() {
               className="nocturna-nav-link relative z-0 inline-flex items-center gap-2 mb-6"
             >
               <ArrowLeft className="w-4 h-4" />
-              Back to Events
+              Volver a eventos
             </button>
 
             <div className="flex items-center justify-between">
               <div>
                 <h1 className="nocturna-display text-3xl sm:text-4xl mb-2 uppercase tracking-wider">
-                  My Tickets
+                  Mis boletos
                 </h1>
                 {user && (
                   <p className="nocturna-text-body">
@@ -212,20 +216,20 @@ export default function MisBoletosPage() {
                 <Ticket className="w-10 h-10 text-white" />
               </div>
               <h3 className="nocturna-title-secondary text-2xl mb-3 uppercase">
-                No tickets yet
+                Aún no tienes boletos
               </h3>
               <p className="nocturna-text-body mb-6">
-                Buy tickets for your favorite events
+                Compra boletos para tus eventos favoritos
               </p>
               <p className="nocturna-text-body text-sm text-white/60 mb-6 max-w-md mx-auto">
-                Just paid? Sign out and sign back in with the <strong>same email</strong> you used at checkout. Tickets are linked to that address.
+                Cuando compres, tu boleto con QR aparece aquí y también te llega por correo.
               </p>
               <button
                 type="button"
-                onClick={() => router.push("/")}
+                onClick={() => router.push("/explorar")}
                 className="nocturna-btn px-8 py-3.5"
               >
-                View Events
+                Explorar eventos
               </button>
             </div>
           ) : (
@@ -292,15 +296,46 @@ export default function MisBoletosPage() {
                             <User className="w-5 h-5 text-white/80" />
                             <span>
                               {ticket.tableNumber}
-                              {ticket.seatNumber && ` • Seat ${ticket.seatNumber}`}
+                              {ticket.seatNumber && ` • Asiento ${ticket.seatNumber}`}
                             </span>
                           </div>
                         )}
                       </div>
 
+                      {(ticket.barEnabled != null ||
+                        ticket.barUnlocked != null) && (
+                        <div className="mb-4 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3">
+                          {ticket.barEnabled === false ? (
+                            <p className="text-white/50 text-sm">
+                              {BARRA_COPY.barEnabledOff}
+                            </p>
+                          ) : ticket.barUnlocked ? (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                router.push(
+                                  `/barra/${ticket.event.id}?ticket=${encodeURIComponent(ticket.id)}`
+                                )
+                              }
+                              className="nocturna-btn w-full sm:w-auto px-6 py-3 text-sm inline-flex items-center justify-center gap-2"
+                            >
+                              <Wine className="w-4 h-4" />
+                              {BARRA_COPY.openBar}
+                            </button>
+                          ) : (
+                            <div className="flex items-start gap-3 text-sm text-white/60">
+                              <Lock className="w-4 h-4 shrink-0 mt-0.5 text-white/40" />
+                              <p className="leading-relaxed">
+                                {ticket.barReason || BARRA_COPY.unlockHint}
+                              </p>
+                            </div>
+                          )}
+                        </div>
+                      )}
+
                       <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/10">
                         <div>
-                          <p className="nocturna-text-body text-sm">Ticket number</p>
+                          <p className="nocturna-text-body text-sm">Número de boleto</p>
                           <p className="text-white font-bold text-lg">
                             {ticket.ticketNumber}
                           </p>
@@ -325,7 +360,7 @@ export default function MisBoletosPage() {
                               className="nocturna-btn px-6 py-3 text-sm"
                             >
                               <Download className="w-4 h-4 mr-2 inline" />
-                              Download PDF
+                              Descargar PDF
                             </button>
                           )}
                         </div>
@@ -340,10 +375,10 @@ export default function MisBoletosPage() {
                             <div className="flex-1">
                               <div className="flex items-center gap-2 mb-2">
                                 <QrCode className="w-5 h-5 text-white/80" />
-                                <p className="nocturna-title-secondary">Entry QR code</p>
+                                <p className="nocturna-title-secondary">Código QR de acceso</p>
                               </div>
                               <p className="nocturna-text-body text-sm">
-                                Show this QR code at the event entrance to validate your ticket
+                                Muestra este código QR en la entrada del evento para validar tu boleto
                               </p>
                             </div>
                             <div className="liquid-glass rounded-xl border border-white/10 bg-[#141414]/80 p-3 sm:p-4">

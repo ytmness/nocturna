@@ -10,8 +10,10 @@ import {
   effectiveTicketPriceAt,
   priceForGuestCount,
 } from "@/lib/ticket-pricing";
-import { isSalesOpen, salesOpenStatus } from "@/lib/ticket-sales-window";
+import { isSalesOpen, salesOpenStatus } from "@/lib/ticket-sales-window"
+import { formatEventDayShort } from "@/lib/utils";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { DigitalTicketsNote } from "@/components/tickets/DigitalTicketsNote";
 import { useCart } from "@/components/cart/CartContext";
 
 interface TicketTypeRow {
@@ -143,8 +145,32 @@ export default function EventBoletosPage() {
         const visible = (data.data.ticketTypes || []).filter(isVisibleTicketType);
         const initialQty: Record<string, number> = {};
         const initialGuests: Record<string, number> = {};
+        let defaultApplied = false;
         visible.forEach((tt: TicketTypeRow) => {
           initialQty[tt.id] = 0;
+          const availInit = getAvailable(tt);
+          const minInit = tt.minPurchaseQty || 1;
+          const maxInit = tt.maxPurchaseQty ?? availInit;
+          const openInit =
+            salesOpenStatus(
+              {
+                salesStartDate: data.data.salesStartDate,
+                salesEndDate: data.data.salesEndDate,
+              },
+              tt,
+              new Date()
+            ) === "open";
+          if (
+            !defaultApplied &&
+            !isSoldOut(tt) &&
+            openInit &&
+            availInit > 0 &&
+            minInit <= availInit &&
+            minInit <= maxInit
+          ) {
+            initialQty[tt.id] = minInit;
+            defaultApplied = true;
+          }
           if (tt.kind === "TABLE") {
             initialGuests[tt.id] = tt.tableCapacity || 1;
           }
@@ -154,13 +180,13 @@ export default function EventBoletosPage() {
       } else {
         setEvent(null);
         setLoadError(true);
-        toast.error("Event not found");
+        toast.error("Evento no encontrado");
       }
     } catch (error) {
       console.error("Error loading event:", error);
       setEvent(null);
       setLoadError(true);
-      toast.error("Error loading event");
+      toast.error("Error al cargar el evento");
     } finally {
       setIsLoading(false);
     }
@@ -326,7 +352,7 @@ export default function EventBoletosPage() {
     const selected = ticketTypes.filter((tt) => (quantities[tt.id] || 0) > 0);
 
     if (selected.length === 0) {
-      toast.error("Select at least one ticket");
+      toast.error("Selecciona al menos un boleto");
       return;
     }
 
@@ -354,19 +380,13 @@ export default function EventBoletosPage() {
     }));
 
     const eventDateLabel = event?.eventDate
-      ? new Intl.DateTimeFormat("en-US", {
-          timeZone: "UTC",
-          weekday: "short",
-          day: "numeric",
-          month: "short",
-          year: "numeric",
-        }).format(new Date(event.eventDate))
+      ? formatEventDayShort(event.eventDate)
       : "";
 
     addItems(
       toAdd.map((item) => ({
         eventId,
-        concertName: event?.title || "Event",
+        concertName: event?.title || "Evento",
         section: item.name,
         ticketTypeId: item.ticketTypeId,
         price: item.price,
@@ -382,7 +402,7 @@ export default function EventBoletosPage() {
       return next;
     });
     setShowCart(true);
-    toast.success("Added to cart");
+    toast.success("Agregado al carrito");
   };
 
   const handleRemoveFromCart = (index: number) => {
@@ -394,7 +414,7 @@ export default function EventBoletosPage() {
           !(i.eventId === eventId && i.ticketTypeId === target.ticketTypeId)
       )
     );
-    toast.success("Removed from cart");
+    toast.success("Eliminado del carrito");
   };
 
   const clearEventCart = () => {
@@ -494,11 +514,11 @@ export default function EventBoletosPage() {
       return;
     }
     if (cartItems.length === 0) {
-      toast.error("Cart is empty");
+      toast.error("El carrito está vacío");
       return;
     }
     if (!checkoutData.buyerName || !checkoutData.buyerEmail) {
-      toast.error("Please enter name and email");
+      toast.error("Ingresa nombre y correo");
       return;
     }
 
@@ -563,7 +583,7 @@ export default function EventBoletosPage() {
         throw new Error(data.error || "No se pudo procesar la orden");
 
       if (data.data?.saleId) {
-        toast.success("Redirecting to payment…");
+        toast.success("Redirigiendo al pago…");
         clearEventCart();
         setAddOnQuantities((prev) => {
           const next = { ...prev };
@@ -580,12 +600,12 @@ export default function EventBoletosPage() {
         return;
       }
 
-      toast.success("Order created!");
+      toast.success("¡Pedido creado!");
       clearEventCart();
       setShowCart(false);
       setShowCheckoutModal(false);
     } catch (error: unknown) {
-      toast.error(error instanceof Error ? error.message : "Processing error");
+      toast.error(error instanceof Error ? error.message : "Error al procesar");
     } finally {
       setIsProcessingCheckout(false);
     }
@@ -644,7 +664,7 @@ export default function EventBoletosPage() {
               <div className="h-4 w-24 bg-white/10 rounded animate-pulse" />
               <div className="h-10 w-3/4 bg-white/10 rounded animate-pulse" />
               <p className="sr-only" role="status">
-                Loading event…
+                Cargando evento…
               </p>
             </div>
           </div>
@@ -657,20 +677,20 @@ export default function EventBoletosPage() {
     return (
       <div className="min-h-screen nocturna-bg-main flex items-center justify-center px-4">
         <div className="text-center max-w-md">
-          <h1 className="nocturna-display text-3xl mb-4">Event unavailable</h1>
+          <h1 className="nocturna-display text-3xl mb-4">Evento no disponible</h1>
           <p className="nocturna-lede mx-auto mb-8 text-center">
-            We could not load this event. Check your connection and try again.
+            No pudimos cargar este evento. Revisa tu conexión e inténtalo de nuevo.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <button type="button" onClick={() => void loadEvent()} className="nocturna-btn">
-              Try again
+              Reintentar
             </button>
             <button
               type="button"
               onClick={() => router.push("/")}
               className="nocturna-nav-link px-8 py-3.5 border border-white/30 text-white/90 uppercase tracking-wider text-sm"
             >
-              Back to home
+              Volver al inicio
             </button>
           </div>
         </div>
@@ -690,7 +710,7 @@ export default function EventBoletosPage() {
             className="nocturna-nav-link relative z-0 inline-flex items-center gap-2 text-white/70 hover:text-white text-sm mb-6"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden />
-            Back to event
+            Volver al evento
           </button>
 
           <div className="mb-8">
@@ -716,7 +736,7 @@ export default function EventBoletosPage() {
 
           <div className="mb-8">
             <h2 className="nocturna-title-secondary text-xl mb-6">
-              Select tickets
+              Seleccionar boletos
             </h2>
 
             {ticketTypes.length === 0 ? (
@@ -730,22 +750,22 @@ export default function EventBoletosPage() {
               <div className="liquid-glass p-8 rounded-2xl text-center">
                 <Ticket className="w-12 h-12 text-white/50 mx-auto mb-4" aria-hidden />
                 <p className="text-white font-semibold uppercase tracking-wider mb-2">
-                  Sold out
+                  Agotado
                 </p>
                 <p className="text-white/65 text-sm">
-                  All tickets for this event have been sold.
+                  Todos los boletos de este evento se agotaron.
                 </p>
               </div>
             ) : allSalesClosed ? (
               <div className="liquid-glass p-8 rounded-2xl text-center">
                 <Ticket className="w-12 h-12 text-white/50 mx-auto mb-4" aria-hidden />
                 <p className="text-white font-semibold uppercase tracking-wider mb-2">
-                  {anyNotStarted ? "Sales not open yet" : "Sales closed"}
+                  {anyNotStarted ? "Ventas aún no abiertas" : "Ventas cerradas"}
                 </p>
                 <p className="text-white/65 text-sm">
                   {anyNotStarted
-                    ? "Ticket sales for this event have not started yet."
-                    : "The sales window for this event has ended."}
+                    ? "La venta de boletos de este evento aún no comienza."
+                    : "La ventana de venta de este evento ya terminó."}
                 </p>
               </div>
             ) : (
@@ -782,14 +802,14 @@ export default function EventBoletosPage() {
                               </h3>
                               {soldOut && (
                                 <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/15 text-white/80">
-                                  Sold out
+                                  Agotado
                                 </span>
                               )}
                               {!soldOut && !salesOpen && (
                                 <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200">
                                   {salesStatus === "not_started"
-                                    ? "Not on sale yet"
-                                    : "Sales closed"}
+                                    ? "Aún no a la venta"
+                                    : "Ventas cerradas"}
                                 </span>
                               )}
                               {tt.kind === "TABLE" && (
@@ -804,7 +824,7 @@ export default function EventBoletosPage() {
                               </p>
                             )}
                             <p className="text-white/80 mt-2 font-medium tabular-nums">
-                              ${unitPrice(tt).toLocaleString("en-US")} MXN
+                              ${unitPrice(tt).toLocaleString("es-MX")} MXN
                               {tt.kind === "TABLE" ? " / table" : ""}
                             </p>
                             {!disabled && (minQ > 1 || maxQ < available) && (
@@ -822,7 +842,7 @@ export default function EventBoletosPage() {
                                   type="button"
                                   onClick={() => handleQuantityChange(tt, -1)}
                                   disabled={qty === 0}
-                                  aria-label={`Decrease ${tt.name} quantity`}
+                                  aria-label={`Quitar un ${tt.name}`}
                                   className="nocturna-nav-link p-2 text-white/80 hover:text-white hover:bg-white/10 disabled:opacity-40 disabled:cursor-not-allowed rounded-l-lg"
                                 >
                                   <Minus className="w-4 h-4" aria-hidden />
@@ -834,7 +854,7 @@ export default function EventBoletosPage() {
                                   type="button"
                                   onClick={() => handleQuantityChange(tt, 1)}
                                   disabled={qty >= maxQ || qty >= available}
-                                  aria-label={`Increase ${tt.name} quantity`}
+                                  aria-label={`Agregar un ${tt.name}`}
                                   className="nocturna-nav-link p-2 text-white/80 hover:text-white hover:bg-white/10 disabled:opacity-40 disabled:cursor-not-allowed rounded-r-lg"
                                 >
                                   <Plus className="w-4 h-4" aria-hidden />
@@ -893,7 +913,7 @@ export default function EventBoletosPage() {
                                     [tt.id]: e.target.value,
                                   }))
                                 }
-                                placeholder="Access password"
+                                placeholder="Contraseña de acceso"
                                 className="nocturna-input pl-10"
                                 disabled={Boolean(passwordTokens[tt.id])}
                               />
@@ -908,7 +928,7 @@ export default function EventBoletosPage() {
                               }
                               className="border-white/30 text-white bg-transparent hover:bg-white/10 shrink-0"
                             >
-                              {passwordTokens[tt.id] ? "Verified" : "Verify"}
+                              {passwordTokens[tt.id] ? "Verificada" : "Verificar"}
                             </Button>
                           </div>
                         )}
@@ -954,14 +974,14 @@ export default function EventBoletosPage() {
                                 </p>
                               )}
                               <p className="text-white/80 text-sm tabular-nums mt-1">
-                                ${a.price.toLocaleString("en-US")} MXN
+                                ${a.price.toLocaleString("es-MX")} MXN
                               </p>
                             </div>
                             {!disabled && (
                               <div className="flex items-center gap-1 border border-white/20 rounded-lg shrink-0">
                                 <button
                                   type="button"
-                                  aria-label={`Decrease ${a.name}`}
+                                  aria-label={`Quitar un ${a.name}`}
                                   onClick={() =>
                                     setAddOnQuantities((p) => ({
                                       ...p,
@@ -977,7 +997,7 @@ export default function EventBoletosPage() {
                                 </span>
                                 <button
                                   type="button"
-                                  aria-label={`Increase ${a.name}`}
+                                  aria-label={`Agregar un ${a.name}`}
                                   disabled={qty >= max}
                                   onClick={() =>
                                     setAddOnQuantities((p) => ({
@@ -1005,7 +1025,7 @@ export default function EventBoletosPage() {
                     disabled={selectionCount === 0}
                     className="nocturna-btn flex-1 py-4 text-base"
                   >
-                    Buy Tickets
+                    Comprar boletos
                   </Button>
                   <Button
                     type="button"
@@ -1013,9 +1033,10 @@ export default function EventBoletosPage() {
                     variant="outline"
                     className="border-white/30 text-white bg-transparent hover:bg-white/10 flex-1 py-4"
                   >
-                    View Cart
+                    Ver carrito
                   </Button>
                 </div>
+                <DigitalTicketsNote className="mt-4 hidden sm:flex" />
               </>
             )}
           </div>
@@ -1028,11 +1049,11 @@ export default function EventBoletosPage() {
             <div className="min-w-0">
               <p className="text-white/55 text-xs uppercase tracking-wider">
                 {selectionCount === 0
-                  ? "Select tickets"
+                  ? "Seleccionar boletos"
                   : `${selectionCount} selected`}
               </p>
               <p className="text-white font-semibold tabular-nums truncate">
-                ${selectionSubtotal.toLocaleString("en-US")} MXN
+                ${selectionSubtotal.toLocaleString("es-MX")} MXN
               </p>
             </div>
             <button
@@ -1041,7 +1062,7 @@ export default function EventBoletosPage() {
               disabled={selectionCount === 0}
               className="nocturna-btn shrink-0 px-5 py-3 text-sm"
             >
-              Buy tickets
+              Comprar boletos
             </button>
           </div>
         </div>
@@ -1306,6 +1327,7 @@ export default function EventBoletosPage() {
                   </span>
                 </div>
               </div>
+              <DigitalTicketsNote className="mt-4" />
             </div>
             <div className="flex gap-3">
               <Button
