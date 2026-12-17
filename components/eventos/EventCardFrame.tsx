@@ -45,7 +45,7 @@ export function EventCardFrame({
       aria-label={label}
       onClick={onActivate}
       onKeyDown={interactive ? onKeyDown : undefined}
-      className={`group relative isolate flex h-full w-full flex-col overflow-hidden ${EVENT_CARD_RADIUS} bg-[#0B0912] [transform:translateZ(0)] [-webkit-mask-image:-webkit-radial-gradient(white,black)] shadow-[0_14px_40px_-14px_rgba(0,0,0,0.8)] outline-none transition-[transform,box-shadow] duration-300 ease-out motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-[#E0C58A]/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#05040A] ${
+      className={`group relative isolate flex h-full w-full flex-col overflow-hidden ${EVENT_CARD_RADIUS} bg-[#0B0912] md:[transform:translateZ(0)] [-webkit-mask-image:-webkit-radial-gradient(white,black)] shadow-[0_14px_40px_-14px_rgba(0,0,0,0.8)] outline-none transition-[transform,box-shadow] duration-300 ease-out motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-[#E0C58A]/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#05040A] ${
         interactive
           ? "cursor-pointer hover:-translate-y-1 hover:shadow-[0_22px_54px_-16px_rgba(0,0,0,0.9),0_0_38px_-10px_rgba(201,169,110,0.28),0_0_46px_-18px_rgba(217,70,239,0.3)]"
           : "cursor-default"
